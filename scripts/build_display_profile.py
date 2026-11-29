@@ -1105,6 +1105,9 @@ def build_highlights(metrics: dict[str, Any]) -> dict[str, Any]:
     worst_rated = film_ref(rating_extremes.get("worst_rated_film"))
     if worst_rated is not None:
         worst_rated["value_label"] = format_rating_value(rating_extremes.get("worst_rated_value"))
+    # Une seule note, ou toutes égales : le même film serait le mieux et le moins bien noté (29/11/2026).
+    if best_rated is not None and worst_rated is not None and best_rated.get("slug") == worst_rated.get("slug"):
+        worst_rated = None
     longest = film_ref(runtime.get("longest_film"))
     if longest is not None:
         longest["value_label"] = format_duration_hm((runtime.get("longest_film") or {}).get("runtime"))

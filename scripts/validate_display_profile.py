@@ -279,8 +279,24 @@ def validate(username: str) -> list[str]:
         for key, value in highlights.items():
             if isinstance(value, dict):
                 validate_optional_media_fields(value, f"highlights.{key}", errors)
+        # Profils sans notes (29/11/2026) : sans aucune note, pas de « mieux noté » ni de « moins bien
+        # noté ». Quand le « moins bien noté » serait le même film que le « mieux noté » (une seule note,
+        # ou toutes les notes égales), build_display_profile le retire. Ces cases vides sont normales ;
+        # ailleurs, une case vide reste une erreur.
+        rating_card = next(
+            (card for card in profile.get("cards") or [] if isinstance(card, dict) and card.get("id") == "rating_personality"),
+            {},
+        )
+        rated_count = rating_card.get("rated_count") if isinstance(rating_card.get("rated_count"), int) else None
+        optional_keys = set()
+        if rated_count == 0:
+            optional_keys = {"best_rated", "worst_rated"}
+        elif isinstance(highlights.get("best_rated"), dict):
+            optional_keys = {"worst_rated"}
         for key in FILM_HIGHLIGHT_KEYS:
             value = highlights.get(key)
+            if value is None and key in optional_keys:
+                continue
             if not isinstance(value, dict):
                 errors.append(f"Missing or invalid highlights.{key}")
                 continue

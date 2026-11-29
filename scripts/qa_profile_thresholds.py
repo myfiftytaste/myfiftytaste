@@ -6,6 +6,7 @@ This script writes synthetic profiles under data/output/qa_* and verifies:
 - 1 to 9 films: profile is generated without crashing and marked very limited.
 - 0 films: clean impossible-profile error.
 - fewer than 3 recommendation candidates: recommendations are unavailable, not broken.
+- no rating at all, or a single rating: profile is valid, rating highlights are absent, not broken.
 """
 
 from __future__ import annotations
@@ -173,6 +174,31 @@ def assert_recommendations_unavailable() -> str:
     return f"PASS {username}: recommendations unavailable cleanly"
 
 
+def assert_rating_cases() -> list[str]:
+    """Profils sans notes ou avec une seule note (29/11/2026) : valides, cases de note absentes."""
+    results = []
+    for username, rated in (("qa_no_ratings", 0), ("qa_one_rating", 1)):
+        path = write_wrapped(username, 20)
+        wrapped = json.loads(path.read_text(encoding="utf-8"))
+        for index, item in enumerate(wrapped["films"]):
+            if index >= rated:
+                item["user_rating"] = None
+                item["rss_title"] = item["rss_title"].split(" - ")[0]
+        path.write_text(json.dumps(wrapped, ensure_ascii=False, indent=2), encoding="utf-8")
+        build_metrics(username)
+        build_display_profile(username)
+        errors = validate(username)
+        if errors:
+            raise AssertionError(f"{username} validation errors: {errors}")
+        highlights = read_display(username).get("highlights") or {}
+        if highlights.get("worst_rated") is not None:
+            raise AssertionError(f"{username} should have no worst_rated highlight")
+        if (highlights.get("best_rated") is None) != (rated == 0):
+            raise AssertionError(f"{username} best_rated presence mismatch")
+        results.append(f"PASS {username}: {rated} rating(s), rating highlights handled")
+    return results
+
+
 def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     AUDIT_DIR.mkdir(parents=True, exist_ok=True)
@@ -183,6 +209,7 @@ def main() -> None:
         assert_display_case("qa_5_films", 5),
         assert_zero_case(),
         assert_recommendations_unavailable(),
+        *assert_rating_cases(),
     ]
 
     report = "# Profile Threshold QA\n\n" + "\n".join(f"- {line}" for line in results) + "\n"
