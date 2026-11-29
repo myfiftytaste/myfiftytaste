@@ -20,13 +20,15 @@ function isOwner(request: NextRequest, username: string) {
   return verifyOwner(request.cookies.get(OWNER_COOKIE)?.value) === username;
 }
 
-export async function GET(request: NextRequest, { params }: { params: { username: string } }) {
+export async function GET(request: NextRequest, props: { params: Promise<{ username: string }> }) {
+  const params = await props.params;
   const username = usernameFrom(params.username);
   if (!username) return NextResponse.json({ error: "Pseudo invalide." }, { status: 400 });
   return NextResponse.json({ badges: await getBadgesForUser(username), canEdit: isOwner(request, username) });
 }
 
-export async function POST(request: NextRequest, { params }: { params: { username: string } }) {
+export async function POST(request: NextRequest, props: { params: Promise<{ username: string }> }) {
+  const params = await props.params;
   const username = usernameFrom(params.username);
   if (!username) return NextResponse.json({ error: "Pseudo invalide." }, { status: 400 });
   if (!isOwner(request, username)) {

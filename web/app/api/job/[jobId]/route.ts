@@ -10,7 +10,8 @@ const TOTAL_STEPS = 8;
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export async function GET(_request: NextRequest, { params }: { params: { jobId: string } }) {
+export async function GET(_request: NextRequest, props: { params: Promise<{ jobId: string }> }) {
+  const params = await props.params;
   const { jobId } = params;
 
   if (!UUID_PATTERN.test(jobId)) {

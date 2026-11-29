@@ -44,7 +44,7 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - run: npx tsc --noEmit
-      - run: npx next lint
+      - run: npx eslint .
       - name: Auto-tests TypeScript
         run: |
           for t in lib/*.test.mjs; do echo "== $t"; node "$t"; done

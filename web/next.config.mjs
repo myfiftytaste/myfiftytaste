@@ -19,9 +19,8 @@ loadEnv({ path: path.join(__dirname, "..", ".env"), quiet: true });
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Coupe /_next/image : la plupart des avis npm audit restants sur next 14
-  // visent l'optimiseur d'images. Seul BrandLockup (SVG) utilise next/image ici.
-  // La montée en 15/16 est un chantier à part, après la V3.
+  // Coupe /_next/image : seul BrandLockup (SVG) utilise next/image ici, l'optimiseur ne
+  // servirait à rien. Gardé après la montée en Next 16 (29/11/2026).
   images: { unoptimized: true },
   // Empêche d'afficher Fifty dans un cadre invisible d'un autre site (audit #17).
   async headers() {

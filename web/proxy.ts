@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-// Mode maintenance (lot 12, livraison de la V3). Variables Vercel :
+// Mode maintenance (lot 12, livraison de la V3). Fichier « proxy » depuis Next 16 (ex-middleware). Variables Vercel :
 // - MAINTENANCE_UNTIL (date ISO, ex. 2026-11-01T08:00:00+01:00) ferme le site jusqu'à cette heure :
 //   chaque page affiche /maintenance, les API répondent 503. Le site rouvre seul à l'heure dite.
 // - MAINTENANCE_BYPASS_KEY : ouvrir une fois https://50films.fr/?passe=<clé> pose un cookie (7 jours) qui laisse
@@ -8,7 +8,7 @@ import { NextResponse, type NextRequest } from "next/server";
 // Après un changement de ces variables, faire « Redeploy ». Pour rouvrir plus tôt : supprimer la variable.
 const COOKIE = "fifty_passe";
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const until = Date.parse(process.env.MAINTENANCE_UNTIL ?? "");
   if (Number.isNaN(until) || Date.now() >= until) return NextResponse.next();
   const key = process.env.MAINTENANCE_BYPASS_KEY;

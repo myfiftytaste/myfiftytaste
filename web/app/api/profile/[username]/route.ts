@@ -13,7 +13,8 @@ import { getPool, normalizeUsername, USERNAME_PATTERN } from "../../../../lib/db
 // bloc C), pas de nouvelle route dédiée : le contrat existant s'enrichit
 // d'un champ plutôt que d'ajouter un aller-retour réseau de plus.
 
-export async function GET(_request: NextRequest, { params }: { params: { username: string } }) {
+export async function GET(_request: NextRequest, props: { params: Promise<{ username: string }> }) {
+  const params = await props.params;
   let decoded: string;
   try {
     decoded = decodeURIComponent(params.username);

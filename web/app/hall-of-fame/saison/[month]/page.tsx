@@ -19,8 +19,8 @@ import {
 // de l'histoire, et ses premiers avaient choisi d'y figurer.
 export const dynamic = "force-dynamic";
 
-export default async function SeasonPage({ params }: { params: { month: string } }) {
-  const month = params.month;
+export default async function SeasonPage({ params }: { params: Promise<{ month: string }> }) {
+  const { month } = await params;
   // Seules les saisons qui comptent (3 inscrits ou plus) ont une page ; la navigation saute les autres.
   const seasons = MONTH_PATTERN.test(month) ? await closedSeasons() : [];
   const index = seasons.indexOf(month);

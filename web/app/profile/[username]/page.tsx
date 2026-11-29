@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import ErrorScreen from "../../../components/ErrorScreen";
 import LoadingScreen from "../../../components/LoadingScreen";
 import ProfileView from "../../../components/ProfileView";
@@ -21,13 +21,13 @@ type Phase = "checking" | "loading" | "merging" | "ready" | "error";
 // via la saisie sur l'accueil (avec ?job=... déjà fourni), via un lien
 // partagé, ou plus tard via la navigation sociale du Hall of Fame, le même
 // enchaînement s'applique — vérifier le cache, sinon poster et attendre.
-export default function ProfilePage({
-  params,
-  searchParams,
-}: {
-  params: { username: string };
-  searchParams: { job?: string };
+export default function ProfilePage(props: {
+  params: Promise<{ username: string }>;
+  searchParams: Promise<{ job?: string }>;
 }) {
+  // Next 15+ : params et searchParams arrivent en promesses, lues avec use() côté navigateur.
+  const params = use(props.params);
+  const searchParams = use(props.searchParams);
   // Une adresse mal encodée (%E0%A4) ferait planter le rendu : on garde alors le texte brut,
   // que l'API refusera proprement (400).
   let username = params.username;
