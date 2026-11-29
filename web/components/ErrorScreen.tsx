@@ -57,6 +57,8 @@ export default function ErrorScreen({ username, errorCode }: { username: string;
               Réessayer
             </a>
           )}
+          {/* Rechargement complet de l'accueil après une erreur, comme avant Next 16. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a
             className={content.showRetry ? "loadingErrorSecondary" : "loadingErrorPrimary"}
             href="/"

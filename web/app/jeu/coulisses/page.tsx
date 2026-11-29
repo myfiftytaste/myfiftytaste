@@ -65,7 +65,8 @@ async function replace(form: FormData) {
   revalidatePath("/jeu/coulisses");
 }
 
-export default async function CoulissesPage({ searchParams }: { searchParams: { cle?: string } }) {
+export default async function CoulissesPage(props: { searchParams: Promise<{ cle?: string }> }) {
+  const searchParams = await props.searchParams;
   if (!allowed(searchParams.cle)) notFound();
   const result = await getPool().query<{
     id: string;

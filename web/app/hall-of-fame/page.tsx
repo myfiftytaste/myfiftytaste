@@ -20,8 +20,9 @@ export default async function HallOfFamePage() {
   const podiumsByKey = Object.fromEntries(rankings.podiums.map((podium) => [podium.key, podium]));
   // Le choix exige le cookie signé fifty_owner (posé par POST /api/profile). fifty_pseudo, lui, ne
   // sert qu'au lien « Mon wrapped » : sans cookie signé valide, le statut reste « none ».
-  const myPseudo = verifyOwner(cookies().get(OWNER_COOKIE)?.value);
-  const rawPseudo = normalizeUsername(cookies().get(MY_PSEUDO_COOKIE)?.value ?? "");
+  const cookieStore = await cookies();
+  const myPseudo = verifyOwner(cookieStore.get(OWNER_COOKIE)?.value);
+  const rawPseudo = normalizeUsername(cookieStore.get(MY_PSEUDO_COOKIE)?.value ?? "");
   const wrappedPseudo = myPseudo ?? (USERNAME_PATTERN.test(rawPseudo) ? rawPseudo : null);
   const status = await getOptInStatus(month, myPseudo);
   // Hors saison : seul le premier podium est rendu, sans pseudos. Rien d'autre ne part vers le navigateur

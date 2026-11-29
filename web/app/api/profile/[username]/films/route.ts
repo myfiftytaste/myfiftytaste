@@ -3,7 +3,8 @@ import { getPool, normalizeUsername, USERNAME_PATTERN } from "../../../../../lib
 
 // GET /api/profile/{pseudo}/films — les 50 films du dernier calcul, pour l'onglet « Ma liste » (lot 14).
 // Route à part : la page profil n'a pas besoin de ce poids-là.
-export async function GET(_request: NextRequest, { params }: { params: { username: string } }) {
+export async function GET(_request: NextRequest, props: { params: Promise<{ username: string }> }) {
+  const params = await props.params;
   let decoded: string;
   try {
     decoded = decodeURIComponent(params.username);

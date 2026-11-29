@@ -3,7 +3,6 @@
 import type { RuntimeStats } from "../lib/fiftyStats";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-/* eslint-disable @next/next/no-img-element */
 import AverageRatingCard from "./AverageRatingCard";
 import GenreBubbles from "./GenreBubbles";
 import Fixettes, { type FixettesData } from "./Fixettes";
