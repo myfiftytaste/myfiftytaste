@@ -148,8 +148,9 @@ export default function HighlightsCarousel({
 
     pushFilm("most_niche", "Le plus niche");
     pushFilm("most_mainstream", "Le plus mainstream");
-    pushFilm("best_rated", "Le mieux noté");
-    pushFilm("worst_rated", "Le moins bien noté");
+    // Sans note (ou une seule), ces cartes sont absentes plutôt que vides (29/11/2026).
+    if (highlights.best_rated) pushFilm("best_rated", "Le mieux noté");
+    if (highlights.worst_rated) pushFilm("worst_rated", "Le moins bien noté");
     pushFilm("longest", "Le plus long");
     pushFilm("shortest", "Le plus court");
 
