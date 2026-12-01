@@ -30,8 +30,18 @@ export default function ExportTest() {
         Sur Letterboxd, connecte-toi puis appuie sur « Export your data ». Un fichier ZIP se télécharge.
       </p>
       <p>
+        Sur téléphone, si l&apos;appli Letterboxd s&apos;ouvre à la place du site : appui long sur le lien, puis
+        « Ouvrir dans Safari » (ou dans Chrome).
+      </p>
+      <p>
         <a href="https://letterboxd.com/settings/data/" target="_blank" rel="noreferrer">
-          Ouvrir mes réglages Letterboxd
+          A. Ouvrir mes réglages Letterboxd
+        </a>
+      </p>
+      {/* Test du 01/12 : lien d'export direct, à garder seulement s'il télécharge bien le ZIP une fois connecté. */}
+      <p>
+        <a href="https://letterboxd.com/data/export/" target="_blank" rel="noreferrer">
+          B. Télécharger directement mon export
         </a>
       </p>
 
