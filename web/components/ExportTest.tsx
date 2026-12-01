@@ -3,12 +3,23 @@
 import { useState } from "react";
 import { unzipText, yearStats, type YearStats } from "../lib/letterboxdExport";
 
+const EXPORT_URL = "letterboxd.com/settings/data/";
 const MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 const frDate = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
 
 export default function ExportTest() {
   const [stats, setStats] = useState<YearStats | null>(null);
   const [message, setMessage] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(EXPORT_URL);
+      setCopied(true);
+    } catch {
+      setMessage("Copie impossible : sélectionne le lien à la main.");
+    }
+  }
 
   async function read(file: File | undefined) {
     if (!file) return;
@@ -29,20 +40,14 @@ export default function ExportTest() {
       <p>
         Sur Letterboxd, connecte-toi puis appuie sur « Export your data ». Un fichier ZIP se télécharge.
       </p>
+      {/* Pas de lien cliquable : l'appli Letterboxd intercepte les liens letterboxd.com (et boucle sur l'export).
+          Une adresse collée dans la barre du navigateur, elle, reste dans le navigateur (testé sur Android le 01/12). */}
       <p>
-        Sur téléphone, si l&apos;appli Letterboxd s&apos;ouvre à la place du site : appui long sur le lien, puis
-        « Ouvrir dans Safari » (ou dans Chrome).
+        Copie ce lien, colle-le dans la barre d&apos;adresse de ton navigateur, puis descends jusqu&apos;à « Export
+        your data » : <strong>{EXPORT_URL}</strong>
       </p>
       <p>
-        <a href="https://letterboxd.com/settings/data/" target="_blank" rel="noreferrer">
-          A. Ouvrir mes réglages Letterboxd
-        </a>
-      </p>
-      {/* Test du 01/12 : lien d'export direct, à garder seulement s'il télécharge bien le ZIP une fois connecté. */}
-      <p>
-        <a href="https://letterboxd.com/data/export/" target="_blank" rel="noreferrer">
-          B. Télécharger directement mon export
-        </a>
+        <button type="button" onClick={copy}>{copied ? "Lien copié" : "Copier le lien"}</button>
       </p>
 
       <h2>2. Dépose le fichier ici</h2>
