@@ -1,0 +1,32 @@
+name: Mesure rapprochement TMDB (test wrapped 2026)
+
+# Test du 02/12/2026, branche test/wrapped-2026 seulement : lancé à chaque push du script ou du journal.
+on:
+  push:
+    branches: [test/wrapped-2026]
+    paths:
+      - scripts/measure_tmdb_matching.py
+      - data/tests/tanguytare_journal_2026.csv
+      - .github/workflows/mesure-tmdb.yml
+
+permissions:
+  contents: read
+
+jobs:
+  mesure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Mesure
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python scripts/measure_tmdb_matching.py data/tests/tanguytare_journal_2026.csv tanguytare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tmdb-matching
+          path: tmdb_matching.json
