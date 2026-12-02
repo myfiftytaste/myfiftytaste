@@ -43,8 +43,13 @@ def pick(title: str, year: int) -> tuple[str, dict | None, list[dict]]:
         # Titre court dans l'export, sous-titre chez TMDB (« Glass Onion » / « Glass Onion: A Knives Out Mystery »).
         sub = [c for c in candidates if norm(str(c.get("title") or "").split(":")[0]) == norm(title)
                and verify_tmdb_candidate(c, title, year, "")["match"]["year_delta"] in (0, 1)]
-        if len(sub) == 1:
+        if len(sub) == 1 and (sub[0].get("vote_count") or 0) >= 20:
             return ("vérifié (sous-titre)", sub[0], sub)
+        # Même titre exact, seul candidat, année décalée de 2 ou 3 ans (festival vs sortie) : accepté.
+        same = [c for c in candidates if norm(c.get("title") or "") == norm(title) or norm(c.get("original_title") or "") == norm(title)]
+        delta = verify_tmdb_candidate(same[0], title, year, "")["match"]["year_delta"] if len(same) == 1 else None
+        if delta is not None and delta <= 3:
+            return ("vérifié (année décalée)", same[0], same)
         return ("introuvable" if not candidates else "ambigu", None, [(c) for c in candidates[:4]])
     if len(ok) == 1:
         return ("vérifié", ok[0][0], [c for c, _ in ok])
