@@ -122,7 +122,8 @@ export async function rssTmdbIds(username: string): Promise<Map<string, number>>
     if (!res.ok) return ids;
     const xml = await res.text();
     const tag = (item: string, name: string) => new RegExp(`<${name}>([^<]*)</${name}>`).exec(item)?.[1];
-    const unescape = (s: string) => s.replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+    // &amp; en dernier, sinon « &amp;lt; » serait décodé deux fois.
+    const unescape = (s: string) => s.replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
     for (const item of xml.split("<item>").slice(1)) {
       const title = tag(item, "letterboxd:filmTitle"), year = tag(item, "letterboxd:filmYear"), id = tag(item, "tmdb:movieId");
       if (title && year && id) ids.set(`${unescape(title)}|${year}`, Number(id));
