@@ -69,7 +69,9 @@ def directors(tmdb_id: int) -> tuple[set[str], int | None]:
     r.raise_for_status()
     data = r.json()
     crew = [p["name"] for p in (data.get("credits") or {}).get("crew", []) if p.get("job") == "Director"]
-    meta = {"directors": crew, "genres": [g["name"] for g in data.get("genres") or []],
+    # Genre TMDB : 0 non renseigné, 1 femme, 2 homme, 3 non-binaire.
+    genders = [p.get("gender", 0) for p in (data.get("credits") or {}).get("crew", []) if p.get("job") == "Director"]
+    meta = {"directors": crew, "director_genders": genders, "genres": [g["name"] for g in data.get("genres") or []],
             "countries": [c["iso_3166_1"] for c in data.get("production_countries") or []], "poster_path": data.get("poster_path")}
     return {norm(n) for n in crew}, data.get("runtime") or None, meta
 
@@ -155,7 +157,7 @@ def main() -> None:
         Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(report, encoding="utf-8")
     Path("tmdb_matching.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     # Copie compacte dans le journal : l'artefact n'est pas téléchargeable depuis l'environnement de Claude.
-    print("JSONROWS " + json.dumps([{k: r.get(k) for k in ("titre", "annee", "statut_final", "tmdb_id", "duree_tmdb", "genres", "countries", "directors", "poster_path")} for r in rows], ensure_ascii=False))
+    print("JSONROWS " + json.dumps([{k: r.get(k) for k in ("titre", "annee", "statut_final", "tmdb_id", "duree_tmdb", "genres", "countries", "directors", "director_genders", "poster_path")} for r in rows], ensure_ascii=False))
 
 
 if __name__ == "__main__":
