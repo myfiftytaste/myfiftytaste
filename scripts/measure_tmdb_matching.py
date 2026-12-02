@@ -154,6 +154,8 @@ def main() -> None:
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(report, encoding="utf-8")
     Path("tmdb_matching.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    # Copie compacte dans le journal : l'artefact n'est pas téléchargeable depuis l'environnement de Claude.
+    print("JSONROWS " + json.dumps([{k: r.get(k) for k in ("titre", "annee", "statut_final", "tmdb_id", "duree_tmdb", "genres", "countries", "directors", "poster_path")} for r in rows], ensure_ascii=False))
 
 
 if __name__ == "__main__":
