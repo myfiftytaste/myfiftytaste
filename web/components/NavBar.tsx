@@ -66,6 +66,8 @@ export default function NavBar() {
 
   // Première visite : pas d'onglets sur l'accueil tant qu'aucun pseudo n'a été saisi (retours du 27/10/2026).
   if (pathname === "/" && !myPseudo) return null;
+  // Wrapped 2026 : page à part, sans barre d'onglets (diffusion par l'adresse /2026 seulement).
+  if (pathname.startsWith("/2026")) return null;
 
   return (
     <nav className="navBar" aria-label="Navigation principale">
