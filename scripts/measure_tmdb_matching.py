@@ -68,8 +68,10 @@ def directors(tmdb_id: int) -> tuple[set[str], int | None]:
     r = requests.get(f"https://api.themoviedb.org/3/movie/{tmdb_id}", params={"api_key": KEY, "append_to_response": "credits"}, timeout=10)
     r.raise_for_status()
     data = r.json()
-    names = {norm(p["name"]) for p in (data.get("credits") or {}).get("crew", []) if p.get("job") == "Director"}
-    return names, data.get("runtime") or None
+    crew = [p["name"] for p in (data.get("credits") or {}).get("crew", []) if p.get("job") == "Director"]
+    meta = {"directors": crew, "genres": [g["name"] for g in data.get("genres") or []],
+            "countries": [c["iso_3166_1"] for c in data.get("production_countries") or []], "poster_path": data.get("poster_path")}
+    return {norm(n) for n in crew}, data.get("runtime") or None, meta
 
 
 def megabank_index() -> dict:
@@ -115,8 +117,10 @@ def main() -> None:
         else:
             row["statut_final"] = status
         if chosen:
-            dirs, runtime = directors(chosen["id"])
+            dirs, runtime, meta = directors(chosen["id"])
             row["duree_tmdb"] = runtime
+            row["tmdb_id"] = chosen["id"]
+            row.update(meta)
             m = megabank_match(by_title, title, year)
             if m and m.get("directors"):
                 row["megabank"] = "mêmes réalisateurs" if dirs & {norm(d) for d in m["directors"]} else "réalisateurs différents"
