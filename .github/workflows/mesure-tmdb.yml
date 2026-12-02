@@ -1,6 +1,6 @@
 name: Mesure rapprochement TMDB (test wrapped 2026)
 
-# Test du 02/12/2026, branche test/wrapped-2026 seulement : lancé à chaque push du script ou du journal.
+# Test du 02/12/2026 (relancé), branche test/wrapped-2026 seulement : lancé à chaque push du script ou du journal.
 on:
   push:
     branches: [test/wrapped-2026]
