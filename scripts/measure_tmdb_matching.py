@@ -40,12 +40,22 @@ def pick(title: str, year: int) -> tuple[str, dict | None, list[dict]]:
     checks = [(c, verify_tmdb_candidate(c, title, year, "tmdb_search")) for c in candidates]
     ok = [(c, v) for c, v in checks if v["status"] == "verified"]
     if not ok:
-        return ("introuvable" if not candidates else "ambigu", None, [])
+        # Titre court dans l'export, sous-titre chez TMDB (« Glass Onion » / « Glass Onion: A Knives Out Mystery »).
+        sub = [c for c in candidates if norm(str(c.get("title") or "").split(":")[0]) == norm(title)
+               and verify_tmdb_candidate(c, title, year, "")["match"]["year_delta"] in (0, 1)]
+        if len(sub) == 1:
+            return ("vérifié (sous-titre)", sub[0], sub)
+        return ("introuvable" if not candidates else "ambigu", None, [(c) for c in candidates[:4]])
     if len(ok) == 1:
         return ("vérifié", ok[0][0], [c for c, _ in ok])
     exact = [(c, v) for c, v in ok if v["match"]["year_delta"] == 0 and v["match"]["confidence"] == 1.0]
     if len(exact) == 1:
         return ("vérifié", exact[0][0], [c for c, _ in ok])
+    # Homonymes : on ne tranche que si un candidat écrase les autres en notoriété (votes TMDB).
+    by_votes = sorted((c for c, _ in ok), key=lambda c: c.get("vote_count") or 0, reverse=True)
+    top, second = by_votes[0].get("vote_count") or 0, by_votes[1].get("vote_count") or 0
+    if top >= 50 and top >= 10 * max(second, 1):
+        return ("vérifié (notoriété)", by_votes[0], by_votes)
     return ("ambigu", None, [c for c, _ in ok])
 
 
@@ -91,10 +101,14 @@ def main() -> None:
     for title, year in films:
         status, chosen, ok = pick(title, year)
         row = {"titre": title, "annee": year, "statut": status, "tmdb_id": chosen and chosen["id"],
-               "tmdb_titre": chosen and chosen.get("title"), "candidats": [(c["id"], c.get("title"), c.get("release_date")) for c in ok][:4]}
+               "tmdb_titre": chosen and chosen.get("title"), "candidats": [(c["id"], c.get("title"), c.get("release_date"), c.get("vote_count")) for c in ok][:4]}
         if (title, year) in truth:
             row["rss_id"] = truth[(title, year)]
             row["rss"] = "juste" if chosen and chosen["id"] == row["rss_id"] else ("faux" if chosen else "non tranché")
+            row["statut_final"] = "identifiant RSS"
+            chosen = {"id": row["rss_id"]}
+        else:
+            row["statut_final"] = status
         if chosen:
             dirs, runtime = directors(chosen["id"])
             row["duree_tmdb"] = runtime
@@ -105,21 +119,24 @@ def main() -> None:
 
     n = len(rows)
     st = Counter(r["statut"] for r in rows)
+    fin = Counter(r["statut_final"] for r in rows)
+    sure = n - fin["ambigu"] - fin["introuvable"]
     rss = Counter(r["rss"] for r in rows if "rss" in r)
     mbk = Counter(r["megabank"] for r in rows if "megabank" in r)
     lines = [
         f"## Rapprochement TMDB du journal 2026 de {username}", "",
         f"- Films distincts : **{n}**",
-        f"- Vérifiés (un seul candidat valable) : **{st['vérifié']}** ({st['vérifié'] / n:.0%})",
-        f"- Ambigus (plusieurs candidats ou titre/année qui ne collent pas) : **{st['ambigu']}**",
-        f"- Introuvables : **{st['introuvable']}**",
-        f"- Contrôle RSS ({sum(rss.values())} films avec identifiant exact) : justes {rss['juste']}, faux {rss['faux']}, non tranchés {rss['non tranché']}",
+        f"- **Chaîne complète (RSS puis recherche) : {sure} films rattachés ({sure / n:.0%})** : " + ", ".join(f"{k} {v}" for k, v in fin.most_common()),
+        f"- Recherche seule : " + ", ".join(f"{k} {v}" for k, v in st.most_common()),
+        f"- Recherche seule contrôlée sur les {sum(rss.values())} films du RSS : justes {rss['juste']}, faux {rss['faux']}, non tranchés {rss['non tranché']}",
         f"- Contrôle Megabank ({sum(mbk.values())} films) : mêmes réalisateurs {mbk['mêmes réalisateurs']}, différents {mbk['réalisateurs différents']}",
         f"- Durée connue via TMDB : {sum(1 for r in rows if r.get('duree_tmdb'))} films", "",
         "### À regarder", "", "| Film | Statut | Détail |", "|---|---|---|",
     ]
     for r in rows:
         if r["statut"] != "vérifié" or r.get("rss") == "faux" or r.get("megabank") == "réalisateurs différents":
+            if r["statut_final"] == "identifiant RSS" and r.get("rss") != "faux":
+                continue
             detail = f"RSS {r.get('rss_id')} ; " if r.get("rss") == "faux" else ""
             detail += f"{r.get('megabank', '')} ; candidats {r['candidats']}"
             lines.append(f"| {r['titre']} ({r['annee']}) | {r['statut']}{' / RSS ' + r['rss'] if 'rss' in r else ''} | {detail} |")
