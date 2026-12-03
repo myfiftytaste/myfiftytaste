@@ -203,6 +203,16 @@ export default function ConfidentialitePage() {
             </tr>
             <tr>
               <td data-label="Nom">
+                <code>fifty_wrapped_2026</code>
+              </td>
+              <td data-label="Type">Stockage local du navigateur</td>
+              <td data-label="À quoi il sert">
+                Retenir le lien de ton wrapped 2026, pour te proposer de le revoir quand tu reviens sur /2026.
+              </td>
+              <td data-label="Durée">90 jours (ignoré au-delà)</td>
+            </tr>
+            <tr>
+              <td data-label="Nom">
                 <code>fifty_owner</code>
               </td>
               <td data-label="Type">Cookie signé, illisible par les scripts de la page</td>

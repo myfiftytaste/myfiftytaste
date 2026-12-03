@@ -58,7 +58,11 @@ export default function Wrapped2026() {
         const wrapped: ReturnType<typeof wrappedData> & { link?: string } = wrappedData(summary, meta);
         const saved = await fetch("/api/wrapped-2026/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(wrapped) })
           .then((r) => (r.ok ? r.json() : null)).catch(() => null);
-        if (saved?.id) wrapped.link = `${location.origin}/2026/${saved.id}`;
+        if (saved?.id) {
+          wrapped.link = `${location.origin}/2026/${saved.id}`;
+          // Mémoire de ce navigateur : en revenant sur /2026, le guichet propose de revoir ce wrapped (90 jours).
+          try { localStorage.setItem("fifty_wrapped_2026", JSON.stringify({ path: `/2026/${saved.id}`, at: Date.now() })); } catch { /* navigation privée */ }
+        }
         link.current = saved?.id ? `/2026/${saved.id}` : null;
         const data = JSON.stringify(wrapped).replace(/</g, "\\u003c");
         ready.current = (await template).replace("__DATA__", () => data);

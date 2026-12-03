@@ -408,6 +408,10 @@ const seen = F.filter((f) => f.w).sort((a, b) => a.w - b.w), gem = seen[0], hit 
 const perMonth = F.length / lastMonth, toEmpty = Math.ceil(D.watchlistTotal / perMonth);
 const stars = (r) => "★".repeat(Math.floor(r)) + (r % 1 ? "½" : "");
 const st = (v) => nf(v, v % 1 ? 1 : 0);
+// Lien à partager : la page d'accueil du wrapped, pas le lien perso.
+const HOME = "https://50films.fr/2026";
+// Son propre wrapped (juste créé, ou lien retrouvé dans ce navigateur) : pas de « Fais le tien », mais le lien perso.
+const mine = !D.mode || (() => { try { const s = JSON.parse(localStorage.getItem("fifty_wrapped_2026") || "null"); return !!(s && D.link && D.link.endsWith(s.path)); } catch { return false; } })();
 const plur = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
 // 352 h -> « 2 semaines et 16 heures » ; sous une semaine -> « 5 jours et 3 heures ».
 const nonstop = (h) => { const d = Math.floor(h / 24), r = h % 24, w = Math.floor(d / 7), j = d % 7;
@@ -620,8 +624,8 @@ add("repeating-linear-gradient(135deg,var(--blue) 0 8cqw,var(--red) 8cqw 16cqw,v
     </div>
     <div class="hdr" style="align-items:flex-end"><small>Dernier film : ${esc(last.t)}, le ${fdate(last.d)}</small><span class="sig"><svg class="logo" viewBox="0 0 75 41" aria-hidden="true"><use href="#flogo"/></svg>Fifty</span></div>
   </div>
-  <div class="acts in" style="--i:2"><button id="copy">${D.link ? "Copier mon lien" : "Copier le résumé"}</button><button class="alt" id="again">Revoir</button></div>
-  ${D.mode === "view" ? `<a ${I(3)} class="go in" href="/2026" target="_top">Fais le tien</a>` : ""}
+  <div class="acts in" style="--i:2"><button id="copy">Copier pour partager</button><button class="alt" id="again">Revoir</button>${mine && D.link ? `<button class="alt" id="keep">Retrouver mon wrapped facilement</button>` : ""}</div>
+  ${mine ? "" : `<a ${I(3)} class="go in" href="/2026" target="_top">Fais le tien</a>`}
   <p ${I(3)} class="more in">Tu veux plus de détails sur tes 50 derniers films ? Ou juste tenter de deviner le poster de la semaine ?</p>
   <a ${I(4)} class="go in" href="https://50films.fr" target="_top"><svg class="logo" viewBox="0 0 75 41" aria-hidden="true"><use href="#flogo"/></svg>Découvrir Fifty</a>`, 30000, "fin");
 
@@ -730,8 +734,9 @@ $("#pause").addEventListener("click", () => setPause(!frame.classList.contains("
 addEventListener("keydown", (e) => { if (!$("#stories").classList.contains("live")) return; if (e.key === "ArrowRight") show(cur + 1); if (e.key === " ") setPause(!paused); if (e.key === "ArrowLeft") show(cur - 1); });
 frame.addEventListener("click", (e) => {
   if (e.target.id === "again") show(0);
+  if (e.target.id === "keep") navigator.clipboard.writeText(D.link).then(() => (e.target.textContent = "Lien perso copié, garde-le"), () => (e.target.textContent = "Copie impossible"));
   if (e.target.id === "copy") {
-    const txt = `Mon année ${Y} en films : ${films} films, ${hours} h, ${dates.length} jours de cinéma, ${countries.length} pays, note moyenne ${nf(avg, 2)}.${D.link ? " " + D.link : ""}`;
+    const txt = `Mon année ${Y} en films : ${films} films, ${hours} h, ${dates.length} jours de cinéma, ${countries.length} pays, note moyenne ${nf(avg, 2)} ${HOME}`;
     navigator.clipboard.writeText(txt).then(() => (e.target.textContent = "Copié"), () => (e.target.textContent = "Copie impossible"));
   }
 });
