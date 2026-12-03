@@ -1,101 +1,76 @@
 "use client";
 
-import { useRef, useState } from "react";
-import BrandLockup from "./BrandLockup";
+import { useEffect, useRef, useState } from "react";
 import { unzipText } from "../lib/letterboxdExport";
-import { exportSummary, filmsToMatch, wrappedData, YEAR } from "../lib/wrapped2026";
+import { exportSummary, filmsToMatch, topRecent, wrappedData } from "../lib/wrapped2026";
 
-// Page /2026 : export Letterboxd déposé -> rattachement TMDB (route serveur) -> lecteur de stories validé dans l'aperçu
-// (public/wrapped-2026-player.html), chargé dans un cadre pour garder son CSS et son JS tels quels.
-// shortcut: rien n'est enregistré pour l'instant (décision : enregistrer un résumé), à ajouter avec la migration Neon.
+// Page /2026 : guichet (public/wrapped-2026-guichet.html) où l'on dépose son export Letterboxd, compteur réel pendant
+// le rattachement TMDB (flux de /api/wrapped-2026), puis le rideau tombe et le lecteur de stories prend le relais
+// (public/wrapped-2026-player.html). Les deux pages sont chargées dans un cadre pour garder leur CSS et leur JS tels quels.
+// shortcut: rien n'est enregistré pour l'instant (décision : enregistrer un résumé), à ajouter avec une migration Neon.
 
-// Pas de lien cliquable : l'appli Letterboxd intercepte les liens letterboxd.com et boucle sur l'export (testé le 01/12).
-const EXPORT_URL = "letterboxd.com/settings/data/";
+type Meta = Parameters<typeof wrappedData>[1][string];
+const POSTER = (p: string | null | undefined) => (p ? `https://image.tmdb.org/t/p/w342${p}` : null);
 
 export default function Wrapped2026() {
-  const [status, setStatus] = useState("");
-  const [copied, setCopied] = useState(false);
+  const guichet = useRef<HTMLIFrameElement>(null);
+  const ready = useRef<string | null>(null);
   const [player, setPlayer] = useState<string | null>(null);
-  // Le rideau s'affiche tout de suite ; les données lui sont envoyées dès que les films sont retrouvés.
-  const frame = useRef<HTMLIFrameElement>(null);
-  const pending = useRef<{ data: unknown; loaded: boolean }>({ data: null, loaded: false });
-  const flush = () => {
-    const { data, loaded } = pending.current;
-    if (data && loaded) frame.current?.contentWindow?.postMessage({ w26: data }, location.origin);
-  };
 
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(EXPORT_URL);
-      setCopied(true);
-    } catch {
-      setStatus("Copie impossible : sélectionne le lien à la main.");
-    }
-  }
+  useEffect(() => {
+    const tell = (msg: object) => guichet.current?.contentWindow?.postMessage(msg, location.origin);
 
-  async function read(file: File | undefined) {
-    if (!file) return;
-    try {
-      setStatus("Lecture de ton export…");
-      const summary = exportSummary(await unzipText(await file.arrayBuffer()));
-      if (!summary.diary.length) {
-        setStatus(`Aucun film daté de ${YEAR} dans ton journal Letterboxd : le wrapped part des dates de visionnage.`);
-        return;
+    async function play(file: File) {
+      try {
+        const summary = exportSummary(await unzipText(await file.arrayBuffer()));
+        if (!summary.diary.length) return tell({ w26error: "Je ne trouve aucun film daté de 2026 dans ton journal Letterboxd : le wrapped part des dates de visionnage." });
+        const top = topRecent(summary);
+        const films = filmsToMatch(summary).sort((a, b) => Number(top.includes(`${b.t}|${b.y}`)) - Number(top.includes(`${a.t}|${a.y}`)));
+        const template = fetch("/wrapped-2026-player.html").then((r) => r.text());
+        const res = await fetch("/api/wrapped-2026", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username: summary.username, films }) });
+        if (!res.ok || !res.body) {
+          const body = await res.json().catch(() => ({}));
+          return tell({ w26error: body.error ?? "Impossible de retrouver tes films pour l'instant, réessaie dans quelques minutes." });
+        }
+        // Flux NDJSON : { total }, puis une ligne par film.
+        const meta: Record<string, Meta | null> = {};
+        const reader = res.body.getReader(), decoder = new TextDecoder();
+        let buffer = "", total = films.length, done = 0;
+        for (;;) {
+          const { value, done: end } = await reader.read();
+          if (end) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n");
+          buffer = lines.pop() ?? "";
+          for (const line of lines.filter(Boolean)) {
+            const msg = JSON.parse(line);
+            if (msg.total !== undefined) total = msg.total;
+            else {
+              meta[msg.k] = msg.m;
+              done++;
+              if (top.includes(msg.k)) tell({ w26posters: top.map((k) => POSTER(meta[k]?.p)) });
+            }
+            tell({ w26progress: { n: done, total } });
+          }
+        }
+        const data = JSON.stringify(wrappedData(summary, meta)).replace(/</g, "\\u003c");
+        ready.current = (await template).replace("__DATA__", () => data);
+        tell({ w26ready: { user: summary.username, films: new Set(summary.diary.map((r) => `${r.Name}|${r.Year}`)).size } });
+      } catch {
+        tell({ w26error: "Je n'arrive pas à lire ce fichier. Il faut le ZIP tel que Letterboxd le télécharge." });
       }
-      const films = filmsToMatch(summary);
-      setStatus(`On prépare ta séance : ${films.length} films à retrouver…`);
-      const match = fetch("/api/wrapped-2026", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username: summary.username, films }) });
-      const template = await (await fetch("/wrapped-2026-player.html")).text();
-      pending.current = { data: null, loaded: false };
-      setPlayer(template.replace("__DATA__", "null"));
-      const res = await match;
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setPlayer(null);
-        setStatus(body.error ?? "Impossible de retrouver tes films pour l'instant, réessaie dans quelques minutes.");
-        return;
-      }
-      pending.current.data = wrappedData(summary, body.films ?? {});
-      flush();
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Fichier illisible.");
     }
-  }
 
-  if (player) {
-    return (
-      <iframe ref={frame} className="w26Player" srcDoc={player} title={`Mon wrapped ${YEAR}`} allow="clipboard-write"
-        onLoad={() => { pending.current.loaded = true; flush(); }} />
-    );
-  }
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== location.origin || e.source !== guichet.current?.contentWindow) return;
+      if (e.data?.w26file instanceof File) play(e.data.w26file);
+      if (e.data?.w26curtain && ready.current) setPlayer(ready.current);
+    };
+    addEventListener("message", onMessage);
+    return () => removeEventListener("message", onMessage);
+  }, []);
 
-  return (
-    <main className="pageShell legalShell">
-      <header className="siteHeader">
-        <BrandLockup />
-      </header>
-      <article className="legalArticle">
-        <h1>Ton année {YEAR} en films</h1>
-        <div className="legalLede">
-          <p>Toute ton année de cinéma, à partir de ton export Letterboxd. Ton fichier est lu sur ton appareil.</p>
-        </div>
-
-        <h2>1. Récupère ton export</h2>
-        <p>
-          Copie ce lien, colle-le dans la barre d&apos;adresse de ton navigateur, connecte-toi si besoin, puis descends jusqu&apos;à
-          « Export your data ». Un fichier ZIP se télécharge.
-        </p>
-        <p>
-          <strong>{EXPORT_URL}</strong>{" "}
-          <button type="button" className="w26Btn" onClick={copy}>{copied ? "Lien copié" : "Copier le lien"}</button>
-        </p>
-
-        <h2>2. Dépose le fichier ici</h2>
-        <p>
-          <input type="file" accept=".zip,application/zip" onChange={(event) => read(event.target.files?.[0])} />
-        </p>
-        {status && <p role="status">{status}</p>}
-      </article>
-    </main>
-  );
+  return player
+    ? <iframe className="w26Player" srcDoc={player} title="Mon wrapped 2026" allow="clipboard-write" />
+    : <iframe ref={guichet} className="w26Player" src="/wrapped-2026-guichet.html" title="Ton année 2026 en films" allow="clipboard-write" />;
 }

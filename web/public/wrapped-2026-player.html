@@ -53,12 +53,12 @@ button{font:inherit;cursor:pointer;border:0}
 
 /* ---------- Rideau = Fifty actuel ---------- */
 .front{position:fixed;inset:0;z-index:30;pointer-events:none}
-.half{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#0f1a2b 0 26px,#13213a 26px 40px,#0c1625 40px 56px);transition:transform 1.9s cubic-bezier(.7,0,.25,1);pointer-events:auto}
+.half{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#8f1c15 0 22px,#a8231b 22px 34px,#7d1712 34px 48px);transition:transform 1.9s cubic-bezier(.7,0,.25,1);pointer-events:auto}
 .half.l{left:0;transform-origin:left;box-shadow:inset -30px 0 40px rgba(0,0,0,.35)}
 .half.r{right:0;transform-origin:right;box-shadow:inset 30px 0 40px rgba(0,0,0,.35)}
 .front.open .half.l{transform:translateX(-102%) scaleX(.55)}
 .front.open .half.r{transform:translateX(102%) scaleX(.55)}
-.fiftyUi{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:22px;text-align:center;color:#fff8e5;pointer-events:auto;transition:opacity .5s}
+.fiftyUi{display:none!important;position:absolute;inset:0;place-items:center;align-content:center;gap:22px;text-align:center;color:#fff8e5;pointer-events:auto;transition:opacity .5s}
 .front.open .fiftyUi{opacity:0;pointer-events:none}
 .brand{display:flex;align-items:center;gap:10px;font-family:Besley,Georgia,serif;font-weight:700;font-size:22px}
 .reel{display:inline-flex;gap:3px}.reel i{width:10px;height:10px;border-radius:50%}
@@ -183,7 +183,7 @@ button{font:inherit;cursor:pointer;border:0}
 .on .oo i{animation:stretch .35s both;animation-delay:calc(var(--i) * 90ms + 400ms)}
 @keyframes stretch{from{opacity:0;transform:scaleX(0)}}
 .post{position:relative;flex:none;aspect-ratio:2/3;border-radius:1.6cqw;overflow:hidden;background:repeating-linear-gradient(135deg,#2a2622 0 2cqw,#34302b 2cqw 4cqw);color:#f3ede2;display:flex;flex-direction:column;justify-content:flex-end;padding:1.6cqw;text-align:left;box-shadow:0 1cqw 2.5cqw rgba(0,0,0,.28)}
-.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.post.img::before{display:none}
+.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.post img.ok{opacity:1}
 .post::before{content:"affiche";position:absolute;top:1.4cqw;left:1.6cqw;font-size:2cqw;font-weight:700;letter-spacing:.04em;opacity:.55}
 .post b{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:var(--fs,3.4cqw);line-height:.95}
 .tk{display:flex;gap:4cqw;align-items:center}
@@ -315,7 +315,7 @@ button{font:inherit;cursor:pointer;border:0}
   <div class="beam"></div>
   <div class="walls"><i class="sconce" style="left:4%"></i><i class="sconce" style="right:4%"></i></div>
   <div class="screen" id="screen">
-    <div class="leader flicker"><div class="grain"></div><div class="ring"></div><div class="ring r2"></div><div class="sweep" id="sweep"></div><div class="num" id="num">5</div><i class="scratch"></i></div>
+    <div class="leader flicker"><div class="grain"></div><div class="ring"></div><div class="ring r2"></div><div class="sweep" id="sweep"></div><div class="num" id="num">10</div><i class="scratch"></i></div>
   </div>
   <svg class="seats" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a1a17"/><stop offset=".35" stop-color="#2a0e0c"/><stop offset="1" stop-color="#0c0403"/></linearGradient>
@@ -414,7 +414,8 @@ const nonstop = (h) => { const d = Math.floor(h / 24), r = h % 24, w = Math.floo
   const parts = w ? [plur(w, "semaine"), j ? plur(j, "jour") : ""] : [plur(d, "jour")];
   return parts.filter(Boolean).join(", ") + (r ? ` et ${plur(r, "heure")}` : ""); };
 // Affiche TMDB quand le film est rattaché, sinon cadre avec le titre.
-const post = (f, cls = "") => f && f.p ? `<div class="post img ${cls}"><img src="https://image.tmdb.org/t/p/w342${esc(f.p)}" alt="${esc(f.t)}" loading="lazy" decoding="async"></div>` : `<div class="post ${cls}"><b>${esc(f ? f.t : "")}</b></div>`;
+// Affiche visible seulement une fois chargée ; en cas d'échec, le cadre garde le titre (jamais d'image cassée).
+const post = (f, cls = "") => f && f.p ? `<div class="post img ${cls}"><b>${esc(f.t)}</b><img src="https://image.tmdb.org/t/p/w342${esc(f.p)}" alt="" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="this.remove()"></div>` : `<div class="post ${cls}"><b>${esc(f ? f.t : "")}</b></div>`;
 
 /* ---------- Écrans ---------- */
 const S = [];
@@ -758,7 +759,7 @@ async function intro() {
   await wait(900); $("#screen").classList.add("lit");
   const sw = $("#sweep");
   // L'amorce reprend tant que les films ne sont pas tous retrouvés.
-  do for (const n of [5, 4, 3, 2, 1]) {
+  do for (const n of [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]) {
     if (started) return;
     $("#num").textContent = n;
     const s = performance.now();
@@ -767,7 +768,8 @@ async function intro() {
   $("#flash").classList.add("go");
   await wait(280); startStories();
 }
-$("#go").addEventListener("click", intro);
+// Le guichet vient de fermer le rideau : il s'ouvre tout seul sur la salle.
+setTimeout(intro, 500);
 $("#skip").addEventListener("click", startStories);
 }
 </script>

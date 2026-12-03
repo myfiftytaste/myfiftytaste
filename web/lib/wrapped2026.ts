@@ -38,6 +38,13 @@ export type ExportSummary = ReturnType<typeof exportSummary>;
 export const filmsToMatch = (s: ExportSummary) =>
   Array.from(new Map(s.diary.filter((r) => Number(r.Year)).map((r) => [`${r.Name}|${r.Year}`, { t: r.Name, y: Number(r.Year) }])).values());
 
+/** Les trois films les mieux notés parmi les 40 dernières séances (affiches du guichet), clé « titre|année ». */
+export function topRecent(s: ExportSummary): string[] {
+  const recent = s.diary.slice(-40).filter((r) => Number(r.Rating) && Number(r.Year)).reverse();
+  const best = [...recent].sort((a, b) => Number(b.Rating) - Number(a.Rating)); // tri stable : à note égale, le plus récent d'abord
+  return Array.from(new Set(best.map((r) => `${r.Name}|${r.Year}`))).slice(0, 3);
+}
+
 /** Objet D attendu par le lecteur de stories. */
 export function wrappedData(s: ExportSummary, meta: Record<string, Meta | null>) {
   const none: Meta = { rt: null, g: [], c: [], dir: [], gd: [], p: null, avg: null, w: null };
