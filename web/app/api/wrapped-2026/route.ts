@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
 
   const rss = await rssTmdbIds(username);
   const result: Record<string, (FilmMeta & { avg: number | null; w: number | null }) | null> = {};
-  await mapLimit(films as { t: string; y: number }[], 8, async ({ t, y }) => {
+  await mapLimit(films as { t: string; y: number }[], 12, async ({ t, y }) => {
     try {
       const id = rss.get(`${t}|${y}`) ?? (await findTmdbId(t, y, key));
       const [avg, w] = communityFor(t, y) ?? [null, null];

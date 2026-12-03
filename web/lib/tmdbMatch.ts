@@ -68,12 +68,10 @@ async function getJson(url: string, key: string) {
 async function candidates(title: string, year: number, key: string): Promise<TmdbCandidate[]> {
   const q = encodeURIComponent(title);
   const urls = [`${API}/search/movie?query=${q}&year=${year}`, `${API}/search/movie?query=${q}&primary_release_year=${year}`, `${API}/search/movie?query=${q}`];
+  // Les trois recherches partent ensemble ; l'ordre de fusion reste celui de Python.
+  const pages = await Promise.all(urls.map((url) => getJson(url, key).then((d) => d.results ?? [], () => [])));
   const seen = new Set<number>(), merged: TmdbCandidate[] = [];
-  for (const url of urls) {
-    try {
-      for (const r of (await getJson(url, key)).results ?? []) if (!seen.has(r.id)) { seen.add(r.id); merged.push(r); }
-    } catch { /* stratégie suivante, comme côté Python */ }
-  }
+  for (const r of pages.flat()) if (!seen.has(r.id)) { seen.add(r.id); merged.push(r); }
   return merged;
 }
 

@@ -345,7 +345,11 @@ button{font:inherit;cursor:pointer;border:0}
 </script>
 <script>
 {
-const D = __DATA__;
+// Données : injectées dans la page, ou envoyées plus tard par Fifty (postMessage) pendant que l'intro tourne.
+const DATA = __DATA__;
+let gotData; const ready = new Promise((r) => (gotData = r));
+let isReady = false; ready.then(() => (isReady = true));
+if (DATA) gotData(DATA); else addEventListener("message", (e) => { if (e.source === parent && e.data && e.data.w26) gotData(e.data.w26); });
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nf = (n, d = 0) => n.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -361,6 +365,7 @@ const rEn = new Intl.DisplayNames(["en"], { type: "region" }), rFr = new Intl.Di
 for (let a = 65; a <= 90; a++) for (let b = 65; b <= 90; b++) { const c = String.fromCharCode(a, b); try { const n = rEn.of(c); if (n && n !== c && !iso.has(n)) iso.set(n, c); } catch {} }
 const pays = (n) => (/^[A-Z]{2}$/.test(n) ? rFr.of(n) : iso.has(n) ? rFr.of(iso.get(n)) : n);
 
+const build = (D) => {
 /* ---------- Calculs ---------- */
 const F = D.films, Y = D.year;
 const films = new Set(F.map((f) => f.t + "|" + f.y)).size;
@@ -730,6 +735,9 @@ frame.addEventListener("click", (e) => {
 });
 $("#close").addEventListener("click", () => location.reload());
 
+return { start: () => { show(0); raf = requestAnimationFrame(tick); } };
+};
+
 /* ---------- Intro : rideau, salle, amorce ---------- */
 const near = $("#nearRow"), far = $("#farRow");
 for (let i = 0; i < 9; i++) far.innerHTML += `<rect x="${i * 46 - 8}" y="120" width="38" height="60" rx="10" fill="url(#sg)" opacity=".7"/>`;
@@ -738,22 +746,24 @@ const hall = $("#hall");
 for (let i = 0; i < 26; i++) { const d = document.createElement("i"); d.className = "dust"; d.style.left = 30 + Math.random() * 40 + "%"; d.style.top = 10 + Math.random() * 45 + "%"; d.style.animationDelay = Math.random() * 7 + "s"; hall.appendChild(d); }
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let started = false;
-function startStories() {
+async function startStories() {
   if (started) return; started = true;
   $("#skip").remove(); $("#front").style.display = "none";
-  $("#stories").classList.add("live"); show(0); raf = requestAnimationFrame(tick);
+  const player = build(await ready); // la salle reste à l'écran si les données arrivent encore
+  $("#stories").classList.add("live"); player.start();
 }
 async function intro() {
   $("#front").classList.add("open");
   await wait(1700); hall.classList.add("on");
   await wait(900); $("#screen").classList.add("lit");
   const sw = $("#sweep");
-  for (const n of [5, 4, 3, 2, 1]) {
+  // L'amorce reprend tant que les films ne sont pas tous retrouvés.
+  do for (const n of [5, 4, 3, 2, 1]) {
     if (started) return;
     $("#num").textContent = n;
     const s = performance.now();
     await new Promise((res) => { const f = (t) => { const p = Math.min(1, (t - s) / 950); sw.style.setProperty("--a", p * 360 + "deg"); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
-  }
+  } while (!isReady);
   $("#flash").classList.add("go");
   await wait(280); startStories();
 }

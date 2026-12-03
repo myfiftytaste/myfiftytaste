@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import BrandLockup from "./BrandLockup";
 import { unzipText } from "../lib/letterboxdExport";
 import { exportSummary, filmsToMatch, wrappedData, YEAR } from "../lib/wrapped2026";
@@ -16,6 +16,13 @@ export default function Wrapped2026() {
   const [status, setStatus] = useState("");
   const [copied, setCopied] = useState(false);
   const [player, setPlayer] = useState<string | null>(null);
+  // Le rideau s'affiche tout de suite ; les données lui sont envoyées dès que les films sont retrouvés.
+  const frame = useRef<HTMLIFrameElement>(null);
+  const pending = useRef<{ data: unknown; loaded: boolean }>({ data: null, loaded: false });
+  const flush = () => {
+    const { data, loaded } = pending.current;
+    if (data && loaded) frame.current?.contentWindow?.postMessage({ w26: data }, location.origin);
+  };
 
   async function copy() {
     try {
@@ -37,24 +44,29 @@ export default function Wrapped2026() {
       }
       const films = filmsToMatch(summary);
       setStatus(`On prépare ta séance : ${films.length} films à retrouver…`);
-      const [res, template] = await Promise.all([
-        fetch("/api/wrapped-2026", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username: summary.username, films }) }),
-        fetch("/wrapped-2026-player.html").then((r) => r.text()),
-      ]);
+      const match = fetch("/api/wrapped-2026", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username: summary.username, films }) });
+      const template = await (await fetch("/wrapped-2026-player.html")).text();
+      pending.current = { data: null, loaded: false };
+      setPlayer(template.replace("__DATA__", "null"));
+      const res = await match;
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
+        setPlayer(null);
         setStatus(body.error ?? "Impossible de retrouver tes films pour l'instant, réessaie dans quelques minutes.");
         return;
       }
-      const data = JSON.stringify(wrappedData(summary, body.films ?? {})).replace(/</g, "\\u003c");
-      setPlayer(template.replace("__DATA__", () => data));
+      pending.current.data = wrappedData(summary, body.films ?? {});
+      flush();
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Fichier illisible.");
     }
   }
 
   if (player) {
-    return <iframe className="w26Player" srcDoc={player} title={`Mon wrapped ${YEAR}`} allow="clipboard-write" />;
+    return (
+      <iframe ref={frame} className="w26Player" srcDoc={player} title={`Mon wrapped ${YEAR}`} allow="clipboard-write"
+        onLoad={() => { pending.current.loaded = true; flush(); }} />
+    );
   }
 
   return (
