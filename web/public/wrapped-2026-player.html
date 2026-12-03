@@ -315,7 +315,7 @@ button{font:inherit;cursor:pointer;border:0}
   <div class="beam"></div>
   <div class="walls"><i class="sconce" style="left:4%"></i><i class="sconce" style="right:4%"></i></div>
   <div class="screen" id="screen">
-    <div class="leader flicker"><div class="grain"></div><div class="ring"></div><div class="ring r2"></div><div class="sweep" id="sweep"></div><div class="num" id="num">10</div><i class="scratch"></i></div>
+    <div class="leader flicker"><div class="grain"></div><div class="ring"></div><div class="ring r2"></div><div class="sweep" id="sweep"></div><div class="num" id="num">5</div><i class="scratch"></i></div>
   </div>
   <svg class="seats" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a1a17"/><stop offset=".35" stop-color="#2a0e0c"/><stop offset="1" stop-color="#0c0403"/></linearGradient>
@@ -759,7 +759,7 @@ async function intro() {
   await wait(900); $("#screen").classList.add("lit");
   const sw = $("#sweep");
   // L'amorce reprend tant que les films ne sont pas tous retrouvés.
-  do for (const n of [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]) {
+  do for (const n of [5, 4, 3, 2, 1]) {
     if (started) return;
     $("#num").textContent = n;
     const s = performance.now();
