@@ -7,7 +7,7 @@ import { exportSummary, filmsToMatch, topRecent, wrappedData } from "../lib/wrap
 // Page /2026 : guichet (public/wrapped-2026-guichet.html) où l'on dépose son export Letterboxd, compteur réel pendant
 // le rattachement TMDB (flux de /api/wrapped-2026), puis le rideau tombe et le lecteur de stories prend le relais
 // (public/wrapped-2026-player.html). Les deux pages sont chargées dans un cadre pour garder leur CSS et leur JS tels quels.
-// shortcut: rien n'est enregistré pour l'instant (décision : enregistrer un résumé), à ajouter avec une migration Neon.
+// Le résumé est enregistré 90 jours (lib/wrapped2026Store.ts) pour être revu et partagé par un lien à code imprévisible.
 
 type Meta = Parameters<typeof wrappedData>[1][string];
 const POSTER = (p: string | null | undefined) => (p ? `https://image.tmdb.org/t/p/w342${p}` : null);
@@ -15,6 +15,7 @@ const POSTER = (p: string | null | undefined) => (p ? `https://image.tmdb.org/t/
 export default function Wrapped2026() {
   const guichet = useRef<HTMLIFrameElement>(null);
   const ready = useRef<string | null>(null);
+  const link = useRef<string | null>(null);
   const [player, setPlayer] = useState<string | null>(null);
 
   useEffect(() => {
@@ -53,7 +54,13 @@ export default function Wrapped2026() {
             tell({ w26progress: { n: done, total } });
           }
         }
-        const data = JSON.stringify(wrappedData(summary, meta)).replace(/</g, "\\u003c");
+        // Enregistrement (90 jours) pour revoir et partager : en cas d'échec, le wrapped se joue quand même, sans lien.
+        const wrapped: ReturnType<typeof wrappedData> & { link?: string } = wrappedData(summary, meta);
+        const saved = await fetch("/api/wrapped-2026/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(wrapped) })
+          .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        if (saved?.id) wrapped.link = `${location.origin}/2026/${saved.id}`;
+        link.current = saved?.id ? `/2026/${saved.id}` : null;
+        const data = JSON.stringify(wrapped).replace(/</g, "\\u003c");
         ready.current = (await template).replace("__DATA__", () => data);
         tell({ w26ready: { user: summary.username, films: new Set(summary.diary.map((r) => `${r.Name}|${r.Year}`)).size } });
       } catch {
@@ -64,7 +71,11 @@ export default function Wrapped2026() {
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== location.origin || e.source !== guichet.current?.contentWindow) return;
       if (e.data?.w26file instanceof File) play(e.data.w26file);
-      if (e.data?.w26curtain && ready.current) setPlayer(ready.current);
+      if (e.data?.w26curtain && ready.current) {
+        // Le lien enregistré devient l'adresse de la page : recharger ou partager rouvre ce wrapped.
+        if (link.current) history.replaceState(null, "", link.current);
+        setPlayer(ready.current);
+      }
     };
     addEventListener("message", onMessage);
     return () => removeEventListener("message", onMessage);

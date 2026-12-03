@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import BrandLockup from "../BrandLockup";
 
 // Gabarit commun aux pages Mentions légales et Confidentialité (lot 9).
-export const LEGAL_UPDATED = "27 octobre 2026";
+export const LEGAL_UPDATED = "3 décembre 2026";
 export const CONTACT_EMAIL = "contact@50films.fr";
 
 export function Contact() {

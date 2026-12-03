@@ -52,7 +52,6 @@ export function wrappedData(s: ExportSummary, meta: Record<string, Meta | null>)
     const m = meta[`${r.Name}|${r.Year}`] ?? none;
     return {
       t: r.Name, y: Number(r.Year) || null, d: r["Watched Date"], r: Number(r.Rating) || null, rw: r.Rewatch === "Yes",
-      tags: (r.Tags ?? "").split(",").map((x) => x.trim()).filter(Boolean),
       rt: m.rt, g: m.g, c: m.c, dir: m.dir, gd: m.gd, p: m.p, avg: m.avg, w: m.w,
     };
   });

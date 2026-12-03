@@ -620,7 +620,8 @@ add("repeating-linear-gradient(135deg,var(--blue) 0 8cqw,var(--red) 8cqw 16cqw,v
     </div>
     <div class="hdr" style="align-items:flex-end"><small>Dernier film : ${esc(last.t)}, le ${fdate(last.d)}</small><span class="sig"><svg class="logo" viewBox="0 0 75 41" aria-hidden="true"><use href="#flogo"/></svg>Fifty</span></div>
   </div>
-  <div class="acts in" style="--i:2"><button id="copy">Copier le résumé</button><button class="alt" id="again">Revoir</button></div>
+  <div class="acts in" style="--i:2"><button id="copy">${D.link ? "Copier mon lien" : "Copier le résumé"}</button><button class="alt" id="again">Revoir</button></div>
+  ${D.mode === "view" ? `<a ${I(3)} class="go in" href="/2026" target="_top">Fais le tien</a>` : ""}
   <p ${I(3)} class="more in">Tu veux plus de détails sur tes 50 derniers films ? Ou juste tenter de deviner le poster de la semaine ?</p>
   <a ${I(4)} class="go in" href="https://50films.fr" target="_top"><svg class="logo" viewBox="0 0 75 41" aria-hidden="true"><use href="#flogo"/></svg>Découvrir Fifty</a>`, 30000, "fin");
 
@@ -730,7 +731,7 @@ addEventListener("keydown", (e) => { if (!$("#stories").classList.contains("live
 frame.addEventListener("click", (e) => {
   if (e.target.id === "again") show(0);
   if (e.target.id === "copy") {
-    const txt = `Mon année ${Y} en films : ${films} films, au moins ${hours} h, ${dates.length} jours de cinéma, ${countries.length} pays, note moyenne ${nf(avg, 2)}. #FiftyWrapped`;
+    const txt = `Mon année ${Y} en films : ${films} films, ${hours} h, ${dates.length} jours de cinéma, ${countries.length} pays, note moyenne ${nf(avg, 2)}.${D.link ? " " + D.link : ""}`;
     navigator.clipboard.writeText(txt).then(() => (e.target.textContent = "Copié"), () => (e.target.textContent = "Copie impossible"));
   }
 });
