@@ -53,6 +53,25 @@ export default function ConfidentialitePage() {
             </tr>
             <tr>
               <td data-label="Données">
+                Wrapped 2026 (page /2026) : ton export Letterboxd est lu sur ton appareil et n&apos;est jamais envoyé.
+                Seuls les titres et années des films de ton journal 2026 partent vers Fifty pour être retrouvés sur TMDB.
+                Pour que tu puisses revoir et partager ton wrapped, son résumé est enregistré : pseudo, films de 2026
+                (titre, année, date, note, revisionnage, données TMDB), compteurs (critiques, mots, watchlist,
+                « j&apos;aime ») et un extrait de 900 caractères au plus de ta plus longue critique de l&apos;année. Ni le
+                fichier, ni les tags, ni les titres de ta watchlist.
+              </td>
+              <td data-label="Pourquoi">
+                Afficher ton wrapped 2026 et le rouvrir par son lien, que seules les personnes à qui tu l&apos;envoies
+                peuvent ouvrir (il contient un code impossible à deviner).
+              </td>
+              <td data-label="Base légale">Intérêt légitime : fournir le service que tu demandes en déposant ton export.</td>
+              <td data-label="Conservation">
+                <strong>90 jours</strong> après le dépôt, puis effacement automatique. Les films retrouvés sur TMDB sont
+                gardés dans un cache commun qui ne contient rien de personnel (titre, année, données du film).
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Données">
                 Historique des calculs : pseudo, indicateurs du profil (moyennes, genres, pays…) et liste des films
                 analysés.
               </td>
@@ -181,6 +200,16 @@ export default function ConfidentialitePage() {
               <td data-label="Type">Cookie</td>
               <td data-label="À quoi il sert">Retenir le pseudo saisi sur l&apos;accueil, pour l&apos;onglet « Mon Wrapped ».</td>
               <td data-label="Durée">1 an</td>
+            </tr>
+            <tr>
+              <td data-label="Nom">
+                <code>fifty_wrapped_2026</code>
+              </td>
+              <td data-label="Type">Stockage local du navigateur</td>
+              <td data-label="À quoi il sert">
+                Retenir le lien de ton wrapped 2026, pour te proposer de le revoir quand tu reviens sur /2026.
+              </td>
+              <td data-label="Durée">90 jours (ignoré au-delà)</td>
             </tr>
             <tr>
               <td data-label="Nom">
