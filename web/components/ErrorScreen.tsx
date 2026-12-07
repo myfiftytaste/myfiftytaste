@@ -6,7 +6,8 @@
 
 type ErrorCode = "user_not_found" | "profile_private" | "no_films" | "rate_limited" | "internal_error" | "timeout";
 
-const ERROR_CONTENT: Record<ErrorCode, { title: string; message: string; showRetry: boolean }> = {
+// guess : sortie vers FiftyGuess, qui n'a besoin que du pseudo (cookie fifty_owner posé dès le lancement du profil).
+const ERROR_CONTENT: Record<ErrorCode, { title: string; message: string; showRetry: boolean; guess?: boolean }> = {
   user_not_found: {
     title: "Nice try, kiddo…",
     message: "Ce pseudo n’existe pas sur Letterboxd. Vérifie l’orthographe et réessaie.",
@@ -20,8 +21,9 @@ const ERROR_CONTENT: Record<ErrorCode, { title: string; message: string; showRet
   },
   no_films: {
     title: "You’re new in town?",
-    message: "Ce profil Letterboxd n’a aucun film loggé (pour l’instant !) — impossible d’en tirer un profil.",
+    message: "Ce profil Letterboxd n’a aucun film loggé (pour l’instant !), impossible d’en tirer un profil. En attendant, tu peux déjà jouer à FiftyGuess.",
     showRetry: false,
+    guess: true,
   },
   rate_limited: {
     title: "Letterboxd’s watching.",
@@ -57,10 +59,15 @@ export default function ErrorScreen({ username, errorCode }: { username: string;
               Réessayer
             </a>
           )}
+          {content.guess && (
+            <a className="loadingErrorPrimary" href="/jeu">
+              Jouer à FiftyGuess
+            </a>
+          )}
           {/* Rechargement complet de l'accueil après une erreur, comme avant Next 16. */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a
-            className={content.showRetry ? "loadingErrorSecondary" : "loadingErrorPrimary"}
+            className={content.showRetry || content.guess ? "loadingErrorSecondary" : "loadingErrorPrimary"}
             href="/"
           >
             Essaie un autre pseudo
