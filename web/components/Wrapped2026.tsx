@@ -21,9 +21,11 @@ export default function Wrapped2026() {
   useEffect(() => {
     const tell = (msg: object) => guichet.current?.contentWindow?.postMessage(msg, location.origin);
 
-    async function play(file: File) {
+    async function play(input: File | Record<string, string>) {
       try {
-        const summary = exportSummary(await unzipText(await file.arrayBuffer()));
+        const files = input instanceof File ? await unzipText(await input.arrayBuffer()) : input;
+        if (!files["diary.csv"]) return tell({ w26error: "Je ne trouve pas ton journal (diary.csv) là-dedans. Il faut l'export Letterboxd : le ZIP, ou le dossier si ton ordinateur l'a dézippé." });
+        const summary = exportSummary(files);
         if (!summary.diary.length) return tell({ w26error: "Je ne trouve aucun film daté de 2026 dans ton journal Letterboxd : le wrapped part des dates de visionnage." });
         const top = topRecent(summary);
         const films = filmsToMatch(summary).sort((a, b) => Number(top.includes(`${b.t}|${b.y}`)) - Number(top.includes(`${a.t}|${a.y}`)));
@@ -68,13 +70,14 @@ export default function Wrapped2026() {
         ready.current = (await template).replace("__DATA__", () => data);
         tell({ w26ready: { user: summary.username, films: new Set(summary.diary.map((r) => `${r.Name}|${r.Year}`)).size } });
       } catch {
-        tell({ w26error: "Je n'arrive pas à lire ce fichier. Il faut le ZIP tel que Letterboxd le télécharge." });
+        tell({ w26error: "Je n'arrive pas à lire ce fichier. Il faut le ZIP tel que Letterboxd le télécharge (ou le dossier, si ton ordinateur l'a dézippé)." });
       }
     }
 
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== location.origin || e.source !== guichet.current?.contentWindow) return;
       if (e.data?.w26file instanceof File) play(e.data.w26file);
+      else if (e.data?.w26files && typeof e.data.w26files === "object") play(e.data.w26files);
       if (e.data?.w26curtain && ready.current) {
         // Le lien enregistré devient l'adresse de la page : recharger ou partager rouvre ce wrapped.
         if (link.current) history.replaceState(null, "", link.current);
