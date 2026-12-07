@@ -171,11 +171,21 @@ function reset(message) {
 }
 function deposit(file) {
   if (!file) return;
+  start(); send({ w26file: file });
+}
+// Safari sur Mac dézippe l'export tout seul : on accepte aussi le dossier glissé, en lisant ses CSV.
+async function depositDir(dir) {
+  start();
+  const read = (path) => new Promise((ok) => dir.getFile(path, {}, (f) => f.file((x) => x.text().then(ok, () => ok(null)), () => ok(null)), () => ok(null)));
+  const files = {};
+  for (const n of ["profile.csv", "diary.csv", "reviews.csv", "watchlist.csv", "likes/films.csv"]) { const t = await read(n); if (t != null) files[n] = t; }
+  send({ w26files: files });
+}
+function start() {
   wake(); linkRow.style.display = "none"; slot.style.display = "none";
   speak("Hein ? Ah, un client ! Je retrouve tes films un par un.");
   tk.innerHTML = `<small>SÉANCE 2026 · TICKET N°1</small><p class="d" id="cnt">…</p><div class="bar"><i id="bar"></i></div><p style="font-size:12px">films retrouvés</p>`;
   out.style.height = tk.scrollHeight + 22 + "px";
-  send({ w26file: file });
 }
 // Affiches : visibles seulement une fois l'image chargée ; sinon le point d'interrogation reste.
 function posters(urls) {
@@ -211,7 +221,8 @@ $("#copy").addEventListener("click", (e) => {
 document.addEventListener("visibilitychange", () => { if (document.hidden && !slot.style.display) sleep(); });
 ["dragenter", "dragover"].forEach((ev) => slot.addEventListener(ev, (e) => { e.preventDefault(); slot.classList.add("over"); }));
 slot.addEventListener("dragleave", () => slot.classList.remove("over"));
-slot.addEventListener("drop", (e) => { e.preventDefault(); slot.classList.remove("over"); deposit(e.dataTransfer.files[0]); });
+slot.addEventListener("drop", (e) => { e.preventDefault(); slot.classList.remove("over"); const entry = e.dataTransfer.items?.[0]?.webkitGetAsEntry?.();
+  if (entry?.isDirectory) depositDir(entry); else deposit(e.dataTransfer.files[0]); });
 $("#file").addEventListener("change", (e) => deposit(e.target.files[0]));
 }
 </script>
