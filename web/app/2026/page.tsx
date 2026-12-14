@@ -4,7 +4,7 @@ import { loadWrapped } from "../../lib/wrapped2026Store";
 
 type Props = { searchParams: Promise<{ avec?: string | string[] }> };
 
-// Lien « Compare-toi à moi » : /2026?avec=<code du wrapped de qui l'envoie>.
+// Lien « Défier un.e ami.e » : /2026?avec=<code du wrapped de qui l'envoie>.
 async function inviter(searchParams: Props["searchParams"]) {
   const avec = (await searchParams).avec;
   if (typeof avec !== "string") return null;

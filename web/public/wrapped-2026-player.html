@@ -96,7 +96,7 @@ button{font:inherit;cursor:pointer;border:0}
 .ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:7cqw;height:7cqw;border-radius:50%;background:var(--blue);transform:translateY(-50%)}
 .ticket::before{left:-3.5cqw}.ticket::after{right:-3.5cqw}
 .ticket .d{font-size:9cqw}.ticket small{display:block;font-size:3.2cqw;font-weight:700;letter-spacing:.06em;border-bottom:2px dashed #bbb;padding-bottom:2cqw;margin-bottom:3cqw}
-/* ---------- Comparaison entre deux wrapped (lien « Compare-toi à moi ») ---------- */
+/* ---------- Comparaison entre deux wrapped (lien « Défier un.e ami.e ») ---------- */
 .xhd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;gap:2cqw}
 .xhd p{font-size:var(--fz,8cqw);white-space:nowrap}
 .xhd p:first-child{text-align:right;color:var(--yellow)}.xhd p:last-child{text-align:left;color:var(--pink)}
@@ -843,7 +843,7 @@ add("repeating-linear-gradient(135deg,var(--blue) 0 8cqw,var(--red) 8cqw 16cqw,v
     </div>
     <div class="hdr" style="align-items:flex-end"><small>Dernier film : ${esc(last.t)}, le ${fdate(last.d)}</small><span class="sig"><svg class="logo" viewBox="0 0 75 41" aria-hidden="true"><use href="#flogo"/></svg>Fifty</span></div>
   </div>
-  <div class="acts in" style="--i:2">${mine && myId ? (V ? `<button id="duo">Envoie notre comparaison à ${esc(V.user)}</button>` : `<button id="invite">Compare-toi à moi</button>`) : ""}<button class="alt" id="copy">Copier pour partager</button><button class="alt" id="again">Revoir</button>${mine && D.link ? `<button class="lnk" id="keep">Retrouver mon wrapped</button>` : ""}</div>
+  <div class="acts in" style="--i:2">${mine && myId ? (V ? `<button id="duo">Envoie notre comparaison à ${esc(V.user)}</button>` : `<button id="invite">Défier un.e ami.e</button>`) : ""}<button class="alt" id="copy">Copier pour partager</button><button class="alt" id="again">Revoir</button>${mine && D.link ? `<button class="lnk" id="keep">Retrouver mon wrapped</button>` : ""}</div>
   ${mine ? "" : `<a ${I(3)} class="go in" href="/2026" target="_top">Fais le tien</a>`}
   <p ${I(3)} class="more in">Tu veux plus de détails sur tes 50 derniers films ? Ou juste tenter de deviner le poster de la semaine ?</p>
   <a ${I(4)} class="go in" href="https://50films.fr" target="_top"><svg class="logo" viewBox="0 0 75 41" aria-hidden="true"><use href="#flogo"/></svg>Découvrir Fifty</a>`, 30000, "fin");
@@ -961,9 +961,14 @@ frame.addEventListener("pointerup", (e) => {
 });
 $("#pause").addEventListener("click", () => setPause(!frame.classList.contains("paused")));
 addEventListener("keydown", (e) => { if (!$("#stories").classList.contains("live")) return; if (e.key === "ArrowRight") show(cur + 1); if (e.key === " ") setPause(!paused); if (e.key === "ArrowLeft") show(cur - 1); });
+// Menu de partage natif seulement sur écran tactile (téléphone) ; sur ordinateur il est absent ou ne s'ouvre pas
+// depuis le cadre du lecteur : on copie le texte et le lien, avec un retour visible sur le bouton.
 const share = async (btn, text, url) => {
-  if (navigator.share) { try { await navigator.share({ text, url }); return; } catch (err) { if (err.name === "AbortError") return; } }
-  navigator.clipboard.writeText(`${text} ${url}`).then(() => (btn.textContent = "Lien copié"), () => (btn.textContent = "Copie impossible"));
+  if (navigator.share && matchMedia("(pointer:coarse)").matches) {
+    try { await navigator.share({ text, url }); return; } catch (err) { if (err.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(`${text} ${url}`); btn.textContent = "Lien copié, colle-le à ton ami.e"; }
+  catch { btn.textContent = "Copie impossible"; }
 };
 frame.addEventListener("click", (e) => {
   if (e.target.id === "again") show(0);

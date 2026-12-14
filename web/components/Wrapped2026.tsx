@@ -12,7 +12,7 @@ import { exportSummary, filmsToMatch, topRecent, wrappedData } from "../lib/wrap
 type Meta = Parameters<typeof wrappedData>[1][string];
 const POSTER = (p: string | null | undefined) => (p ? `https://image.tmdb.org/t/p/w342${p}` : null);
 
-// vs : wrapped de la personne qui a envoyé le lien « Compare-toi à moi » (/2026?avec=<code>), comparé à la fin.
+// vs : wrapped de la personne qui a envoyé le lien « Défier un.e ami.e » (/2026?avec=<code>), comparé à la fin.
 export default function Wrapped2026({ vs }: { vs?: { id: string; user: string } & Record<string, unknown> }) {
   const guichet = useRef<HTMLIFrameElement>(null);
   const ready = useRef<string | null>(null);
