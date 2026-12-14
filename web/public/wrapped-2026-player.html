@@ -96,6 +96,76 @@ button{font:inherit;cursor:pointer;border:0}
 .ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:7cqw;height:7cqw;border-radius:50%;background:var(--blue);transform:translateY(-50%)}
 .ticket::before{left:-3.5cqw}.ticket::after{right:-3.5cqw}
 .ticket .d{font-size:9cqw}.ticket small{display:block;font-size:3.2cqw;font-weight:700;letter-spacing:.06em;border-bottom:2px dashed #bbb;padding-bottom:2cqw;margin-bottom:3cqw}
+/* ---------- Comparaison entre deux wrapped (lien « Compare-toi à moi ») ---------- */
+.xhd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;gap:2cqw}
+.xhd p{font-size:var(--fz,8cqw);white-space:nowrap}
+.xhd p:first-child{text-align:right;color:var(--yellow)}.xhd p:last-child{text-align:left;color:var(--pink)}
+.xvs{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:9cqw;background:var(--red);color:#fff;border-radius:50%;width:15cqw;height:15cqw;display:grid;place-items:center;transform:scale(0)}
+.on .xvs{animation:xpunch .5s cubic-bezier(.3,1.6,.5,1) .5s both}
+@keyframes xpunch{from{transform:scale(0) rotate(-30deg)}to{transform:scale(1) rotate(-8deg)}}
+.xrounds{display:grid;gap:2.6cqh;width:100%}
+.xrd{display:grid;gap:1cqw}
+.xrd small{font-size:3.3cqw;font-weight:700;opacity:.65}
+.xrd .b{display:grid;grid-template-columns:1fr 1fr;gap:1cqw;align-items:center}
+.xrd .l,.xrd .r{display:flex;align-items:center;gap:1.6cqw}
+.xrd .l{flex-direction:row-reverse}
+.xrd i{display:block;height:5cqw;border-radius:1cqw;width:0}
+.on .xrd i{animation:xgrow 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 220ms + 700ms)}
+@keyframes xgrow{to{width:var(--w)}}
+.xrd .l i{background:var(--yellow)}.xrd .r i{background:var(--pink)}
+.xrd b{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:6cqw;white-space:nowrap;opacity:.5}
+.xrd b.w{opacity:1}
+.xgl{display:grid;gap:2.2cqh;width:100%}
+.xgr small{display:block;font-size:3.3cqw;font-weight:700;opacity:.65;margin-bottom:1cqw}
+.xpair{position:relative;height:10cqw}
+.xpair span{position:absolute;top:0;max-width:47%;padding:2cqw 3.4cqw;border-radius:99px;font-size:3.8cqw;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xpair .a{left:0;background:var(--yellow)}.xpair .b{right:0;background:var(--pink)}
+.xpair .m{left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;opacity:0;max-width:none}
+.on .xsame .a{animation:xinL .8s cubic-bezier(.3,1.3,.5,1) both;animation-delay:calc(var(--i,0) * 110ms + 1200ms)}
+.on .xsame .b{animation:xinR .8s cubic-bezier(.3,1.3,.5,1) both;animation-delay:calc(var(--i,0) * 110ms + 1200ms)}
+.on .xsame .m{animation:xshow .4s both;animation-delay:calc(var(--i,0) * 110ms + 1750ms)}
+@keyframes xinL{to{left:28%;opacity:0}}@keyframes xinR{to{right:28%;opacity:0}}@keyframes xshow{to{opacity:1}}
+.xcom{display:grid;justify-items:center;gap:1.6cqw}
+.xcom .d{font-size:15cqw}
+.xchips{display:flex;flex-wrap:wrap;gap:1.6cqw;justify-content:center}
+.xchips span{background:#fff;border-radius:99px;padding:1.4cqw 3.2cqw;font-size:3.4cqw;font-weight:600}
+.xscene{perspective:200cqw}
+.xcard{position:relative;width:74cqw;aspect-ratio:7/11;transform-style:preserve-3d;transform:rotateY(180deg)}
+.on .xcard{animation:xflip 1.2s cubic-bezier(.4,0,.2,1) .5s both}
+@keyframes xflip{to{transform:rotateY(0)}}
+.xface,.xback{position:absolute;inset:0;border-radius:3.4cqw;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.xback{transform:rotateY(180deg);background:var(--red);border:2cqw solid #f4ecd8;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 2cqw,transparent 2cqw 4cqw),repeating-linear-gradient(-45deg,rgba(255,255,255,.14) 0 2cqw,transparent 2cqw 4cqw)}
+.xface{background:#f4ecd8;padding:2.4cqw;box-shadow:0 2cqw 4cqw rgba(0,0,0,.4)}
+.xwin{position:relative;width:100%;height:100%;border-radius:2cqw;overflow:hidden;border:.6cqw solid #d9b25a}
+.xtri{position:absolute;inset:0;display:flex;padding:4cqw}
+.xtri img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.xtri img.ok{opacity:1}
+.xtri::after{content:"";position:absolute;inset:0}
+.xtri.up{clip-path:polygon(0 0,100% 0,0 100%);background:linear-gradient(160deg,#c84b2c,#6d1f12 70%);align-items:flex-start}
+.xtri.up::after{background:linear-gradient(135deg,rgba(0,0,0,.7),transparent 55%)}
+.xtri.down{clip-path:polygon(100% 0,100% 100%,0 100%);background:linear-gradient(160deg,#2a3b6e,#0d1430 70%);align-items:flex-end;justify-content:flex-end;text-align:right}
+.xtri.down::after{background:linear-gradient(315deg,rgba(0,0,0,.7),transparent 55%)}
+.xcut{position:absolute;inset:0;background:linear-gradient(to bottom right,transparent calc(50% - .5cqw),#d9b25a calc(50% - .5cqw),#d9b25a calc(50% + .5cqw),transparent calc(50% + .5cqw))}
+.xlab{position:relative;z-index:1;color:#fff;max-width:58%;display:grid;gap:.6cqw;text-align:left}
+.xtri.down .xlab{justify-items:end;text-align:right}
+.xlab svg{width:11cqw}
+.xlab small{font-size:2.8cqw;font-weight:800;color:#d9b25a}
+.xlab b{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:7.4cqw;line-height:.95}
+.xlab span{font-size:3.1cqw;font-weight:700}
+.xsub{font-size:3.6cqw;font-weight:800;text-align:left;width:100%}
+.xps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.6cqw;width:100%}
+.xps>div{display:grid;gap:1cqw;justify-items:center}
+.xps .post{width:100%;--fs:3cqw}
+.xps span{font-size:2.8cqw;font-weight:800;color:var(--red)}
+.xring{position:relative;width:66cqw;aspect-ratio:1}
+.xring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.xring circle{fill:none;stroke-width:9}
+.xring .bg{stroke:rgba(255,255,255,.2)}
+.xring .fg{stroke:var(--yellow);stroke-linecap:round;stroke-dasharray:0 1000}
+.on .xring .fg{animation:xfill 2s cubic-bezier(.2,.8,.2,1) .5s both}
+@keyframes xfill{to{stroke-dasharray:var(--len) 1000}}
+.xring .c{position:absolute;inset:0;display:grid;place-content:center}
+.xring .d{font-size:17cqw}
+.lnk{background:none!important;border:0!important;color:inherit!important;text-decoration:underline;font-size:3.4cqw!important;padding:2cqw!important;min-height:44px}
 /* Compteur mécanique (minutes) */
 .cnt{display:flex;gap:1.2cqw;justify-content:center}
 .cnt span{position:relative;width:12cqw;height:18cqw;background:#24201d;border-radius:1.6cqw;overflow:hidden;box-shadow:inset 0 -1cqw 0 rgba(0,0,0,.4)}
@@ -667,7 +737,99 @@ if (known.length >= 10) {
   <p ${I(9)} class="note in">* ${byWomen.length} films sur ${known.length}. TMDB ne donne que les variables homme/femme/non-binaire.</p>`, 8000);
 }
 
+// ---------- Comparaison (D.vs : le wrapped de qui a envoyé le lien) ----------
+// Le résumé de l'autre arrive avec les données (page /2026?avec=… ou /2026/duo/…) ; tout se calcule ici.
+const V = D.vs && Array.isArray(D.vs.films) && D.vs.films.length ? D.vs : null;
+const prof = (X) => {
+  const map = new Map();
+  X.films.forEach((f) => { const k = f.t + "|" + f.y, o = map.get(k) || { ...f, r: null }; if (f.r) o.r = f.r; o.d = f.d; map.set(k, o); });
+  const rated = X.films.filter((f) => f.r), wk = Array(7).fill(0);
+  X.films.forEach((f) => wk[dayOf(f.d)]++);
+  return { user: X.user, map, films: map.size, minutes: X.films.reduce((n, f) => n + (f.rt || 0), 0), days: new Set(X.films.map((f) => f.d)).size,
+    avg: rated.length ? rated.reduce((n, f) => n + f.r, 0) / rated.length : 0, countries: count(X.films.flatMap((f) => f.c)),
+    genres: count(X.films.flatMap((f) => f.g)), dirs: count(X.films.flatMap((f) => f.dir)),
+    decs: count(X.films.filter((f) => f.y).map((f) => Math.floor(f.y / 10) * 10)), day: wk.indexOf(Math.max(...wk)), words: X.words || 0 };
+};
+const cosine = (a, b) => { const A = new Map(a), B = new Map(b); let d = 0; A.forEach((v, k) => (d += v * (B.get(k) || 0)));
+  const n = (M) => Math.sqrt([...M.values()].reduce((t, v) => t + v * v, 0)); return n(A) && n(B) ? d / (n(A) * n(B)) : 0; };
+const cmpStart = S.length;
+let compat = null;
+if (V) {
+  const P = prof(D), Q = prof(V), me = esc(D.user), you = esc(V.user);
+  const shared = [...P.map.keys()].filter((k) => Q.map.has(k)).map((k) => ({ a: P.map.get(k), b: Q.map.get(k) }));
+  const both = shared.filter((x) => x.a.r && x.b.r);
+  const gapAvg = both.length ? both.reduce((n, x) => n + Math.abs(x.a.r - x.b.r), 0) / both.length : null;
+  const near = Math.round(((cosine(P.genres, Q.genres) + cosine(P.decs, Q.decs)) / 2) * 100);
+  // Score indulgent : films en commun et accord des notes pèsent le plus ; ramené entre 35 et 98 %.
+  const overlap = Math.min(1, shared.length / Math.max(1, Math.min(P.films, Q.films)) / 0.25);
+  const notes = gapAvg === null ? 0.5 : Math.max(0, 1 - gapAvg / 2.5);
+  compat = Math.round(35 + 63 * (0.4 * overlap + 0.4 * notes + 0.1 * cosine(P.genres, Q.genres) + 0.1 * cosine(P.decs, Q.decs)));
+
+  // 1. Face-à-face
+  const R = [["Films", P.films, Q.films, 0], ["Minutes", P.minutes, Q.minutes, 0], ["Jours de séance", P.days, Q.days, 0],
+    ["Note moyenne", P.avg, Q.avg, 2], ["Pays", P.countries.length, Q.countries.length, 0]];
+  if (P.words || Q.words) R.push(["Mots écrits", P.words, Q.words, 0]);
+  add("var(--navy)", "#fff", `
+  <p ${I(0)} class="k in">Le face-à-face</p>
+  <div class="xhd in" style="--i:1;--fz:${Math.min(8, 54 / Math.max(D.user.length, V.user.length))}cqw"><p class="d">${me}</p><span class="xvs">VS</span><p class="d">${you}</p></div>
+  <div class="xrounds">${R.map(([l, a, b, dd], k) => { const m = Math.max(a, b) || 1;
+    return `<div class="xrd in" style="--i:${k + 2}"><small>${l}</small><div class="b"><div class="l"><i style="--w:${(a / m) * 62}%"></i><b class="${a >= b ? "w" : ""}">${nf(a, dd)}</b></div><div class="r"><i style="--w:${(b / m) * 62}%"></i><b class="${b >= a ? "w" : ""}">${nf(b, dd)}</b></div></div></div>`; }).join("")}</div>`);
+
+  // 2. Goûts croisés
+  const top = (c, skip = []) => (c.find(([k]) => !skip.includes(k)) || [null])[0];
+  const fmt = (v, f) => (v == null ? null : f(v));
+  const G = [["Genre préféré", (X) => fmt(top(X.genres), (g) => GENRES[g] || g)],
+    ["Cinéaste le plus vu", (X) => top(X.dirs)],
+    ["Pays, après les États-Unis et la France", (X) => fmt(top(X.countries, ["US", "FR"]), pays)],
+    ["Décennie favorite", (X) => fmt(top(X.decs), (d) => `Années ${d}`)],
+    ["Jour de séance", (X) => JOURS[X.day]]]
+    .map(([q, f]) => [q, f(P), f(Q)]).filter(([, a, b]) => a != null && b != null);
+  const dirsB = new Map(Q.dirs), commonDirs = P.dirs.filter(([d]) => dirsB.has(d)).sort((x, y) => (y[1] + dirsB.get(y[0])) - (x[1] + dirsB.get(x[0]))).slice(0, 3).map(([d]) => d);
+  add("var(--lav)", "var(--ink)", `
+  <p ${I(0)} class="d mid in">Vos goûts croisés</p>
+  <div class="xgl">${G.map(([q, a, b], k) => `<div class="xgr in ${a === b ? "xsame" : ""}" style="--i:${k + 1}"><small>${q}</small><div class="xpair"><span class="a">${esc(a)}</span><span class="b">${esc(b)}</span><span class="m">${esc(a)} · en commun</span></div></div>`).join("")}</div>
+  <div ${I(7)} class="xcom in"><p class="d"><span data-n="${shared.length}">0</span></p><p class="k">film${shared.length > 1 ? "s" : ""} en commun</p>${commonDirs.length ? `<div class="xchips">${commonDirs.map((d) => `<span>${esc(d)}</span>`).join("")}</div>` : ""}</div>`, 8000);
+
+  // 3. Ce qui vous réunit, ce qui vous sépare (deux films distincts notés par les deux)
+  const unite = both.slice().sort((x, y) => (y.a.r + y.b.r) - (x.a.r + x.b.r) || y.a.d.localeCompare(x.a.d))[0];
+  const split = both.filter((x) => x !== unite).sort((x, y) => Math.abs(y.a.r - y.b.r) - Math.abs(x.a.r - x.b.r))[0];
+  if (unite && split && Math.abs(split.a.r - split.b.r) >= 1) {
+    const mask = (happy) => `<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M6 8C14 3 26 3 34 8c1 16-4 28-14 34C10 36 5 24 6 8z" fill="#f4ecd8" stroke="#d9b25a" stroke-width="1"/><g fill="#14110f">${happy
+      ? '<path d="M10 18q4-6 8 0q-4-2-8 0zM22 18q4-6 8 0q-4-2-8 0zM11 25q9 11 18 0q-9 5-18 0z"/>'
+      : '<path d="M10 15q4 6 8 0q-4 2-8 0zM22 15q4 6 8 0q-4 2-8 0zM12 34q8-10 16 0q-8-4-16 0z"/>'}</g></svg>`;
+    const img = (f) => (f.p ? `<img src="https://image.tmdb.org/t/p/w500${esc(f.p)}" alt="" onload="this.classList.add('ok')" onerror="this.remove()">` : "");
+    const lab = (x, happy, word) => `<div class="xlab">${mask(happy)}<small>${word}</small><b>${esc(x.a.t)}</b><span>${me} ${st(x.a.r)} ★ · ${you} ${st(x.b.r)} ★</span></div>`;
+    add("var(--ink)", "#fff", `
+  <p class="d in" style="--i:0;font-size:9cqw">Ce qui vous réunit,<br>ce qui vous sépare</p>
+  <div ${I(1)} class="xscene in"><div class="xcard"><div class="xback"></div><div class="xface"><div class="xwin">
+    <div class="xtri up">${img(unite.a)}${lab(unite, true, "VOUS RÉUNIT")}</div>
+    <div class="xtri down">${img(split.a)}${lab(split, false, "VOUS SÉPARE")}</div>
+    <div class="xcut"></div></div></div></div></div>`, 8000);
+  }
+
+  // 4. Conseils croisés : coups de cœur de l'un que l'autre n'a pas vus
+  const hearts = (X, other) => { const r = [...X.map.values()].filter((f) => f.r >= 4.5 && !other.map.has(f.t + "|" + f.y));
+    return r.sort((x, y) => y.r - x.r || (y.avg || 0) - (x.avg || 0)).slice(0, 3); };
+  const toMe = hearts(Q, P), toYou = hearts(P, Q);
+  if (toMe.length || toYou.length) {
+    const row = (list, k0) => `<div class="xps">${list.map((f, k) => `<div ${I(k0 + k)} class="in">${post(f)}<span>${stars(f.r)}</span></div>`).join("")}</div>`;
+    add("var(--yellow)", "var(--ink)", `
+  <p class="d in" style="--i:0;font-size:10cqw">Ce que vous vous conseillez sans le savoir</p>
+  ${toMe.length ? `<p ${I(1)} class="xsub in">Les coups de cœur de ${you} que tu n'as pas vus</p>${row(toMe, 2)}` : ""}
+  ${toYou.length ? `<p ${I(5)} class="xsub in">Tes coups de cœur que ${you} n'a pas vus</p>${row(toYou, 6)}` : ""}`, 8000);
+  }
+
+  // 5. Compatibilité
+  add("var(--red)", "#fff", `
+  <p ${I(0)} class="k in">Vous êtes compatibles à</p>
+  <div ${I(1)} class="xring in"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" cx="50" cy="50" r="44" style="--len:${(compat / 100) * 276.5}"/></svg><div class="c"><p class="d"><span data-n="${compat}">0</span> %*</p></div></div>
+  <p class="d in" style="--i:3;font-size:8cqw">${me} & ${you}</p>
+  <p ${I(5)} class="note in">* ${shared.length} film${shared.length > 1 ? "s" : ""} en commun${gapAvg !== null ? ` ; sur ces films, ${nf(gapAvg, 1)} étoile d'écart en moyenne` : ""} ; genres et décennies proches à ${near} %. Pondération : films en commun 40 %, notes 40 %, genres 10 %, décennies 10 %, ramenée à un score indulgent.</p>`, 8000);
+}
+const cmpEnd = S.length;
+
 const last = F[F.length - 1];
+const myId = D.link ? D.link.split("/").pop() : null;
 add("repeating-linear-gradient(135deg,var(--blue) 0 8cqw,var(--red) 8cqw 16cqw,var(--yellow) 16cqw 24cqw,var(--pink) 24cqw 32cqw,var(--lav) 32cqw 40cqw)", "var(--ink)", `
   <div ${I(0)} class="final in">
     <div class="hdr"><p class="d" style="font-size:9cqw">${esc(D.user)}</p><p class="d" style="font-size:9cqw">${Y}</p></div>
@@ -681,10 +843,20 @@ add("repeating-linear-gradient(135deg,var(--blue) 0 8cqw,var(--red) 8cqw 16cqw,v
     </div>
     <div class="hdr" style="align-items:flex-end"><small>Dernier film : ${esc(last.t)}, le ${fdate(last.d)}</small><span class="sig"><svg class="logo" viewBox="0 0 75 41" aria-hidden="true"><use href="#flogo"/></svg>Fifty</span></div>
   </div>
-  <div class="acts in" style="--i:2"><button id="copy">Copier pour partager</button><button class="alt" id="again">Revoir</button>${mine && D.link ? `<button class="alt" id="keep">Retrouver mon wrapped facilement</button>` : ""}</div>
+  <div class="acts in" style="--i:2">${mine && myId ? (V ? `<button id="duo">Envoie notre comparaison à ${esc(V.user)}</button>` : `<button id="invite">Compare-toi à moi</button>`) : ""}<button class="alt" id="copy">Copier pour partager</button><button class="alt" id="again">Revoir</button>${mine && D.link ? `<button class="lnk" id="keep">Retrouver mon wrapped</button>` : ""}</div>
   ${mine ? "" : `<a ${I(3)} class="go in" href="/2026" target="_top">Fais le tien</a>`}
   <p ${I(3)} class="more in">Tu veux plus de détails sur tes 50 derniers films ? Ou juste tenter de deviner le poster de la semaine ?</p>
   <a ${I(4)} class="go in" href="https://50films.fr" target="_top"><svg class="logo" viewBox="0 0 75 41" aria-hidden="true"><use href="#flogo"/></svg>Découvrir Fifty</a>`, 30000, "fin");
+
+if (D.mode === "duo" && V) {
+  S.splice(cmpEnd);
+  add("repeating-linear-gradient(135deg,var(--blue) 0 8cqw,var(--red) 8cqw 16cqw,var(--yellow) 16cqw 24cqw,var(--pink) 24cqw 32cqw,var(--lav) 32cqw 40cqw)", "var(--ink)", `
+  <div class="final in" style="--i:0;text-align:center"><p class="d" style="font-size:9cqw">${esc(D.user)} & ${esc(V.user)}</p><p class="d" style="font-size:20cqw">${compat} %</p><small>compatibles au cinéma en ${Y}</small></div>
+  <div class="acts in" style="--i:2"><button class="alt" id="again">Revoir</button></div>
+  <a ${I(3)} class="go in" href="/2026" target="_top">Fais ton wrapped 2026</a>
+  <a ${I(4)} class="go in" href="https://50films.fr" target="_top"><svg class="logo" viewBox="0 0 75 41" aria-hidden="true"><use href="#flogo"/></svg>Découvrir Fifty</a>`, 30000, "fin");
+  S.splice(0, cmpStart);
+}
 
 /* ---------- Lecteur de stories ---------- */
 const frame = $("#frame"), bars = $("#bars");
@@ -789,9 +961,15 @@ frame.addEventListener("pointerup", (e) => {
 });
 $("#pause").addEventListener("click", () => setPause(!frame.classList.contains("paused")));
 addEventListener("keydown", (e) => { if (!$("#stories").classList.contains("live")) return; if (e.key === "ArrowRight") show(cur + 1); if (e.key === " ") setPause(!paused); if (e.key === "ArrowLeft") show(cur - 1); });
+const share = async (btn, text, url) => {
+  if (navigator.share) { try { await navigator.share({ text, url }); return; } catch (err) { if (err.name === "AbortError") return; } }
+  navigator.clipboard.writeText(`${text} ${url}`).then(() => (btn.textContent = "Lien copié"), () => (btn.textContent = "Copie impossible"));
+};
 frame.addEventListener("click", (e) => {
   if (e.target.id === "again") show(0);
   if (e.target.id === "keep") navigator.clipboard.writeText(D.link).then(() => (e.target.textContent = "Lien perso copié, garde-le"), () => (e.target.textContent = "Copie impossible"));
+  if (e.target.id === "invite") share(e.target, `Mon année ${Y} en films. Fais la tienne et compare-toi à moi :`, `${HOME}?avec=${myId}`);
+  if (e.target.id === "duo") share(e.target, `On est compatibles à ${compat} % au cinéma en ${Y}. Le détail :`, `https://50films.fr/2026/duo/${V.id}/${myId}`);
   if (e.target.id === "copy") {
     const txt = `Mon année ${Y} en films : ${films} films, ${hours} h, ${credits.length} cinéastes, ${countries.length} pays, note moyenne ${nf(avg, 2)} ${HOME}`;
     navigator.clipboard.writeText(txt).then(() => (e.target.textContent = "Copié"), () => (e.target.textContent = "Copie impossible"));

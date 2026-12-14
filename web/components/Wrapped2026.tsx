@@ -12,7 +12,8 @@ import { exportSummary, filmsToMatch, topRecent, wrappedData } from "../lib/wrap
 type Meta = Parameters<typeof wrappedData>[1][string];
 const POSTER = (p: string | null | undefined) => (p ? `https://image.tmdb.org/t/p/w342${p}` : null);
 
-export default function Wrapped2026() {
+// vs : wrapped de la personne qui a envoyé le lien « Compare-toi à moi » (/2026?avec=<code>), comparé à la fin.
+export default function Wrapped2026({ vs }: { vs?: { id: string; user: string } & Record<string, unknown> }) {
   const guichet = useRef<HTMLIFrameElement>(null);
   const ready = useRef<string | null>(null);
   const link = useRef<string | null>(null);
@@ -66,7 +67,8 @@ export default function Wrapped2026() {
           try { localStorage.setItem("fifty_wrapped_2026", JSON.stringify({ path: `/2026/${saved.id}`, at: Date.now() })); } catch { /* navigation privée */ }
         }
         link.current = saved?.id ? `/2026/${saved.id}` : null;
-        const data = JSON.stringify(wrapped).replace(/</g, "\\u003c");
+        // vs n'est pas enregistré : il ne sert qu'à afficher la comparaison.
+        const data = JSON.stringify(vs ? { ...wrapped, vs } : wrapped).replace(/</g, "\\u003c");
         ready.current = (await template).replace("__DATA__", () => data);
         tell({ w26ready: { user: summary.username, films: new Set(summary.diary.map((r) => `${r.Name}|${r.Year}`)).size } });
       } catch {
@@ -86,9 +88,9 @@ export default function Wrapped2026() {
     };
     addEventListener("message", onMessage);
     return () => removeEventListener("message", onMessage);
-  }, []);
+  }, [vs]);
 
   return player
-    ? <iframe className="w26Player" srcDoc={player} title="Mon wrapped 2026" allow="clipboard-write" />
-    : <iframe ref={guichet} className="w26Player" src="/wrapped-2026-guichet.html" title="Ton année 2026 en films" allow="clipboard-write" />;
+    ? <iframe className="w26Player" srcDoc={player} title="Mon wrapped 2026" allow="clipboard-write; web-share" />
+    : <iframe ref={guichet} className="w26Player" src={vs ? `/wrapped-2026-guichet.html?avec=${encodeURIComponent(vs.user)}` : "/wrapped-2026-guichet.html"} title="Ton année 2026 en films" allow="clipboard-write" />;
 }

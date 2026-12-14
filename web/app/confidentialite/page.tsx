@@ -58,7 +58,9 @@ export default function ConfidentialitePage() {
                 Pour que tu puisses revoir et partager ton wrapped, son résumé est enregistré : pseudo, films de 2026
                 (titre, année, date, note, revisionnage, données TMDB), compteurs (critiques, mots, watchlist,
                 « j&apos;aime ») et un extrait de 900 caractères au plus de ta plus longue critique de l&apos;année. Ni le
-                fichier, ni les tags, ni les titres de ta watchlist.
+                fichier, ni les tags, ni les titres de ta watchlist. Si tu ouvres le lien « Compare-toi à moi » d&apos;un
+                ami, son résumé est lu par ton navigateur pour calculer votre comparaison ; le lien de comparaison que tu
+                peux lui renvoyer contient seulement les codes de vos deux wrapped. Rien de plus n&apos;est enregistré.
               </td>
               <td data-label="Pourquoi">
                 Afficher ton wrapped 2026 et le rouvrir par son lien, que seules les personnes à qui tu l&apos;envoies
