@@ -110,9 +110,9 @@ button{font:inherit;cursor:pointer;border:0}
 .vrac{display:flex;flex-direction:column-reverse;align-items:center;width:100%;transform-origin:50% 100%}
 .on .vrac{animation:wob 2.6s ease-in-out 2.4s infinite alternate}
 @keyframes wob{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
-.vrac i{display:block;height:2.8cqw;border-radius:.6cqw;margin-top:-.2cqw;box-shadow:0 .3cqw 0 rgba(0,0,0,.18);opacity:0}
+.vrac i{display:block;height:2.8cqw;border-radius:.6cqw;margin-top:.3cqw;box-shadow:0 .3cqw 0 rgba(0,0,0,.18);opacity:0}
 .on .vrac i{animation:drop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i) * 45ms + 400ms)}
-@keyframes drop{from{opacity:0;transform:translate(var(--x),-30cqh) rotate(calc(var(--r) * 4))}to{opacity:1;transform:translateX(var(--x)) rotate(var(--r))}}
+@keyframes drop{from{opacity:0;transform:translate(var(--x),-30cqh)}to{opacity:1;transform:translateX(var(--x))}}
 .eq{text-align:left;width:78cqw;font-size:4.2cqw;font-weight:600;line-height:1.35}
 .eq p{opacity:.7;margin-top:2.4cqh}.eq p:first-child{margin-top:0}
 .eq ul{list-style:none;padding:0;margin:1cqh 0 0}
@@ -272,7 +272,7 @@ button{font:inherit;cursor:pointer;border:0}
 .on .crown{animation:neon 2.4s .3s both,buzz 7s 3s infinite}
 @keyframes neon{0%{opacity:0}5%{opacity:1}8%{opacity:.12}12%{opacity:.9}14%{opacity:.25}20%,100%{opacity:1}}
 @keyframes buzz{0%,93%,96%,100%{opacity:1}94%{opacity:.35}97%{opacity:.6}}
-.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:1.2cqw;width:62cqw}
+.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:.9cqw;width:46cqw}
 .waffle i{aspect-ratio:1;border-radius:.8cqw;background:rgba(20,17,15,.12)}
 .waffle i.f{background:var(--ink)}
 .names{display:flex;flex-wrap:wrap;gap:1.6cqw;justify-content:center;max-width:86cqw}
@@ -539,7 +539,7 @@ add("var(--yellow)", "var(--ink)", `
   <div class="stk">
     ${stub(0, "Séance favorite", `le ${JOURS[topDay]}`, mbar(wk, week[topDay]), week[topDay], "films")}
     ${stub(1, topMonths.length > 1 ? "Salle comble, à égalité" : "Salle comble", topMonths.join(" et "), `<em>${mMax} films${topMonths.length > 1 ? " chacun" : ""}</em>${mbar(act, mMax)}`, mMax, "films")}
-    ${stub(2, "Ton creux", lowMonth, `<em>${mMin} films seulement</em>`, mMin, "films")}
+    ${stub(2, "Ton creux", lowMonth, `<em>${mMin} films</em>`, mMin, "films")}
   </div>`);
 
 const hMax = Math.max(...hist.map((h) => h[1]));
@@ -633,10 +633,10 @@ if (D.reviews) {
   <span ${I(5)} class="chip in">Ta plus longue critique : ${D.longest.w} mots</span>`, 9000);
 }
 
-// Une tranche par 5 films ajoutés (40 au plus), posées de travers.
+// Une tranche par 5 films ajoutés (40 au plus), bien à plat mais mal alignées sur les côtés.
 const PILE = ["var(--blue)", "var(--red)", "var(--yellow)", "var(--ink)", "var(--pink)", "#fff"];
 const pile = Array.from({ length: Math.min(40, Math.max(3, Math.round(D.watchlist / 5))) }, (_, k) =>
-  `<i style="--i:${k};--x:${((k * 53) % 13) - 6}cqw;--r:${((k * 37) % 11) - 5}deg;width:${52 + ((k * 29) % 26)}cqw;background:${PILE[k % PILE.length]}"></i>`).join("");
+  `<i style="--i:${k};--x:${((k * 53) % 13) - 6}cqw;width:${52 + ((k * 29) % 26)}cqw;background:${PILE[k % PILE.length]}"></i>`).join("");
 if (D.watchlist) add("var(--lav)", "var(--ink)", `
   <div>
     <p ${I(0)} class="k in">Ta pile « à voir » a pris</p>
@@ -660,8 +660,8 @@ if (known.length >= 10) {
   const pct = Math.round((byWomen.length / known.length) * 100);
   add("var(--pink)", "var(--ink)", `
   <p ${I(0)} class="k in">Derrière la caméra</p>
-  <p ${I(1)} class="d huge in"><span data-n="${pct}">0</span> %</p>
-  <p ${I(2)} class="k in" style="max-width:80cqw">de tes films ont été réalisés ou coréalisés par une femme ou une personne non-binaire*</p>
+  <p class="d in" style="--i:1;font-size:20cqw"><span data-n="${pct}">0</span> %</p>
+  <p class="k in" style="--i:2;max-width:84cqw;font-size:4.2cqw">de tes films ont été réalisés ou coréalisés par une femme ou une personne non-binaire*</p>
   <div class="waffle">${Array.from({ length: 100 }, (_, k) => `<i class="popd ${k < pct ? "f" : ""}" style="--i:${k * 3}"></i>`).join("")}</div>
   ${womenNames.length ? `<div class="names">${womenNames.slice(0, 6).map(([n], i) => `<span ${I(i + 4)} class="in">${esc(n)}</span>`).join("")}</div>` : ""}
   <p ${I(9)} class="note in">* ${byWomen.length} films sur ${known.length}. TMDB ne donne que les variables homme/femme/non-binaire.</p>`, 8000);
