@@ -96,17 +96,60 @@ button{font:inherit;cursor:pointer;border:0}
 .ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:7cqw;height:7cqw;border-radius:50%;background:var(--blue);transform:translateY(-50%)}
 .ticket::before{left:-3.5cqw}.ticket::after{right:-3.5cqw}
 .ticket .d{font-size:9cqw}.ticket small{display:block;font-size:3.2cqw;font-weight:700;letter-spacing:.06em;border-bottom:2px dashed #bbb;padding-bottom:2cqw;margin-bottom:3cqw}
-.vs{display:flex;align-items:flex-end;gap:2cqw;width:100%;height:36cqh;margin-bottom:-9cqh}
-.vs div{flex:1;border-radius:4cqw 4cqw 0 0;display:flex;justify-content:center;padding-top:3cqw;font-weight:800;font-size:5.5cqw}
+/* Compteur mécanique (minutes) */
+.cnt{display:flex;gap:1.2cqw;justify-content:center}
+.cnt span{position:relative;width:12cqw;height:18cqw;background:#24201d;border-radius:1.6cqw;overflow:hidden;box-shadow:inset 0 -1cqw 0 rgba(0,0,0,.4)}
+.cnt span.sep{width:2.4cqw;background:none;box-shadow:none}
+.cnt span::after{content:"";position:absolute;left:0;right:0;top:50%;height:.35cqw;background:#0c0a09}
+.cnt b{display:block;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:15cqw;line-height:18cqw;color:var(--yellow)}
+.cnt i{position:absolute;left:0;right:0;top:0;font-style:normal;display:flex;flex-direction:column}
+.on .cnt i{animation:cntroll var(--t) cubic-bezier(.2,.7,.2,1) both .5s}
+@keyframes cntroll{to{transform:translateY(var(--y))}}
+/* Pile de boîtiers (watchlist) : en vrac, qui vacille */
+.wl{justify-content:space-between!important;padding-bottom:0!important}
+.vrac{display:flex;flex-direction:column-reverse;align-items:center;width:100%;transform-origin:50% 100%}
+.on .vrac{animation:wob 3.2s cubic-bezier(.45,0,.55,1) 2.4s infinite alternate both}
+@keyframes wob{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+.vrac i{display:block;height:2.6cqw;border-radius:.6cqw;margin-top:.5cqw;opacity:0}
+.on .vrac i{animation:drop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i) * 45ms + 400ms)}
+@keyframes drop{from{opacity:0;transform:translate(var(--x),-30cqh)}to{opacity:1;transform:translateX(var(--x))}}
+.eq{text-align:left;width:78cqw;font-size:4.2cqw;font-weight:600;line-height:1.35}
+.eq p{opacity:.7;margin-top:2.4cqh}.eq p:first-child{margin-top:0}
+.eq ul{list-style:none;padding:0;margin:1cqh 0 0}
+.eq li{position:relative;padding-left:5cqw;margin-top:.6cqh}
+.eq li::before{content:"";position:absolute;left:0;top:.7em;width:2.6cqw;height:.5cqw;background:currentColor;opacity:.6}
+/* Bobines (nombre de films) */
+.reels{display:flex;align-items:flex-end;justify-content:center;gap:6cqw;width:100%;margin-top:3cqh}
+.reel{display:grid;justify-items:center;gap:1.6cqw;font-weight:700;font-size:4.2cqw;line-height:1.2}
+.reel em{font-style:normal;font-weight:500;opacity:.65;font-size:3.4cqw;max-width:44cqw}
+.on .reel svg{animation:spin 6s linear infinite}.on .reel.s svg{animation-duration:3s}
+/* Plan de salle (jours) : un rang par mois, un fauteuil par jour, allée centrale après le 15 */
+.scr{width:80cqw;height:4.4cqw;border-radius:50% 50% 0 0/100% 100% 0 0;background:#cfc6b4;box-shadow:0 0 6cqw rgba(255,236,200,.45);font-size:2.6cqw;font-weight:800;color:var(--ink);line-height:4.8cqw}
+.hallp{display:grid;gap:1.1cqw;width:100%}
+.hallp .r{display:grid;grid-template-columns:7.5cqw 1fr;align-items:center;gap:1.2cqw}
+.hallp .r b{white-space:nowrap;font-size:2.6cqw;font-weight:700;text-align:right;opacity:.7}
+.fauteuils{display:grid;grid-template-columns:repeat(15,minmax(0,1fr)) 1.4cqw repeat(16,minmax(0,1fr));gap:.45cqw}
+.fauteuils i{aspect-ratio:1/1.1;border-radius:.9cqw .9cqw .3cqw .3cqw;background:#25324a}
+.fauteuils i.a{background:var(--red)}.fauteuils i.b{background:var(--yellow)}.fauteuils i.x{background:#fff;box-shadow:0 0 2cqw #fff}.fauteuils i.e{visibility:hidden}
+.on .fauteuils i.a,.on .fauteuils i.b,.on .fauteuils i.x{animation:sit .3s both;animation-delay:calc(var(--i,0) * 5ms + 400ms)}
+@keyframes sit{from{background:#25324a;transform:scale(.4)}}
+.lg{display:flex;gap:3cqw;justify-content:center;font-size:3cqw;opacity:.85}
+.lg i{display:inline-block;width:2.6cqw;height:2.6cqw;border-radius:.6cqw;margin-right:1cqw;vertical-align:-.2cqw}
+/* Billets horodatés (routine) */
+.stk{display:grid;gap:4cqh;width:100%;justify-items:center}
+.st{position:relative;width:84cqw;display:grid;grid-template-columns:1fr 18cqw;background:#fff;border-radius:2.6cqw;text-align:left;box-shadow:0 1.6cqw 0 rgba(0,0,0,.15)}
+.st.t0{transform:rotate(-3deg)}.st.t1{transform:rotate(2.5deg)}.st.t2{transform:rotate(-1.5deg)}
+.st .m{padding:3.4cqw 4.4cqw}
+.st small{display:block;font-size:3cqw;font-weight:700;color:#888}
+.st .d{font-size:9cqw;margin-top:.6cqw}
+.st em{font-style:normal;font-size:3.4cqw;font-weight:600;color:#555}
+.st .s{border-left:2px dashed #bbb;display:grid;place-items:center;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:8cqw;color:var(--red);line-height:.9;text-align:center}
+.st .s span{display:block;font-size:2.8cqw;font-family:"Inter Tight",sans-serif;font-weight:700;color:#888}
+.mbar{display:flex;align-items:flex-end;gap:.8cqw;height:6.5cqw;margin-top:1.6cqw}
+.mbar i{flex:1;background:#e8e2d0;border-radius:.4cqw .4cqw 0 0}.mbar i.x{background:var(--red)}
 .cards{display:grid;gap:2.4cqw;width:100%}
 .card{background:#fff;color:var(--ink);border-radius:4cqw;padding:4cqw 5cqw;text-align:left;display:flex;align-items:baseline;gap:3cqw}
 .card .d{font-size:11cqw;flex:none}.card span{font-size:3.7cqw;line-height:1.25}
-.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;width:100%}
-.mo{background:#fff;border-radius:2.5cqw;padding:2cqw;text-align:left}
-.mo b{font-size:2.8cqw;display:block;margin-bottom:1cqw}
-.mo div{display:grid;grid-template-columns:repeat(7,1fr);gap:.7cqw}
-.mo i{aspect-ratio:1;border-radius:50%;background:#ece9ff}
-.mo i.a{background:var(--blue)}.mo i.b{background:#1a22b8}.mo i.x{background:var(--red)}.mo i.e{visibility:hidden}
 .strip{width:120cqw;background:var(--ink);padding:3cqw 0;display:flex;gap:2cqw;overflow:hidden;transform:rotate(-4deg)}
 .strip .run{display:flex;gap:2cqw;animation:run 22s linear infinite;flex:none}
 @keyframes run{to{transform:translateX(-50%)}}
@@ -118,7 +161,6 @@ button{font:inherit;cursor:pointer;border:0}
 .box{background:#fff;border-radius:4cqw;padding:4cqw;color:var(--ink)}
 .box.w2{grid-column:span 2}
 .box small{font-size:3.2cqw;color:#666}.box .d{font-size:8.5cqw;margin:1cqw 0 3cqw}
-.dots{display:flex;gap:1.2cqw;flex-wrap:wrap}.dots i{width:6.5cqw;height:6.5cqw;border-radius:50%;background:#ece9ff}.dots i.x{background:var(--red)}
 .stack{display:flex;width:100%;height:30cqh;gap:1.4cqw}
 .stack div{border-radius:3cqw;display:flex;flex-direction:column;justify-content:flex-end;padding:3cqw;text-align:left;font-weight:700;font-size:3.6cqw;color:var(--ink);overflow:hidden}
 .stack .d{font-size:9cqw}
@@ -150,8 +192,6 @@ button{font:inherit;cursor:pointer;border:0}
 .acts button.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
 .blob{position:absolute;border-radius:50%;z-index:-1}
 .slide>*{position:relative}
-.on .rise{animation:rise 1.4s both cubic-bezier(.2,.9,.25,1.04);animation-delay:calc(var(--i,0) * 160ms + 250ms)}
-@keyframes rise{from{transform:translateY(115%)}}
 .pz{position:absolute;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s}
 .paused .pz{opacity:1}.pz b{background:rgba(0,0,0,.55);color:#fff;border-radius:99px;padding:3cqw 6cqw;font-size:4cqw}
 .top .btns{display:flex;gap:2px}
@@ -203,9 +243,6 @@ button{font:inherit;cursor:pointer;border:0}
 .stretch{width:30cqw;transform-origin:center}
 
 @keyframes squash{0%{transform:scaleX(1)}70%{transform:scaleX(2.6) scaleY(.82)}82%{transform:scaleX(2.35) scaleY(.86)}100%{transform:scaleX(2.5) scaleY(.84)}}
-.remo{display:grid;gap:1.6cqw;width:100%}
-.remo>div{display:grid;gap:.8cqw;justify-items:center}
-.remo .post{width:100%}.remo span{font-size:2.4cqw;color:var(--red)}
 .write{display:flex;gap:6cqw;align-items:flex-end;justify-content:center;width:100%}
 .paper{width:52cqw;background:#fff;border-radius:1.5cqw;padding:4cqw 4cqw 6cqw;display:grid;gap:2.2cqw;transform:rotate(-3deg);box-shadow:0 2cqw 0 rgba(0,0,0,.15)}
 .paper i{display:block;height:1.6cqw;border-radius:1cqw;background:#bdb6ff;width:var(--w);transform-origin:left}
@@ -235,7 +272,7 @@ button{font:inherit;cursor:pointer;border:0}
 .on .crown{animation:neon 2.4s .3s both,buzz 7s 3s infinite}
 @keyframes neon{0%{opacity:0}5%{opacity:1}8%{opacity:.12}12%{opacity:.9}14%{opacity:.25}20%,100%{opacity:1}}
 @keyframes buzz{0%,93%,96%,100%{opacity:1}94%{opacity:.35}97%{opacity:.6}}
-.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:1.2cqw;width:62cqw}
+.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:.9cqw;width:46cqw}
 .waffle i{aspect-ratio:1;border-radius:.8cqw;background:rgba(20,17,15,.12)}
 .waffle i.f{background:var(--ink)}
 .names{display:flex;flex-wrap:wrap;gap:1.6cqw;justify-content:center;max-width:86cqw}
@@ -432,37 +469,58 @@ add("var(--blue)", "#fff", `
   <div ${I(1)} class="in"><div class="ticket" style="width:80cqw"><small>SÉANCE N°1 · ${esc(fdate(first.d)).toUpperCase()}</small><div class="tk">${post(first)}<div><div class="d">${esc(first.t)}</div><p style="font-size:3.4cqw;margin-top:2cqw">${first.y || ""}${first.r ? " · " + stars(first.r) : ""}</p></div></div></div></div>
   <span ${I(2)} class="chip in" style="background:#fff;color:var(--blue)">Vu le ${fdate(first.d)}${byDate.get(first.d) > 1 ? ", 1er de " + byDate.get(first.d) + " films ce jour-là" : ""}</span>`);
 
+// Bobine : diamètre proportionnel à la racine du nombre de séances (surface ∝ séances).
+const reel = (n, col, cls, year, sub) => {
+  const w = Math.max(9, 40 * Math.sqrt(n / Math.max(F.length, D.prev)));
+  const holes = [0, 1, 2, 3, 4].map((k) => `<circle cx="${50 + 24 * Math.cos(k * 1.2566 - 1.57)}" cy="${50 + 24 * Math.sin(k * 1.2566 - 1.57)}" r="9" fill="#fff"/>`).join("");
+  return `<div class="reel ${cls}"><svg viewBox="0 0 100 100" style="width:${w}cqw" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="${col}"/><circle cx="50" cy="50" r="41" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>${holes}<circle cx="50" cy="50" r="5" fill="#14110f"/></svg>${year}<em>${sub}</em></div>`;
+};
 add("#fff", "var(--ink)", `
   <p ${I(0)} class="k in">Cette année, tu as vu</p>
   <p ${I(1)} class="d huge in"><span data-n="${films}">0</span></p>
   <p ${I(2)} class="d mid in" style="margin-top:-2cqh">films</p>
-  <span ${I(3)} class="chip in">${F.length} séances, dont ${rewatch.length} revisionnages</span>
-  <p ${I(4)} class="k in" style="font-size:4cqw">${F.length - D.prev > 0 ? `C'est ${F.length - D.prev} séances de plus que dans ton journal ${Y - 1}` : ""}</p>
-  <div class="vs"><div class="rise" style="--i:1;height:${Math.max(8, (D.prev / F.length) * 100)}%;background:var(--pink)">${Y - 1}</div><div class="rise" style="--i:3;height:100%;background:var(--red);color:#fff">${Y}</div></div>
+  <div class="reels in" style="--i:3">${D.prev ? reel(D.prev, "var(--pink)", "s", Y - 1, `${D.prev} séances`) : ""}${reel(F.length, "var(--red)", "", Y, `${F.length} séances, dont ${rewatch.length} revisionnages`)}</div>
+  ${F.length - D.prev > 0 && D.prev ? `<p ${I(4)} class="k in" style="font-size:4cqw">${F.length - D.prev} séances de plus que dans ton journal ${Y - 1}</p>` : ""}
 `);
 
-add("var(--ink)", "#fff", `
-  <p ${I(0)} class="k in">Tu as passé</p>
-  <p ${I(1)} class="d huge in"><span data-n="${hours}">0</span></p>
-  <p ${I(2)} class="d mid in" style="margin-top:-2cqh">heures</p>
-  <p ${I(3)} class="k in">devant des films</p>
-  <span ${I(4)} class="chip in" style="background:var(--yellow);color:var(--ink)">C'est l'équivalent de ${nonstop(hours)} d'affilée</span>
-  <p ${I(5)} class="k in">Et ${Math.floor(minutes / D.ref.hp)} fois le marathon complet des Harry Potter</p>`);
-
-const calHtml = Array.from({ length: lastMonth }, (_, m) => {
-  const n = new Date(Date.UTC(Y, m + 1, 0)).getUTCDate(), off = (new Date(Date.UTC(Y, m, 1)).getUTCDay() + 6) % 7;
-  let dots = "<i class='e'></i>".repeat(off);
-  for (let d = 1; d <= n; d++) {
-    const key = `${Y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`, c = byDate.get(key) || 0;
-    dots += `<i class="popd ${c === maxDay ? "x" : c > 1 ? "b" : c ? "a" : ""}" style="--i:${m * 31 + d}"></i>`;
-  }
-  return `<div class="mo"><b>${MOIS_C[m]}</b><div>${dots}</div></div>`;
+// Compteur : chaque chiffre fait quelques tours avant de s'arrêter ; espace des milliers comme en français.
+const mDigits = String(minutes).split("");
+const counter = mDigits.map((d, k) => {
+  const loops = 2 + k, len = loops * 10 + +d + 1, list = Array.from({ length: len }, (_, n) => `<b>${n % 10}</b>`).join("");
+  // Décalage en % de la colonne : arrêt sur le dernier chiffre.
+  return `${k && (mDigits.length - k) % 3 === 0 ? "<span class='sep'></span>" : ""}<span><i style="--t:${1.6 + k * .35}s;--y:-${((len - 1) / len) * 100}%">${list}</i></span>`;
 }).join("");
-add("var(--lav)", "var(--ink)", `
-  <p ${I(0)} class="k in">Tu as regardé des films pendant</p>
+// 35 mm à 24 images/s : 90 pieds par minute, soit 27,432 m.
+const km = Math.round((minutes * 27.432) / 1000);
+add("var(--ink)", "#fff", `
+  <p ${I(0)} class="k in">Le compteur du projecteur affiche</p>
+  <div ${I(1)} class="cnt in">${counter}</div>
+  <p ${I(2)} class="d mid in">minutes</p>
+  <div class="eq">
+    <p ${I(3)} class="in">C'est :</p>
+    <ul><li ${I(4)} class="in">${nf(hours)} heures devant des films</li><li ${I(5)} class="in">${nonstop(hours)} d'affilée</li></ul>
+    <p ${I(6)} class="in">Mais surtout :</p>
+    <ul><li ${I(7)} class="in">${nf(km)} km de pellicule 35 mm</li><li ${I(8)} class="in">${Math.floor(minutes / D.ref.hp)} fois le marathon Harry Potter</li></ul>
+  </div>`);
+
+let seatI = 0;
+const hallHtml = Array.from({ length: lastMonth }, (_, m) => {
+  const n = new Date(Date.UTC(Y, m + 1, 0)).getUTCDate();
+  let seats = "";
+  for (let d = 1; d <= 31; d++) {
+    if (d === 16) seats += "<i class='e'></i>";
+    const c = d > n ? -1 : byDate.get(`${Y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`) || 0;
+    seats += `<i class="${c < 0 ? "e" : c === maxDay ? "x" : c > 1 ? "b" : c ? "a" : ""}" style="--i:${seatI++}"></i>`;
+  }
+  return `<div class="r"><b>${MOIS_C[m]}</b><div class="fauteuils">${seats}</div></div>`;
+}).join("");
+add("var(--navy)", "#fff", `
+  <p ${I(0)} class="k in">Ta salle a été occupée</p>
   <p ${I(1)} class="d big in"><span data-n="${dates.length}">0</span> jours</p>
-  <div class="cal">${calHtml}</div>
-  <span ${I(3)} class="chip in" style="background:var(--red)">Record : ${maxDay} films le ${recordDays.map(fdate).join(", le ")}</span>`, 9000);
+  <div ${I(2)} class="scr in">ÉCRAN</div>
+  <div class="hallp">${hallHtml}</div>
+  <div ${I(3)} class="lg in"><span><i style="background:var(--red)"></i>1 film</span><span><i style="background:var(--yellow)"></i>plusieurs</span><span><i style="background:#fff"></i>record : ${maxDay} films</span></div>
+  <span class="chip in" style="--i:4;background:var(--red)">Record : ${maxDay} films le ${recordDays.map(fdate).join(", le ")}</span>`, 9000);
 
 const streakFilms = F.filter((f) => f.d >= best[0] && f.d <= best[1]);
 const frames = streakFilms.map((f) => `<div class="frm pf">${post(f)}</div>`).join("");
@@ -473,13 +531,29 @@ add("var(--red)", "#fff", `
   <p ${I(3)} class="k in">du ${fdate(best[0])} au ${fdate(best[1])}, ${streakFilms.length} films</p>
   <div ${I(4)} class="in" style="margin-top:2cqh"><div class="perf"></div><div class="strip"><div class="run">${frames}${frames}</div></div><div class="perf"></div></div>`);
 
-add("#fff", "var(--ink)", `
+const wk = [1, 2, 3, 4, 5, 6, 0].map((d) => week[d]), act = months.slice(0, lastMonth);
+const mbar = (arr, hi) => `<div class="mbar">${arr.map((v) => `<i class="${v === hi ? "x" : ""}" style="height:${(v / Math.max(...arr)) * 100}%"></i>`).join("")}</div>`;
+const stub = (k, label, title, extra, big, unit) => `<div ${I(k + 1)} class="st t${k} in"><div class="m"><small>${label}</small><p class="d">${title}</p>${extra}</div><div class="s"><div>${big}<span>${unit}</span></div></div></div>`;
+add("var(--yellow)", "var(--ink)", `
   <p ${I(0)} class="d mid in">Ta routine ciné</p>
-  <div class="grid2">
-    <div ${I(1)} class="box in" style="background:var(--pink)"><small>Ton jour préféré</small><p class="d">le ${JOURS[topDay]}</p><div class="dots">${[1,2,3,4,5,6,0].map((d) => `<i class="${d === topDay ? "x" : ""}"></i>`).join("")}</div></div>
-    <div ${I(2)} class="box in" style="background:var(--pink)"><small>Ton creux</small><p class="d">${lowMonth}</p><small>${mMin} films seulement</small></div>
-    <div ${I(3)} class="box w2 in" style="background:var(--lav)"><small>${topMonths.length > 1 ? "Tes mois les plus intenses, à égalité" : "Ton mois le plus intense"}</small><p class="d">${topMonths.join(" et ")}</p><div class="dots">${months.slice(0, lastMonth).map((n) => `<i class="${n === mMax ? "x" : ""}" style="width:5.3cqw;height:5.3cqw"></i>`).join("")}</div><small>${mMax} films</small></div>
+  <div class="stk">
+    ${stub(0, "Séance favorite", `le ${JOURS[topDay]}`, mbar(wk, week[topDay]), week[topDay], "films")}
+    ${stub(1, topMonths.length > 1 ? "Salle comble, à égalité" : "Salle comble", topMonths.join(" et "), `<em>${mMax} films${topMonths.length > 1 ? " chacun" : ""}</em>${mbar(act, mMax)}`, mMax, "films")}
+    ${stub(2, "Ton creux", lowMonth, `<em>${mMin} films</em>`, mMin, "films")}
   </div>`);
+
+const hMax = Math.max(...hist.map((h) => h[1]));
+add("var(--red)", "#fff", `
+  <p ${I(0)} class="k in">Ta note moyenne</p>
+  <div class="twk">${Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 29) % 92}%;top:${8 + ((i * 47) % 80)}%;--s:${2.5 + (i % 4) * 1.6}cqw;animation-delay:${(i % 7) * 0.4}s">★</i>`).join("")}</div>
+  <p ${I(1)} class="d huge in"><span data-n="${avg}" data-d="2">0</span></p>
+  <div class="stars5 in" style="--i:2">${[0, 1, 2, 3, 4].map((k) => `<svg viewBox="0 0 24 24"><defs><clipPath id="c${k}"><rect class="sfill" data-w="${Math.max(0, Math.min(1, avg - k)) * 24}" data-k="${k}" width="0" height="24"/></clipPath></defs><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="rgba(255,255,255,.25)"/><path clip-path="url(#c${k})" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="var(--yellow)"/></svg>`).join("")}</div>
+  <div class="hist" style="color:#fff">${hist.map(([v, n], i) => `<div><span>${n}</span><i class="grow" style="--i:${i};height:${(n / hMax) * 100}%;${v === mode ? "color:var(--yellow)" : ""}"></i><span>${st(v)}</span></div>`).join("")}</div>`);
+
+if (fives.length) add("var(--ink)", "#fff", `
+  <svg class="crown" viewBox="0 0 120 70" aria-hidden="true"><path d="M10 60 L8 22 L32 42 L44 12 L60 38 L76 8 L88 40 L112 20 L108 60 Q60 66 10 60 M14 52 Q60 58 104 52" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <p ${I(0)} class="d big in" style="color:var(--yellow)">Tes ${fives.length} films à 5 étoiles</p>
+  <div class="mosaic">${fives.map((t, i) => `<div ${I(i + 1)} class="in">${post(F.find((f) => f.t === t))}<span>★★★★★</span></div>`).join("")}</div>`, 8000);
 
 const gCols = ["#ffd23f", "#ff6b9a", "#7cf0ff", "#ff8a3d", "#c4bfff", "#ffffff", "#9dff8a"];
 const planets = genres.slice(0, 10).map(([g, n], i) => {
@@ -504,21 +578,6 @@ add("var(--blue)", "#fff", `
   </div>
   <div class="chips">${countries.slice(0, 6).map(([c, n], i) => `<span ${I(i + 3)} class="in">${esc(pays(c))} ${n}</span>`).join("")}</div>`, 10000);
 
-add("var(--yellow)", "var(--ink)", `
-  <p ${I(0)} class="d big in">Tes cinéastes de <svg class="heart" viewBox="0 0 24 24" aria-label="cœur"><path fill="#f2412c" d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 3 4 6.9 4c2.2 0 3.7 1.2 5.1 3 1.4-1.8 2.9-3 5.1-3C21 4 23.2 8.2 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg></p>
-  ${dirs.slice(0, 5).map(([d, n], i) => `<div ${I(i + 1)} class="rank in"><b class="d">${i + 1}</b><span>${esc(d)}</span><em>${n} films</em></div>`).join("")}`);
-
-if (known.length >= 10) {
-  const pct = Math.round((byWomen.length / known.length) * 100);
-  add("var(--pink)", "var(--ink)", `
-  <p ${I(0)} class="k in">Derrière la caméra</p>
-  <p ${I(1)} class="d huge in"><span data-n="${pct}">0</span> %</p>
-  <p ${I(2)} class="k in" style="max-width:80cqw">de tes films ont été réalisés ou coréalisés par une femme ou une personne non-binaire*</p>
-  <div class="waffle">${Array.from({ length: 100 }, (_, k) => `<i class="popd ${k < pct ? "f" : ""}" style="--i:${k * 3}"></i>`).join("")}</div>
-  ${womenNames.length ? `<div class="names">${womenNames.slice(0, 6).map(([n], i) => `<span ${I(i + 4)} class="in">${esc(n)}</span>`).join("")}</div>` : ""}
-  <p ${I(9)} class="note in">* ${byWomen.length} films sur ${known.length}. TMDB ne donne que les variables homme/femme/non-binaire.</p>`, 8000);
-}
-
 const dMax = Math.max(...decs.map((d) => d[1]));
 // Du gris argentique (années 1920) à la couleur franche (années 2020).
 const decColor = (d) => { const k = Math.min(1, Math.max(0, (d - 1920) / 100)); return `hsl(${230 - k * 225} ${Math.round(k * 90)}% ${45 + (1 - k) * 10}%)`; };
@@ -529,14 +588,6 @@ add("#fff", "var(--ink)", `
     <div ${I(2)} class="box in" style="background:var(--pink)"><small>Le plus ancien</small><p class="d" style="font-size:7cqw">${esc(oldest.t)}</p><small>${oldest.y}</small></div>
     <div ${I(3)} class="box in" style="background:var(--yellow)"><small>Sortis en ${Y}</small><p class="d">${fresh}</p><small>tu suis l'actu</small></div>
   </div>`, 8000, "bw");
-
-const hMax = Math.max(...hist.map((h) => h[1]));
-add("var(--red)", "#fff", `
-  <p ${I(0)} class="k in">Ta note moyenne</p>
-  <div class="twk">${Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 29) % 92}%;top:${8 + ((i * 47) % 80)}%;--s:${2.5 + (i % 4) * 1.6}cqw;animation-delay:${(i % 7) * 0.4}s">★</i>`).join("")}</div>
-  <p ${I(1)} class="d huge in"><span data-n="${avg}" data-d="2">0</span></p>
-  <div class="stars5 in" style="--i:2">${[0, 1, 2, 3, 4].map((k) => `<svg viewBox="0 0 24 24"><defs><clipPath id="c${k}"><rect class="sfill" data-w="${Math.max(0, Math.min(1, avg - k)) * 24}" data-k="${k}" width="0" height="24"/></clipPath></defs><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="rgba(255,255,255,.25)"/><path clip-path="url(#c${k})" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="var(--yellow)"/></svg>`).join("")}</div>
-  <div class="hist" style="color:#fff">${hist.map(([v, n], i) => `<div><span>${n}</span><i class="grow" style="--i:${i};height:${(n / hMax) * 100}%;${v === mode ? "color:var(--yellow)" : ""}"></i><span>${st(v)}</span></div>`).join("")}</div>`);
 
 const zaps = [[8, 18, "#ff8000"], [86, 14, "#00e054"], [14, 78, "#40bcf4"], [90, 70, "#ff8000"], [50, 92, "#00e054"], [72, 30, "#40bcf4"]]
   .map(([x, y, c], i) => `<svg class="zap" style="left:${x}%;top:${y}%;animation-delay:${i * 0.45}s" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="${c}"/></svg>`).join("");
@@ -549,11 +600,6 @@ if (comm.length >= 5) add("#14181c", "#fff", `${zaps}
     <div ${I(3)} class="box in">${post(harsh)}<div>${way("#ff8000", "À la baisse")}<p class="d">${esc(harsh.t)}</p><p>Toi <b class="lb">${st(harsh.r)}</b> · la communauté ${nf(harsh.avg, 2)}</p></div></div>
     <div ${I(4)} class="box in">${post(kind)}<div>${way("#00e054", "À la hausse")}<p class="d">${esc(kind.t)}</p><p>Toi <b class="lb">${st(kind.r)}</b> · la communauté ${nf(kind.avg, 2)}</p></div></div>
   </div>`);
-
-if (fives.length) add("var(--ink)", "#fff", `
-  <svg class="crown" viewBox="0 0 120 70" aria-hidden="true"><path d="M10 60 L8 22 L32 42 L44 12 L60 38 L76 8 L88 40 L112 20 L108 60 Q60 66 10 60 M14 52 Q60 58 104 52" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <p ${I(0)} class="d big in" style="color:var(--yellow)">Tes ${fives.length} films à 5 étoiles</p>
-  <div class="mosaic">${fives.map((t, i) => `<div ${I(i + 1)} class="in">${post(F.find((f) => f.t === t))}<span>★★★★★</span></div>`).join("")}</div>`, 8000);
 
 if (gem && hit && gem !== hit) {
   const N = 27, few = Math.max(1, Math.round(N * gem.w / hit.w));
@@ -573,18 +619,6 @@ if (longest) add("var(--yellow)", "var(--ink)", `
   <p ${I(2)} class="d big in">${Math.floor(longest.rt / 60)} h ${String(longest.rt % 60).padStart(2, "0")}</p>
   <span ${I(3)} class="chip in">vu le ${fdate(longest.d)}</span>`);
 
-if (rewatch.length) {
-  const shown = rewatch.slice(0, 40);
-  // Colonnes : le moins possible tant que la mosaïque tient dans ~55 % de la hauteur (55cqh ≈ 97cqw).
-  let cols = Math.min(4, Math.max(2, shown.length));
-  while (Math.ceil(shown.length / cols) * 1.5 * (86 / cols) > 97 && cols < 8) cols++;
-  add("#fff", "var(--ink)", `
-  <p ${I(0)} class="k in">Tu y es retourné</p>
-  <p ${I(1)} class="d big in">${rewatch.length} film${rewatch.length > 1 ? "s" : ""} revu${rewatch.length > 1 ? "s" : ""}</p>
-  <div class="remo" style="grid-template-columns:repeat(${cols},minmax(0,1fr));${cols > 4 ? "--fs:0px" : ""}">${shown.map((f, i) => `<div ${I(Math.min(i + 2, 14))} class="in">${post(f)}${cols <= 4 && f.r ? `<span>${stars(f.r)}</span>` : ""}</div>`).join("")}</div>
-  ${rewatch.length > shown.length ? `<p class="note">et ${rewatch.length - shown.length} autres</p>` : ""}`, 8000);
-}
-
 if (D.reviews) {
   const lf = F.find((f) => f.t === D.longest.t) || { t: D.longest.t };
   add("var(--lav)", "var(--ink)", `
@@ -599,16 +633,39 @@ if (D.reviews) {
   <span ${I(5)} class="chip in">Ta plus longue critique : ${D.longest.w} mots</span>`, 9000);
 }
 
-if (D.watchlist) add("var(--red)", "#fff", `
-  <p ${I(0)} class="k in">Ta watchlist a grossi de</p>
-  <p ${I(1)} class="d huge in"><span data-n="${D.watchlist}">0</span></p>
-  <p ${I(2)} class="d mid in" style="margin-top:-2cqh">films</p>
-  <p ${I(3)} class="k in">Au rythme de cette année, c'est ${toEmpty} mois pour la vider.</p>`);
+// Une tranche par 5 films ajoutés (40 au plus), légèrement décalées ; la pile vacille doucement.
+const PILE = ["var(--blue)", "var(--red)", "var(--yellow)", "var(--ink)", "var(--pink)", "#fff"];
+const pile = Array.from({ length: Math.min(40, Math.max(3, Math.round(D.watchlist / 5))) }, (_, k) =>
+  `<i style="--i:${k};--x:${((k * 53) % 7) - 3}cqw;width:${60 + ((k * 37) % 22)}cqw;background:${PILE[k % PILE.length]}"></i>`).join("");
+if (D.watchlist) add("var(--lav)", "var(--ink)", `
+  <div>
+    <p ${I(0)} class="k in">Ta pile « à voir » a pris</p>
+    <p ${I(1)} class="d huge in">+<span data-n="${D.watchlist}">0</span></p>
+    <p ${I(2)} class="k in">films cette année.</p>
+    <p class="k in" style="--i:3;font-size:4.2cqw;margin-top:3cqh">${D.watchlistTotal} films t'attendent en watchlist ! Au rythme de cette année, c'est ${toEmpty} mois pour la vider.</p>
+  </div>
+  <div class="vrac">${pile}</div>`, 7000, "wl");
+
+add("var(--yellow)", "var(--ink)", `
+  <p ${I(0)} class="d big in">Tes cinéastes de <svg class="heart" viewBox="0 0 24 24" aria-label="cœur"><path fill="#f2412c" d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 3 4 6.9 4c2.2 0 3.7 1.2 5.1 3 1.4-1.8 2.9-3 5.1-3C21 4 23.2 8.2 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg></p>
+  ${dirs.slice(0, 5).map(([d, n], i) => `<div ${I(i + 1)} class="rank in"><b class="d">${i + 1}</b><span>${esc(d)}</span><em>${n} films</em></div>`).join("")}`);
 
 const credits = [...new Set(F.flatMap((f) => f.dir))].sort((a, b) => a.localeCompare(b, "fr"));
 add("var(--ink)", "#fff", `
   <p ${I(0)} class="k in">Au générique de ton année</p>
+  <p ${I(1)} class="d big in"><span data-n="${credits.length}">0</span> cinéastes</p>
   <div class="credits" style="--t:${Math.max(8, credits.length * 0.12)}s"><div>${credits.map((c) => `<span>${esc(c)}</span>`).join("")}<small>et tous ceux qu'on n'a pas encore retrouvés</small></div></div>`, Math.max(9000, credits.length * 120 + 2000));
+
+if (known.length >= 10) {
+  const pct = Math.round((byWomen.length / known.length) * 100);
+  add("var(--pink)", "var(--ink)", `
+  <p ${I(0)} class="k in">Derrière la caméra</p>
+  <p class="d in" style="--i:1;font-size:20cqw"><span data-n="${pct}">0</span> %</p>
+  <p class="k in" style="--i:2;max-width:84cqw;font-size:4.2cqw">de tes films ont été réalisés ou coréalisés par une femme ou une personne non-binaire*</p>
+  <div class="waffle">${Array.from({ length: 100 }, (_, k) => `<i class="popd ${k < pct ? "f" : ""}" style="--i:${k * 3}"></i>`).join("")}</div>
+  ${womenNames.length ? `<div class="names">${womenNames.slice(0, 6).map(([n], i) => `<span ${I(i + 4)} class="in">${esc(n)}</span>`).join("")}</div>` : ""}
+  <p ${I(9)} class="note in">* ${byWomen.length} films sur ${known.length}. TMDB ne donne que les variables homme/femme/non-binaire.</p>`, 8000);
+}
 
 const last = F[F.length - 1];
 add("repeating-linear-gradient(135deg,var(--blue) 0 8cqw,var(--red) 8cqw 16cqw,var(--yellow) 16cqw 24cqw,var(--pink) 24cqw 32cqw,var(--lav) 32cqw 40cqw)", "var(--ink)", `
@@ -617,7 +674,7 @@ add("repeating-linear-gradient(135deg,var(--blue) 0 8cqw,var(--red) 8cqw 16cqw,v
     <div class="g">
       <div><p class="d">${films}</p><small>films</small></div>
       <div><p class="d">${hours} h</p><small>devant des films</small></div>
-      <div><p class="d">${dates.length}</p><small>jours de cinéma</small></div>
+      <div><p class="d">${credits.length}</p><small>cinéastes</small></div>
       <div><p class="d">${nf(avg, 2)}</p><small>note moyenne</small></div>
       <div><p class="d">${countries.length}</p><small>pays</small></div>
       <div><p class="d">${best[2]} j</p><small>plus longue série</small></div>
@@ -736,7 +793,7 @@ frame.addEventListener("click", (e) => {
   if (e.target.id === "again") show(0);
   if (e.target.id === "keep") navigator.clipboard.writeText(D.link).then(() => (e.target.textContent = "Lien perso copié, garde-le"), () => (e.target.textContent = "Copie impossible"));
   if (e.target.id === "copy") {
-    const txt = `Mon année ${Y} en films : ${films} films, ${hours} h, ${dates.length} jours de cinéma, ${countries.length} pays, note moyenne ${nf(avg, 2)} ${HOME}`;
+    const txt = `Mon année ${Y} en films : ${films} films, ${hours} h, ${credits.length} cinéastes, ${countries.length} pays, note moyenne ${nf(avg, 2)} ${HOME}`;
     navigator.clipboard.writeText(txt).then(() => (e.target.textContent = "Copié"), () => (e.target.textContent = "Copie impossible"));
   }
 });
