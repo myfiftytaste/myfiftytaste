@@ -830,6 +830,8 @@ const cmpEnd = S.length;
 
 const last = F[F.length - 1];
 const myId = D.link ? D.link.split("/").pop() : null;
+// Liens de défi sur le site où le wrapped a été fait (50films.fr, ou l'aperçu Vercel d'une PR).
+const SITE = (() => { try { return new URL(D.link).origin; } catch { return "https://50films.fr"; } })();
 add("repeating-linear-gradient(135deg,var(--blue) 0 8cqw,var(--red) 8cqw 16cqw,var(--yellow) 16cqw 24cqw,var(--pink) 24cqw 32cqw,var(--lav) 32cqw 40cqw)", "var(--ink)", `
   <div ${I(0)} class="final in">
     <div class="hdr"><p class="d" style="font-size:9cqw">${esc(D.user)}</p><p class="d" style="font-size:9cqw">${Y}</p></div>
@@ -973,8 +975,8 @@ const share = async (btn, text, url) => {
 frame.addEventListener("click", (e) => {
   if (e.target.id === "again") show(0);
   if (e.target.id === "keep") navigator.clipboard.writeText(D.link).then(() => (e.target.textContent = "Lien perso copié, garde-le"), () => (e.target.textContent = "Copie impossible"));
-  if (e.target.id === "invite") share(e.target, `Mon année ${Y} en films. Fais la tienne et compare-toi à moi :`, `${HOME}?avec=${myId}`);
-  if (e.target.id === "duo") share(e.target, `On est compatibles à ${compat} % au cinéma en ${Y}. Le détail :`, `https://50films.fr/2026/duo/${V.id}/${myId}`);
+  if (e.target.id === "invite") share(e.target, `Mon année ${Y} en films. Fais la tienne et compare-toi à moi :`, `${SITE}/2026?avec=${myId}`);
+  if (e.target.id === "duo") share(e.target, `On est compatibles à ${compat} % au cinéma en ${Y}. Le détail :`, `${SITE}/2026/duo/${V.id}/${myId}`);
   if (e.target.id === "copy") {
     const txt = `Mon année ${Y} en films : ${films} films, ${hours} h, ${credits.length} cinéastes, ${countries.length} pays, note moyenne ${nf(avg, 2)} ${HOME}`;
     navigator.clipboard.writeText(txt).then(() => (e.target.textContent = "Copié"), () => (e.target.textContent = "Copie impossible"));
