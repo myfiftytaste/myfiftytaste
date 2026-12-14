@@ -539,7 +539,7 @@ add("var(--yellow)", "var(--ink)", `
   <div class="stk">
     ${stub(0, "Séance favorite", `le ${JOURS[topDay]}`, mbar(wk, week[topDay]), week[topDay], "films")}
     ${stub(1, topMonths.length > 1 ? "Salle comble, à égalité" : "Salle comble", topMonths.join(" et "), `<em>${mMax} films${topMonths.length > 1 ? " chacun" : ""}</em>${mbar(act, mMax)}`, mMax, "films")}
-    ${stub(2, "Relâche", lowMonth, `<em>${mMin} films seulement</em>`, mMin, "films")}
+    ${stub(2, "Ton creux", lowMonth, `<em>${mMin} films seulement</em>`, mMin, "films")}
   </div>`);
 
 const hMax = Math.max(...hist.map((h) => h[1]));
