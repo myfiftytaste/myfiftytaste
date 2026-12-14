@@ -108,9 +108,9 @@ button{font:inherit;cursor:pointer;border:0}
 /* Pile de boîtiers (watchlist) : en vrac, qui vacille */
 .wl{justify-content:space-between!important;padding-bottom:0!important}
 .vrac{display:flex;flex-direction:column-reverse;align-items:center;width:100%;transform-origin:50% 100%}
-.on .vrac{animation:wob 2.6s ease-in-out 2.4s infinite alternate}
-@keyframes wob{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
-.vrac i{display:block;height:2.8cqw;border-radius:.6cqw;margin-top:.3cqw;box-shadow:0 .3cqw 0 rgba(0,0,0,.18);opacity:0}
+.on .vrac{animation:wob 3.2s cubic-bezier(.45,0,.55,1) 2.4s infinite alternate both}
+@keyframes wob{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+.vrac i{display:block;height:2.6cqw;border-radius:.6cqw;margin-top:.5cqw;opacity:0}
 .on .vrac i{animation:drop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i) * 45ms + 400ms)}
 @keyframes drop{from{opacity:0;transform:translate(var(--x),-30cqh)}to{opacity:1;transform:translateX(var(--x))}}
 .eq{text-align:left;width:78cqw;font-size:4.2cqw;font-weight:600;line-height:1.35}
@@ -633,10 +633,10 @@ if (D.reviews) {
   <span ${I(5)} class="chip in">Ta plus longue critique : ${D.longest.w} mots</span>`, 9000);
 }
 
-// Une tranche par 5 films ajoutés (40 au plus), bien à plat mais mal alignées sur les côtés.
+// Une tranche par 5 films ajoutés (40 au plus), légèrement décalées ; la pile vacille doucement.
 const PILE = ["var(--blue)", "var(--red)", "var(--yellow)", "var(--ink)", "var(--pink)", "#fff"];
 const pile = Array.from({ length: Math.min(40, Math.max(3, Math.round(D.watchlist / 5))) }, (_, k) =>
-  `<i style="--i:${k};--x:${((k * 53) % 13) - 6}cqw;width:${52 + ((k * 29) % 26)}cqw;background:${PILE[k % PILE.length]}"></i>`).join("");
+  `<i style="--i:${k};--x:${((k * 53) % 7) - 3}cqw;width:${60 + ((k * 37) % 22)}cqw;background:${PILE[k % PILE.length]}"></i>`).join("");
 if (D.watchlist) add("var(--lav)", "var(--ink)", `
   <div>
     <p ${I(0)} class="k in">Ta pile « à voir » a pris</p>
