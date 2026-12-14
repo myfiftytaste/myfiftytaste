@@ -96,17 +96,39 @@ button{font:inherit;cursor:pointer;border:0}
 .ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:7cqw;height:7cqw;border-radius:50%;background:var(--blue);transform:translateY(-50%)}
 .ticket::before{left:-3.5cqw}.ticket::after{right:-3.5cqw}
 .ticket .d{font-size:9cqw}.ticket small{display:block;font-size:3.2cqw;font-weight:700;letter-spacing:.06em;border-bottom:2px dashed #bbb;padding-bottom:2cqw;margin-bottom:3cqw}
-.vs{display:flex;align-items:flex-end;gap:2cqw;width:100%;height:36cqh;margin-bottom:-9cqh}
-.vs div{flex:1;border-radius:4cqw 4cqw 0 0;display:flex;justify-content:center;padding-top:3cqw;font-weight:800;font-size:5.5cqw}
+/* Bobines (nombre de films) */
+.reels{display:flex;align-items:flex-end;justify-content:center;gap:6cqw;width:100%;margin-top:3cqh}
+.reel{display:grid;justify-items:center;gap:1.6cqw;font-weight:700;font-size:4.2cqw;line-height:1.2}
+.reel em{font-style:normal;font-weight:500;opacity:.65;font-size:3.4cqw;max-width:44cqw}
+.on .reel svg{animation:spin 6s linear infinite}.on .reel.s svg{animation-duration:3s}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* Plan de salle (jours) : un rang par mois, un fauteuil par jour, allée centrale après le 15 */
+.scr{width:80cqw;height:4.4cqw;border-radius:50% 50% 0 0/100% 100% 0 0;background:#cfc6b4;box-shadow:0 0 6cqw rgba(255,236,200,.45);font-size:2.6cqw;font-weight:800;color:var(--ink);line-height:4.8cqw}
+.hallp{display:grid;gap:1.1cqw;width:100%}
+.hallp .r{display:grid;grid-template-columns:7.5cqw 1fr;align-items:center;gap:1.2cqw}
+.hallp .r b{white-space:nowrap;font-size:2.6cqw;font-weight:700;text-align:right;opacity:.7}
+.fauteuils{display:grid;grid-template-columns:repeat(15,minmax(0,1fr)) 1.4cqw repeat(16,minmax(0,1fr));gap:.45cqw}
+.fauteuils i{aspect-ratio:1/1.1;border-radius:.9cqw .9cqw .3cqw .3cqw;background:#25324a}
+.fauteuils i.a{background:var(--red)}.fauteuils i.b{background:var(--yellow)}.fauteuils i.x{background:#fff;box-shadow:0 0 2cqw #fff}.fauteuils i.e{visibility:hidden}
+.on .fauteuils i.a,.on .fauteuils i.b,.on .fauteuils i.x{animation:sit .3s both;animation-delay:calc(var(--i,0) * 5ms + 400ms)}
+@keyframes sit{from{background:#25324a;transform:scale(.4)}}
+.lg{display:flex;gap:3cqw;justify-content:center;font-size:3cqw;opacity:.85}
+.lg i{display:inline-block;width:2.6cqw;height:2.6cqw;border-radius:.6cqw;margin-right:1cqw;vertical-align:-.2cqw}
+/* Billets horodatés (routine) */
+.stk{display:grid;gap:4cqh;width:100%;justify-items:center}
+.st{position:relative;width:84cqw;display:grid;grid-template-columns:1fr 18cqw;background:#fff;border-radius:2.6cqw;text-align:left;box-shadow:0 1.6cqw 0 rgba(0,0,0,.15)}
+.st.t0{transform:rotate(-3deg)}.st.t1{transform:rotate(2.5deg)}.st.t2{transform:rotate(-1.5deg)}
+.st .m{padding:3.4cqw 4.4cqw}
+.st small{display:block;font-size:3cqw;font-weight:700;color:#888}
+.st .d{font-size:9cqw;margin-top:.6cqw}
+.st em{font-style:normal;font-size:3.4cqw;font-weight:600;color:#555}
+.st .s{border-left:2px dashed #bbb;display:grid;place-items:center;font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:8cqw;color:var(--red);line-height:.9;text-align:center}
+.st .s span{display:block;font-size:2.8cqw;font-family:"Inter Tight",sans-serif;font-weight:700;color:#888}
+.mbar{display:flex;align-items:flex-end;gap:.8cqw;height:6.5cqw;margin-top:1.6cqw}
+.mbar i{flex:1;background:#e8e2d0;border-radius:.4cqw .4cqw 0 0}.mbar i.x{background:var(--red)}
 .cards{display:grid;gap:2.4cqw;width:100%}
 .card{background:#fff;color:var(--ink);border-radius:4cqw;padding:4cqw 5cqw;text-align:left;display:flex;align-items:baseline;gap:3cqw}
 .card .d{font-size:11cqw;flex:none}.card span{font-size:3.7cqw;line-height:1.25}
-.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;width:100%}
-.mo{background:#fff;border-radius:2.5cqw;padding:2cqw;text-align:left}
-.mo b{font-size:2.8cqw;display:block;margin-bottom:1cqw}
-.mo div{display:grid;grid-template-columns:repeat(7,1fr);gap:.7cqw}
-.mo i{aspect-ratio:1;border-radius:50%;background:#ece9ff}
-.mo i.a{background:var(--blue)}.mo i.b{background:#1a22b8}.mo i.x{background:var(--red)}.mo i.e{visibility:hidden}
 .strip{width:120cqw;background:var(--ink);padding:3cqw 0;display:flex;gap:2cqw;overflow:hidden;transform:rotate(-4deg)}
 .strip .run{display:flex;gap:2cqw;animation:run 22s linear infinite;flex:none}
 @keyframes run{to{transform:translateX(-50%)}}
@@ -118,7 +140,6 @@ button{font:inherit;cursor:pointer;border:0}
 .box{background:#fff;border-radius:4cqw;padding:4cqw;color:var(--ink)}
 .box.w2{grid-column:span 2}
 .box small{font-size:3.2cqw;color:#666}.box .d{font-size:8.5cqw;margin:1cqw 0 3cqw}
-.dots{display:flex;gap:1.2cqw;flex-wrap:wrap}.dots i{width:6.5cqw;height:6.5cqw;border-radius:50%;background:#ece9ff}.dots i.x{background:var(--red)}
 .stack{display:flex;width:100%;height:30cqh;gap:1.4cqw}
 .stack div{border-radius:3cqw;display:flex;flex-direction:column;justify-content:flex-end;padding:3cqw;text-align:left;font-weight:700;font-size:3.6cqw;color:var(--ink);overflow:hidden}
 .stack .d{font-size:9cqw}
@@ -150,8 +171,6 @@ button{font:inherit;cursor:pointer;border:0}
 .acts button.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
 .blob{position:absolute;border-radius:50%;z-index:-1}
 .slide>*{position:relative}
-.on .rise{animation:rise 1.4s both cubic-bezier(.2,.9,.25,1.04);animation-delay:calc(var(--i,0) * 160ms + 250ms)}
-@keyframes rise{from{transform:translateY(115%)}}
 .pz{position:absolute;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s}
 .paused .pz{opacity:1}.pz b{background:rgba(0,0,0,.55);color:#fff;border-radius:99px;padding:3cqw 6cqw;font-size:4cqw}
 .top .btns{display:flex;gap:2px}
@@ -203,9 +222,6 @@ button{font:inherit;cursor:pointer;border:0}
 .stretch{width:30cqw;transform-origin:center}
 
 @keyframes squash{0%{transform:scaleX(1)}70%{transform:scaleX(2.6) scaleY(.82)}82%{transform:scaleX(2.35) scaleY(.86)}100%{transform:scaleX(2.5) scaleY(.84)}}
-.remo{display:grid;gap:1.6cqw;width:100%}
-.remo>div{display:grid;gap:.8cqw;justify-items:center}
-.remo .post{width:100%}.remo span{font-size:2.4cqw;color:var(--red)}
 .write{display:flex;gap:6cqw;align-items:flex-end;justify-content:center;width:100%}
 .paper{width:52cqw;background:#fff;border-radius:1.5cqw;padding:4cqw 4cqw 6cqw;display:grid;gap:2.2cqw;transform:rotate(-3deg);box-shadow:0 2cqw 0 rgba(0,0,0,.15)}
 .paper i{display:block;height:1.6cqw;border-radius:1cqw;background:#bdb6ff;width:var(--w);transform-origin:left}
@@ -432,13 +448,18 @@ add("var(--blue)", "#fff", `
   <div ${I(1)} class="in"><div class="ticket" style="width:80cqw"><small>SÉANCE N°1 · ${esc(fdate(first.d)).toUpperCase()}</small><div class="tk">${post(first)}<div><div class="d">${esc(first.t)}</div><p style="font-size:3.4cqw;margin-top:2cqw">${first.y || ""}${first.r ? " · " + stars(first.r) : ""}</p></div></div></div></div>
   <span ${I(2)} class="chip in" style="background:#fff;color:var(--blue)">Vu le ${fdate(first.d)}${byDate.get(first.d) > 1 ? ", 1er de " + byDate.get(first.d) + " films ce jour-là" : ""}</span>`);
 
+// Bobine : diamètre proportionnel à la racine du nombre de séances (surface ∝ séances).
+const reel = (n, col, cls, year, sub) => {
+  const w = Math.max(9, 40 * Math.sqrt(n / Math.max(F.length, D.prev)));
+  const holes = [0, 1, 2, 3, 4].map((k) => `<circle cx="${50 + 24 * Math.cos(k * 1.2566 - 1.57)}" cy="${50 + 24 * Math.sin(k * 1.2566 - 1.57)}" r="9" fill="#fff"/>`).join("");
+  return `<div class="reel ${cls}"><svg viewBox="0 0 100 100" style="width:${w}cqw" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="${col}"/><circle cx="50" cy="50" r="41" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>${holes}<circle cx="50" cy="50" r="5" fill="#14110f"/></svg>${year}<em>${sub}</em></div>`;
+};
 add("#fff", "var(--ink)", `
   <p ${I(0)} class="k in">Cette année, tu as vu</p>
   <p ${I(1)} class="d huge in"><span data-n="${films}">0</span></p>
   <p ${I(2)} class="d mid in" style="margin-top:-2cqh">films</p>
-  <span ${I(3)} class="chip in">${F.length} séances, dont ${rewatch.length} revisionnages</span>
-  <p ${I(4)} class="k in" style="font-size:4cqw">${F.length - D.prev > 0 ? `C'est ${F.length - D.prev} séances de plus que dans ton journal ${Y - 1}` : ""}</p>
-  <div class="vs"><div class="rise" style="--i:1;height:${Math.max(8, (D.prev / F.length) * 100)}%;background:var(--pink)">${Y - 1}</div><div class="rise" style="--i:3;height:100%;background:var(--red);color:#fff">${Y}</div></div>
+  <div class="reels in" style="--i:3">${D.prev ? reel(D.prev, "var(--pink)", "s", Y - 1, `${D.prev} séances`) : ""}${reel(F.length, "var(--red)", "", Y, `${F.length} séances, dont ${rewatch.length} revisionnages`)}</div>
+  ${F.length - D.prev > 0 && D.prev ? `<p ${I(4)} class="k in" style="font-size:4cqw">${F.length - D.prev} séances de plus que dans ton journal ${Y - 1}</p>` : ""}
 `);
 
 add("var(--ink)", "#fff", `
@@ -449,20 +470,24 @@ add("var(--ink)", "#fff", `
   <span ${I(4)} class="chip in" style="background:var(--yellow);color:var(--ink)">C'est l'équivalent de ${nonstop(hours)} d'affilée</span>
   <p ${I(5)} class="k in">Et ${Math.floor(minutes / D.ref.hp)} fois le marathon complet des Harry Potter</p>`);
 
-const calHtml = Array.from({ length: lastMonth }, (_, m) => {
-  const n = new Date(Date.UTC(Y, m + 1, 0)).getUTCDate(), off = (new Date(Date.UTC(Y, m, 1)).getUTCDay() + 6) % 7;
-  let dots = "<i class='e'></i>".repeat(off);
-  for (let d = 1; d <= n; d++) {
-    const key = `${Y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`, c = byDate.get(key) || 0;
-    dots += `<i class="popd ${c === maxDay ? "x" : c > 1 ? "b" : c ? "a" : ""}" style="--i:${m * 31 + d}"></i>`;
+let seatI = 0;
+const hallHtml = Array.from({ length: lastMonth }, (_, m) => {
+  const n = new Date(Date.UTC(Y, m + 1, 0)).getUTCDate();
+  let seats = "";
+  for (let d = 1; d <= 31; d++) {
+    if (d === 16) seats += "<i class='e'></i>";
+    const c = d > n ? -1 : byDate.get(`${Y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`) || 0;
+    seats += `<i class="${c < 0 ? "e" : c === maxDay ? "x" : c > 1 ? "b" : c ? "a" : ""}" style="--i:${seatI++}"></i>`;
   }
-  return `<div class="mo"><b>${MOIS_C[m]}</b><div>${dots}</div></div>`;
+  return `<div class="r"><b>${MOIS_C[m]}</b><div class="fauteuils">${seats}</div></div>`;
 }).join("");
-add("var(--lav)", "var(--ink)", `
-  <p ${I(0)} class="k in">Tu as regardé des films pendant</p>
+add("var(--navy)", "#fff", `
+  <p ${I(0)} class="k in">Ta salle a été occupée</p>
   <p ${I(1)} class="d big in"><span data-n="${dates.length}">0</span> jours</p>
-  <div class="cal">${calHtml}</div>
-  <span ${I(3)} class="chip in" style="background:var(--red)">Record : ${maxDay} films le ${recordDays.map(fdate).join(", le ")}</span>`, 9000);
+  <div ${I(2)} class="scr in">ÉCRAN</div>
+  <div class="hallp">${hallHtml}</div>
+  <div ${I(3)} class="lg in"><span><i style="background:var(--red)"></i>1 film</span><span><i style="background:var(--yellow)"></i>plusieurs</span><span><i style="background:#fff"></i>record : ${maxDay} films</span></div>
+  <span ${I(4)} class="chip in" style="background:var(--red)">Record : ${maxDay} films le ${recordDays.map(fdate).join(", le ")}</span>`, 9000);
 
 const streakFilms = F.filter((f) => f.d >= best[0] && f.d <= best[1]);
 const frames = streakFilms.map((f) => `<div class="frm pf">${post(f)}</div>`).join("");
@@ -473,13 +498,24 @@ add("var(--red)", "#fff", `
   <p ${I(3)} class="k in">du ${fdate(best[0])} au ${fdate(best[1])}, ${streakFilms.length} films</p>
   <div ${I(4)} class="in" style="margin-top:2cqh"><div class="perf"></div><div class="strip"><div class="run">${frames}${frames}</div></div><div class="perf"></div></div>`);
 
-add("#fff", "var(--ink)", `
+const wk = [1, 2, 3, 4, 5, 6, 0].map((d) => week[d]), act = months.slice(0, lastMonth);
+const mbar = (arr, hi) => `<div class="mbar">${arr.map((v) => `<i class="${v === hi ? "x" : ""}" style="height:${(v / Math.max(...arr)) * 100}%"></i>`).join("")}</div>`;
+const stub = (k, label, title, extra, big, unit) => `<div ${I(k + 1)} class="st t${k} in"><div class="m"><small>${label}</small><p class="d">${title}</p>${extra}</div><div class="s"><div>${big}<span>${unit}</span></div></div></div>`;
+add("var(--yellow)", "var(--ink)", `
   <p ${I(0)} class="d mid in">Ta routine ciné</p>
-  <div class="grid2">
-    <div ${I(1)} class="box in" style="background:var(--pink)"><small>Ton jour préféré</small><p class="d">le ${JOURS[topDay]}</p><div class="dots">${[1,2,3,4,5,6,0].map((d) => `<i class="${d === topDay ? "x" : ""}"></i>`).join("")}</div></div>
-    <div ${I(2)} class="box in" style="background:var(--pink)"><small>Ton creux</small><p class="d">${lowMonth}</p><small>${mMin} films seulement</small></div>
-    <div ${I(3)} class="box w2 in" style="background:var(--lav)"><small>${topMonths.length > 1 ? "Tes mois les plus intenses, à égalité" : "Ton mois le plus intense"}</small><p class="d">${topMonths.join(" et ")}</p><div class="dots">${months.slice(0, lastMonth).map((n) => `<i class="${n === mMax ? "x" : ""}" style="width:5.3cqw;height:5.3cqw"></i>`).join("")}</div><small>${mMax} films</small></div>
+  <div class="stk">
+    ${stub(0, "Séance favorite", `le ${JOURS[topDay]}`, mbar(wk, week[topDay]), week[topDay], "films")}
+    ${stub(1, topMonths.length > 1 ? "Salle comble, à égalité" : "Salle comble", topMonths.join(" et "), `<em>${mMax} films${topMonths.length > 1 ? " chacun" : ""}</em>${mbar(act, mMax)}`, mMax, "films")}
+    ${stub(2, "Relâche", lowMonth, `<em>${mMin} films seulement</em>`, mMin, "films")}
   </div>`);
+
+const hMax = Math.max(...hist.map((h) => h[1]));
+add("var(--red)", "#fff", `
+  <p ${I(0)} class="k in">Ta note moyenne</p>
+  <div class="twk">${Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 29) % 92}%;top:${8 + ((i * 47) % 80)}%;--s:${2.5 + (i % 4) * 1.6}cqw;animation-delay:${(i % 7) * 0.4}s">★</i>`).join("")}</div>
+  <p ${I(1)} class="d huge in"><span data-n="${avg}" data-d="2">0</span></p>
+  <div class="stars5 in" style="--i:2">${[0, 1, 2, 3, 4].map((k) => `<svg viewBox="0 0 24 24"><defs><clipPath id="c${k}"><rect class="sfill" data-w="${Math.max(0, Math.min(1, avg - k)) * 24}" data-k="${k}" width="0" height="24"/></clipPath></defs><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="rgba(255,255,255,.25)"/><path clip-path="url(#c${k})" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="var(--yellow)"/></svg>`).join("")}</div>
+  <div class="hist" style="color:#fff">${hist.map(([v, n], i) => `<div><span>${n}</span><i class="grow" style="--i:${i};height:${(n / hMax) * 100}%;${v === mode ? "color:var(--yellow)" : ""}"></i><span>${st(v)}</span></div>`).join("")}</div>`);
 
 const gCols = ["#ffd23f", "#ff6b9a", "#7cf0ff", "#ff8a3d", "#c4bfff", "#ffffff", "#9dff8a"];
 const planets = genres.slice(0, 10).map(([g, n], i) => {
@@ -530,14 +566,6 @@ add("#fff", "var(--ink)", `
     <div ${I(3)} class="box in" style="background:var(--yellow)"><small>Sortis en ${Y}</small><p class="d">${fresh}</p><small>tu suis l'actu</small></div>
   </div>`, 8000, "bw");
 
-const hMax = Math.max(...hist.map((h) => h[1]));
-add("var(--red)", "#fff", `
-  <p ${I(0)} class="k in">Ta note moyenne</p>
-  <div class="twk">${Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 29) % 92}%;top:${8 + ((i * 47) % 80)}%;--s:${2.5 + (i % 4) * 1.6}cqw;animation-delay:${(i % 7) * 0.4}s">★</i>`).join("")}</div>
-  <p ${I(1)} class="d huge in"><span data-n="${avg}" data-d="2">0</span></p>
-  <div class="stars5 in" style="--i:2">${[0, 1, 2, 3, 4].map((k) => `<svg viewBox="0 0 24 24"><defs><clipPath id="c${k}"><rect class="sfill" data-w="${Math.max(0, Math.min(1, avg - k)) * 24}" data-k="${k}" width="0" height="24"/></clipPath></defs><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="rgba(255,255,255,.25)"/><path clip-path="url(#c${k})" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="var(--yellow)"/></svg>`).join("")}</div>
-  <div class="hist" style="color:#fff">${hist.map(([v, n], i) => `<div><span>${n}</span><i class="grow" style="--i:${i};height:${(n / hMax) * 100}%;${v === mode ? "color:var(--yellow)" : ""}"></i><span>${st(v)}</span></div>`).join("")}</div>`);
-
 const zaps = [[8, 18, "#ff8000"], [86, 14, "#00e054"], [14, 78, "#40bcf4"], [90, 70, "#ff8000"], [50, 92, "#00e054"], [72, 30, "#40bcf4"]]
   .map(([x, y, c], i) => `<svg class="zap" style="left:${x}%;top:${y}%;animation-delay:${i * 0.45}s" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="${c}"/></svg>`).join("");
 const way = (c, txt) => `<span class="way" style="color:${c}"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="${c}"/></svg>${txt}</span>`;
@@ -573,18 +601,6 @@ if (longest) add("var(--yellow)", "var(--ink)", `
   <p ${I(2)} class="d big in">${Math.floor(longest.rt / 60)} h ${String(longest.rt % 60).padStart(2, "0")}</p>
   <span ${I(3)} class="chip in">vu le ${fdate(longest.d)}</span>`);
 
-if (rewatch.length) {
-  const shown = rewatch.slice(0, 40);
-  // Colonnes : le moins possible tant que la mosaïque tient dans ~55 % de la hauteur (55cqh ≈ 97cqw).
-  let cols = Math.min(4, Math.max(2, shown.length));
-  while (Math.ceil(shown.length / cols) * 1.5 * (86 / cols) > 97 && cols < 8) cols++;
-  add("#fff", "var(--ink)", `
-  <p ${I(0)} class="k in">Tu y es retourné</p>
-  <p ${I(1)} class="d big in">${rewatch.length} film${rewatch.length > 1 ? "s" : ""} revu${rewatch.length > 1 ? "s" : ""}</p>
-  <div class="remo" style="grid-template-columns:repeat(${cols},minmax(0,1fr));${cols > 4 ? "--fs:0px" : ""}">${shown.map((f, i) => `<div ${I(Math.min(i + 2, 14))} class="in">${post(f)}${cols <= 4 && f.r ? `<span>${stars(f.r)}</span>` : ""}</div>`).join("")}</div>
-  ${rewatch.length > shown.length ? `<p class="note">et ${rewatch.length - shown.length} autres</p>` : ""}`, 8000);
-}
-
 if (D.reviews) {
   const lf = F.find((f) => f.t === D.longest.t) || { t: D.longest.t };
   add("var(--lav)", "var(--ink)", `
@@ -608,6 +624,7 @@ if (D.watchlist) add("var(--red)", "#fff", `
 const credits = [...new Set(F.flatMap((f) => f.dir))].sort((a, b) => a.localeCompare(b, "fr"));
 add("var(--ink)", "#fff", `
   <p ${I(0)} class="k in">Au générique de ton année</p>
+  <p ${I(1)} class="d big in"><span data-n="${credits.length}">0</span> cinéastes</p>
   <div class="credits" style="--t:${Math.max(8, credits.length * 0.12)}s"><div>${credits.map((c) => `<span>${esc(c)}</span>`).join("")}<small>et tous ceux qu'on n'a pas encore retrouvés</small></div></div>`, Math.max(9000, credits.length * 120 + 2000));
 
 const last = F[F.length - 1];
@@ -617,7 +634,7 @@ add("repeating-linear-gradient(135deg,var(--blue) 0 8cqw,var(--red) 8cqw 16cqw,v
     <div class="g">
       <div><p class="d">${films}</p><small>films</small></div>
       <div><p class="d">${hours} h</p><small>devant des films</small></div>
-      <div><p class="d">${dates.length}</p><small>jours de cinéma</small></div>
+      <div><p class="d">${credits.length}</p><small>cinéastes</small></div>
       <div><p class="d">${nf(avg, 2)}</p><small>note moyenne</small></div>
       <div><p class="d">${countries.length}</p><small>pays</small></div>
       <div><p class="d">${best[2]} j</p><small>plus longue série</small></div>
@@ -736,7 +753,7 @@ frame.addEventListener("click", (e) => {
   if (e.target.id === "again") show(0);
   if (e.target.id === "keep") navigator.clipboard.writeText(D.link).then(() => (e.target.textContent = "Lien perso copié, garde-le"), () => (e.target.textContent = "Copie impossible"));
   if (e.target.id === "copy") {
-    const txt = `Mon année ${Y} en films : ${films} films, ${hours} h, ${dates.length} jours de cinéma, ${countries.length} pays, note moyenne ${nf(avg, 2)} ${HOME}`;
+    const txt = `Mon année ${Y} en films : ${films} films, ${hours} h, ${credits.length} cinéastes, ${countries.length} pays, note moyenne ${nf(avg, 2)} ${HOME}`;
     navigator.clipboard.writeText(txt).then(() => (e.target.textContent = "Copié"), () => (e.target.textContent = "Copie impossible"));
   }
 });
