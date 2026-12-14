@@ -113,6 +113,11 @@ button{font:inherit;cursor:pointer;border:0}
 .vrac i{display:block;height:2.8cqw;border-radius:.6cqw;margin-top:-.2cqw;box-shadow:0 .3cqw 0 rgba(0,0,0,.18);opacity:0}
 .on .vrac i{animation:drop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i) * 45ms + 400ms)}
 @keyframes drop{from{opacity:0;transform:translate(var(--x),-30cqh) rotate(calc(var(--r) * 4))}to{opacity:1;transform:translateX(var(--x)) rotate(var(--r))}}
+.eq{text-align:left;width:78cqw;font-size:4.2cqw;font-weight:600;line-height:1.35}
+.eq p{opacity:.7;margin-top:2.4cqh}.eq p:first-child{margin-top:0}
+.eq ul{list-style:none;padding:0;margin:1cqh 0 0}
+.eq li{position:relative;padding-left:5cqw;margin-top:.6cqh}
+.eq li::before{content:"";position:absolute;left:0;top:.7em;width:2.6cqw;height:.5cqw;background:currentColor;opacity:.6}
 /* Bobines (nombre de films) */
 .reels{display:flex;align-items:flex-end;justify-content:center;gap:6cqw;width:100%;margin-top:3cqh}
 .reel{display:grid;justify-items:center;gap:1.6cqw;font-weight:700;font-size:4.2cqw;line-height:1.2}
@@ -491,9 +496,12 @@ add("var(--ink)", "#fff", `
   <p ${I(0)} class="k in">Le compteur du projecteur affiche</p>
   <div ${I(1)} class="cnt in">${counter}</div>
   <p ${I(2)} class="d mid in">minutes</p>
-  <p class="k in" style="--i:3;font-size:4.2cqw">soit ${nf(hours)} heures devant des films,<br>${nonstop(hours)} d'affilée</p>
-  <p class="k in" style="--i:4;font-size:4.2cqw">${nf(km)} km de pellicule 35 mm</p>
-  <span class="chip in" style="--i:5;background:var(--yellow);color:var(--ink)">${Math.floor(minutes / D.ref.hp)} fois le marathon Harry Potter</span>`);
+  <div class="eq">
+    <p ${I(3)} class="in">C'est :</p>
+    <ul><li ${I(4)} class="in">${nf(hours)} heures devant des films</li><li ${I(5)} class="in">${nonstop(hours)} d'affilée</li></ul>
+    <p ${I(6)} class="in">Mais surtout :</p>
+    <ul><li ${I(7)} class="in">${nf(km)} km de pellicule 35 mm</li><li ${I(8)} class="in">${Math.floor(minutes / D.ref.hp)} fois le marathon Harry Potter</li></ul>
+  </div>`);
 
 let seatI = 0;
 const hallHtml = Array.from({ length: lastMonth }, (_, m) => {
