@@ -562,17 +562,13 @@ const counter = mDigits.map((d, k) => {
   // Décalage en % de la colonne : arrêt sur le dernier chiffre.
   return `${k && (mDigits.length - k) % 3 === 0 ? "<span class='sep'></span>" : ""}<span><i style="--t:${1.6 + k * .35}s;--y:-${((len - 1) / len) * 100}%">${list}</i></span>`;
 }).join("");
-// 35 mm à 24 images/s : 90 pieds par minute, soit 27,432 m.
-const km = Math.round((minutes * 27.432) / 1000);
 add("var(--ink)", "#fff", `
   <p ${I(0)} class="k in">Le compteur du projecteur affiche</p>
   <div ${I(1)} class="cnt in">${counter}</div>
   <p ${I(2)} class="d mid in">minutes</p>
   <div class="eq">
     <p ${I(3)} class="in">C'est :</p>
-    <ul><li ${I(4)} class="in">${nf(hours)} heures devant des films</li><li ${I(5)} class="in">${nonstop(hours)} d'affilée</li></ul>
-    <p ${I(6)} class="in">Mais surtout :</p>
-    <ul><li ${I(7)} class="in">${nf(km)} km de pellicule 35 mm</li><li ${I(8)} class="in">${Math.floor(minutes / D.ref.hp)} fois le marathon Harry Potter</li></ul>
+    <ul><li ${I(4)} class="in">${nf(hours)} heures devant des films</li><li ${I(5)} class="in">${nonstop(hours)} d'affilée</li><li ${I(6)} class="in">${Math.floor(minutes / D.ref.hp)} fois le marathon Harry Potter</li></ul>
   </div>`);
 
 let seatI = 0;
