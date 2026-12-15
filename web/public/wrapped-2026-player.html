@@ -165,7 +165,6 @@ button{font:inherit;cursor:pointer;border:0}
 @keyframes xfill{to{stroke-dasharray:var(--len) 1000}}
 .xring .c{position:absolute;inset:0;display:grid;place-content:center}
 .xring .d{font-size:17cqw}
-.lnk{background:none!important;border:0!important;color:inherit!important;text-decoration:underline;font-size:3.4cqw!important;padding:2cqw!important;min-height:44px}
 .xdots{display:flex;gap:3cqw}
 .xdots i{width:3.2cqw;height:3.2cqw;border-radius:50%;background:#fff;opacity:.25}
 .on .xdots i{animation:xdot 1.2s ease-in-out infinite;animation-delay:calc(var(--k) * 200ms + 300ms)}
@@ -522,8 +521,6 @@ const stars = (r) => "★".repeat(Math.floor(r)) + (r % 1 ? "½" : "");
 const st = (v) => nf(v, v % 1 ? 1 : 0);
 // Lien à partager : la page d'accueil du wrapped, pas le lien perso.
 const HOME = "https://50films.fr/2026";
-// Son propre wrapped (juste créé, ou lien retrouvé dans ce navigateur) : pas de « Fais le tien », mais le lien perso.
-const mine = !D.mode || (() => { try { const s = JSON.parse(localStorage.getItem("fifty_wrapped_2026") || "null"); return !!(s && D.link && D.link.endsWith(s.path)); } catch { return false; } })();
 const plur = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
 // 352 h -> « 2 semaines et 16 heures » ; sous une semaine -> « 5 jours et 3 heures ».
 const nonstop = (h) => { const d = Math.floor(h / 24), r = h % 24, w = Math.floor(d / 7), j = d % 7;
@@ -839,9 +836,6 @@ if (V) {
 const cmpEnd = S.length;
 
 const last = F[F.length - 1];
-const myId = D.link ? D.link.split("/").pop() : null;
-// Liens de défi sur le site où le wrapped a été fait (50films.fr, ou l'aperçu Vercel d'une PR).
-const SITE = (() => { try { return new URL(D.link).origin; } catch { return "https://50films.fr"; } })();
 add("repeating-linear-gradient(135deg,var(--blue) 0 8cqw,var(--red) 8cqw 16cqw,var(--yellow) 16cqw 24cqw,var(--pink) 24cqw 32cqw,var(--lav) 32cqw 40cqw)", "var(--ink)", `
   <div ${I(0)} class="final in">
     <div class="hdr"><p class="d" style="font-size:9cqw">${esc(D.user)}</p><p class="d" style="font-size:9cqw">${Y}</p></div>
@@ -855,9 +849,8 @@ add("repeating-linear-gradient(135deg,var(--blue) 0 8cqw,var(--red) 8cqw 16cqw,v
     </div>
     <div class="hdr" style="align-items:flex-end"><small>Dernier film : ${esc(last.t)}, le ${fdate(last.d)}</small><span class="sig"><svg class="logo" viewBox="0 0 75 41" aria-hidden="true"><use href="#flogo"/></svg>Fifty</span></div>
   </div>
-  <div class="acts in" style="--i:2">${mine && myId ? (V ? `<button id="duo">Envoie notre comparaison à ${esc(V.user)}</button>` : `<button id="invite">Défier un.e ami.e</button>`) : ""}<button class="alt" id="copy">Copier pour partager</button><button class="alt" id="again">Revoir</button>${mine && D.link ? `<button class="lnk" id="keep">Retrouver mon wrapped</button>` : ""}</div>
-  ${mine ? "" : `<a ${I(3)} class="go in" href="/2026" target="_top">Fais le tien</a>`}
-  <p ${I(3)} class="more in">Tu veux plus de détails sur tes 50 derniers films ? Ou juste tenter de deviner le poster de la semaine ?</p>
+  <div class="acts in" style="--i:2"><button class="alt" id="again">Revoir</button><button id="copy">Partager mon wrapped</button></div>
+  <p ${I(3)} class="more in">Tu veux plus de détails sur tes 50 derniers films ? Ou juste deviner le poster de la semaine ?</p>
   <a ${I(4)} class="go in" href="https://50films.fr" target="_top"><svg class="logo" viewBox="0 0 75 41" aria-hidden="true"><use href="#flogo"/></svg>Découvrir Fifty</a>`, 30000, "fin");
 
 if (D.mode === "duo" && V) {
@@ -979,18 +972,12 @@ const share = async (btn, text, url) => {
   if (navigator.share && matchMedia("(pointer:coarse)").matches) {
     try { await navigator.share({ text, url }); return; } catch (err) { if (err.name === "AbortError") return; }
   }
-  try { await navigator.clipboard.writeText(`${text} ${url}`); btn.textContent = "Lien copié, colle-le à ton ami.e"; }
+  try { await navigator.clipboard.writeText(`${text} ${url}`); btn.textContent = "Copié"; }
   catch { btn.textContent = "Copie impossible"; }
 };
 frame.addEventListener("click", (e) => {
   if (e.target.id === "again") show(0);
-  if (e.target.id === "keep") navigator.clipboard.writeText(D.link).then(() => (e.target.textContent = "Lien perso copié, garde-le"), () => (e.target.textContent = "Copie impossible"));
-  if (e.target.id === "invite") share(e.target, `Mon année ${Y} en films. Fais la tienne et compare-toi à moi :`, `${SITE}/2026?avec=${myId}`);
-  if (e.target.id === "duo") share(e.target, `On est compatibles à ${compat} % au cinéma en ${Y}. Le détail :`, `${SITE}/2026/duo/${V.id}/${myId}`);
-  if (e.target.id === "copy") {
-    const txt = `Mon année ${Y} en films : ${films} films, ${hours} h, ${credits.length} cinéastes, ${countries.length} pays, note moyenne ${nf(avg, 2)} ${HOME}`;
-    navigator.clipboard.writeText(txt).then(() => (e.target.textContent = "Copié"), () => (e.target.textContent = "Copie impossible"));
-  }
+  if (e.target.id === "copy") share(e.target, `Mon année ${Y} en films : ${films} films, ${hours} h, ${credits.length} cinéastes, ${countries.length} pays, note moyenne ${nf(avg, 2)}`, HOME);
 });
 $("#close").addEventListener("click", () => location.reload());
 

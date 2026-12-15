@@ -5,7 +5,10 @@ import { loadWrapped } from "../../lib/wrapped2026Store";
 type Props = { searchParams: Promise<{ avec?: string | string[] }> };
 
 // Lien « Défier un.e ami.e » : /2026?avec=<code du wrapped de qui l'envoie>.
+// shortcut: comparaison mise en pause le 15/12 (bouton retiré de la fin), passer DUO à true pour la réactiver.
+const DUO = false;
 async function inviter(searchParams: Props["searchParams"]) {
+  if (!DUO) return null;
   const avec = (await searchParams).avec;
   if (typeof avec !== "string") return null;
   const data = await loadWrapped(avec).catch(() => null);
