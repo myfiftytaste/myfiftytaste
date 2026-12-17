@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { clientIp, getPool, RATE_LIMIT_MESSAGE, USERNAME_PATTERN, withinRateLimit } from "../../../../lib/db";
 import { diaryFilm, validEntry, type JournalEntry } from "../../../../lib/letterboxdExport";
+import { triggerWorkerDispatch } from "../../../../lib/workerDispatch";
 
 // POST /api/wrapped-2026/journal : garde le journal de l'export Letterboxd déposé au guichet (table member_diary,
 // migration 015), pour compléter le profil Fifty malgré le RSS limité à 10 entrées (17/12/2026).
@@ -40,6 +41,15 @@ export async function POST(request: NextRequest) {
         unique.map((e) => JSON.stringify(diaryFilm(e))),
       ],
     );
+    // Membre déjà sur Fifty : son profil est recalculé tout de suite avec ce journal (même file que /api/profile).
+    const job = await pool.query(
+      `INSERT INTO job (username, display_username, status)
+       SELECT username, display_username, 'queued' FROM profile_cache WHERE username = $1
+       ON CONFLICT (username) WHERE status IN ('queued', 'running') DO NOTHING
+       RETURNING id`,
+      [username],
+    );
+    if (job.rows[0]) await triggerWorkerDispatch();
     return new NextResponse(null, { status: 204 });
   } catch {
     return NextResponse.json({ error: "Enregistrement impossible pour l'instant." }, { status: 503 });

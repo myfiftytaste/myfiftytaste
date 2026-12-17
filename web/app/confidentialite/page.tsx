@@ -81,7 +81,8 @@ export default function ConfidentialitePage() {
                 été retrouvés, l&apos;identifiant et l&apos;affiche TMDB du film. Jamais le texte des critiques, ni ta
                 watchlist, tes listes, tes tags ou tes « j&apos;aime ». Il rejoint le journal des entrées du profil (ligne
                 du flux RSS ci-dessus) sous le pseudo indiqué dans ton export ; un nouveau dépôt complète le précédent, et
-                une séance retrouvée dans le flux RSS remplace la même séance venue de l&apos;export.
+                une séance retrouvée dans le flux RSS remplace la même séance venue de l&apos;export. Si tu as
+                déjà un profil Fifty, il est recalculé avec ce journal.
               </td>
               <td data-label="Pourquoi">
                 Calculer ton profil Fifty sur tes 50 derniers films, que le flux RSS ne montre plus en entier.
