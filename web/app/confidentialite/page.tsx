@@ -43,7 +43,8 @@ export default function ConfidentialitePage() {
                 Le pseudo Letterboxd saisi et le contenu public de son flux RSS : les films enregistrés, leurs dates,
                 notes, « j&apos;aime », revisionnages, et la longueur des critiques (le texte des critiques n&apos;est
                 pas conservé). Depuis décembre 2026, ce flux ne montre plus que les 10 dernières entrées : chaque entrée
-                vue est gardée dans un journal, pour que le profil reste calculé sur les 50 derniers films.
+                vue est gardée dans un journal, pour que le profil reste calculé sur les 50 derniers films. Pour ne rien
+                manquer entre deux visites, le flux de chaque profil est relu tous les 3 jours.
               </td>
               <td data-label="Pourquoi">Calculer et afficher le profil (le wrapped).</td>
               <td data-label="Base légale">Intérêt légitime : fournir le service demandé, à partir de données rendues publiques.</td>

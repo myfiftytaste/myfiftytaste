@@ -631,16 +631,8 @@ def merge_with_history(items: List[Dict[str, Any]], history: List[Dict[str, Any]
     return kept
 
 
-def build_user_profile(username: str) -> Dict:
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-    # Fetch RSS
-    try:
-        feed = fetch_rss(username)
-    except Exception as e:
-        raise RuntimeError(f"Failed to fetch/parse RSS for '{username}': {e}")
-
-    # Parse items and keep only /film/ links
+def rss_items(feed: feedparser.FeedParserDict) -> List[Dict[str, Any]]:
+    """Entrées de journal du flux (liens /film/ seulement), une par film."""
     items = []
     seen_slugs = set()
     for entry in feed.entries:
@@ -680,6 +672,19 @@ def build_user_profile(username: str) -> Dict:
             "rewatch": (entry.get("letterboxd_rewatch") or "").lower() == "yes",
         })
         seen_slugs.add(slug)
+    return items
+
+
+def build_user_profile(username: str) -> Dict:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Fetch RSS
+    try:
+        feed = fetch_rss(username)
+    except Exception as e:
+        raise RuntimeError(f"Failed to fetch/parse RSS for '{username}': {e}")
+
+    items = rss_items(feed)
 
     # Le flux ne donne plus que 10 entrées (17/12/2026) : le worker les enregistre dans
     # member_diary et fournit l'historique déjà connu, qu'on fusionne ici.

@@ -498,10 +498,11 @@ def write_diary_history(conn: psycopg.Connection, username: str) -> None:
         path.write_text(json.dumps([r["film"] for r in rows], ensure_ascii=False), encoding="utf-8")
 
 
-def save_rss_entries(conn: psycopg.Connection, username: str) -> None:
+def save_rss_entries(conn: psycopg.Connection, username: str, items: Optional[list[dict[str, Any]]] = None) -> None:
     """Garde chaque entrée vue dans le RSS : une entrée = un film à une date de log. Le RSS remplace
     la même séance venue de l'export ou de l'ancien cache (plus complet : heure, slug, affiche)."""
-    items = load_json(OUTPUT_DIR / f"{username}_rss_items.json") or []
+    if items is None:
+        items = load_json(OUTPUT_DIR / f"{username}_rss_items.json") or []
     user = username.lower()
     with conn.transaction():
         for it in items:
@@ -521,6 +522,28 @@ def save_rss_entries(conn: psycopg.Connection, username: str) -> None:
         doubles = rss_doubles(rows)
         if doubles:
             conn.execute("DELETE FROM member_diary WHERE username = %s AND entry_key = ANY(%s)", (user, doubles))
+
+
+def sweep_member_rss(conn: psycopg.Connection) -> None:
+    """Lit le RSS de chaque membre (profil en cache) et garde ses entrées, sans recalculer le profil :
+    avec le flux limité à 10 entrées, rien ne se perd tant qu'un membre logue moins de 10 films entre
+    deux passages (.github/workflows/rss.yml, tous les 3 jours)."""
+    from build_user_wrapped import fetch_rss, rss_items
+
+    excluded = excluded_usernames()
+    rows = conn.execute("SELECT username, display_username FROM profile_cache ORDER BY username").fetchall()
+    saved = failed = 0
+    for row in rows:
+        if row["username"] in excluded:
+            continue
+        name = row["display_username"] or row["username"]
+        try:
+            save_rss_entries(conn, name, rss_items(fetch_rss(name)))
+            saved += 1
+        except Exception as error:  # noqa: BLE001 - un compte supprimé ou privé ne bloque pas les autres
+            failed += 1
+            print(f"RSS non lu : {redact(str(error), name)}", file=sys.stderr, flush=True)
+    print(f"RSS des membres : {saved} lu(s), {failed} en échec.", flush=True)
 
 
 def process_job(conn: psycopg.Connection, job: dict[str, Any]) -> None:
@@ -583,6 +606,10 @@ def _request_shutdown(signum: int, frame: Any) -> None:
 def main() -> None:
     signal.signal(signal.SIGINT, _request_shutdown)
     signal.signal(signal.SIGTERM, _request_shutdown)
+
+    if "--rss" in sys.argv[1:]:
+        sweep_member_rss(connect())
+        return
 
     once = "--once" in sys.argv[1:]
     drain = "--drain" in sys.argv[1:]
