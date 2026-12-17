@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import BadgeRow from "./hall-of-fame/BadgeRow";
-import BrandLockup from "./BrandLockup";
+import SiteHeader, { PageHead } from "./SiteHeader";
 import { MAX_PINNED, selectDisplayBadges, type Badge } from "../lib/badgeSelection";
 import { readMyPseudo } from "../lib/myPseudo";
 
@@ -122,13 +122,11 @@ export default function MyBadges() {
 
   return (
     <main className="pageShell diversShell">
-      <header className="siteHeader">
-        <BrandLockup />
-      </header>
+      <SiteHeader />
       <p className="myBadgesCrumb">
         <Link href="/divers">Divers ›</Link>
       </p>
-      <h1 className="diversTitle">Mes badges</h1>
+      <PageHead title="Mes badges" />
 
       {pseudo === null ? (
         <p className="listEmpty">

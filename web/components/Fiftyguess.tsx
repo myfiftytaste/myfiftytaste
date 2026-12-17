@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { PageHead } from "./SiteHeader";
 
 // Fiftyguess, le jeu de la semaine (prototype validé le 28/10/2026) : une affiche se dévoile par un
 // cercle qui grandit pendant 50 secondes. Mode compétitif (chrono, classement de la semaine) ou zen.
@@ -295,14 +296,15 @@ export default function Fiftyguess() {
 
   return (
     <div className="fgShell">
-      <div className="fgTop">
-        <h1 className="diversTitle">FiftyGuess</h1>
-        <div className="fgLinks">
+      <PageHead
+        title="FiftyGuess"
+        sub={round ? `Semaine du ${frenchDate(round.opens_on)}` : undefined}
+        actions={
           <button type="button" className="fgLink" aria-pressed={showRules} onClick={() => (showRules ? closeRules() : setShowRules(true))}>
             Règles
           </button>
-        </div>
-      </div>
+        }
+      />
 
       {error ? <p className="fgError">{error}</p> : null}
 

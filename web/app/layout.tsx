@@ -12,6 +12,8 @@ import "./globals.css";
 const titleFont = localFont({ src: "./fonts/besley.woff2", variable: "--font-title", weight: "400 900", display: "swap" });
 // Caveat : écriture manuscrite de la note de mise à jour (auto-hébergée, licence OFL).
 const handFont = localFont({ src: "./fonts/caveat.woff2", variable: "--font-hand", weight: "400 700", display: "swap" });
+// Big Shoulders Display (lettrage de fronton de cinéma, comme le wrapped 2026) : titre du ticket 2026 (licence OFL).
+const ticketFont = localFont({ src: "./fonts/big-shoulders-display-900.woff2", variable: "--font-ticket", weight: "900", display: "swap" });
 const bodyFont = localFont({
   src: "./fonts/schibsted-grotesk.woff2",
   variable: "--font-body",
@@ -49,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${titleFont.variable} ${bodyFont.variable} ${handFont.variable}`} suppressHydrationWarning>
+    <html lang="fr" className={`${titleFont.variable} ${bodyFont.variable} ${handFont.variable} ${ticketFont.variable}`} suppressHydrationWarning>
       <head>
         {/* Ambiance choisie appliquée avant l'affichage (cookie fifty_ambiance), cf. lib/ambiance.ts. */}
         {AMBIANCES_OPEN ? <script dangerouslySetInnerHTML={{ __html: AMBIANCE_BOOT_SCRIPT }} /> : null}

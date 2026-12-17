@@ -7,7 +7,7 @@ import { closedSeasons, currentMonth, getMonthlyRankings, getOptInStatus, nextMo
 import { MY_PSEUDO_COOKIE } from "../../lib/myPseudo";
 import { OWNER_COOKIE, verifyOwner } from "../../lib/ownerCookie";
 import { normalizeUsername, USERNAME_PATTERN } from "../../lib/username";
-import BrandLockup from "../../components/BrandLockup";
+import SiteHeader, { PageHead } from "../../components/SiteHeader";
 
 // Rankings depend on live opt-in state written by the API route, so this
 // page must never be statically cached — recomputed on every request.
@@ -33,36 +33,32 @@ export default async function HallOfFamePage() {
 
   return (
     <main className="hof-shell pageShell" data-track="hall">
-      <header className="siteHeader">
-        <BrandLockup />
-      </header>
-      {status === "in" || status === "out" ? <HallOfFameCTA username={myPseudo} month={month} status={status} /> : null}
-
-      {previous ? (
-        <nav className="hofSeasonNav" aria-label="Saisons">
-          <Link href={`/hall-of-fame/saison/${previous}`}>‹ Saison {seasonTitle(previous)}</Link>
-        </nav>
-      ) : null}
-
-      <section className="hofMasthead">
-        <h1 className="hofMastheadTitle">Hall of Fame</h1>
-        <p className="hofEyebrow">Saison {seasonTitle(month)}</p>
-        {locked ? null : (
-          <p className="hofLede hofLedeCentered">
-            <span className="verbPointer">Clique</span>
-            <span className="verbTouch">Appuie</span> sur les bulles pour découvrir le profil Letterboxd derrière&nbsp;!
-          </p>
-        )}
-        <div className="hofSeasonMeta">
-          <span>
-            <b>{rankings.participantCount}</b> profil{rankings.participantCount === 1 ? "" : "s"} figé
-            {rankings.participantCount === 1 ? "" : "s"}
-          </span>
-          <span>
-            Nouveau tirage le <b>{nextMonthLabel(month)}</b>
-          </span>
-        </div>
-      </section>
+      <SiteHeader />
+      <PageHead
+        title="Hall of Fame"
+        sub={
+          <>
+            Saison {seasonTitle(month)} · <b>{rankings.participantCount}</b> profil{rankings.participantCount === 1 ? "" : "s"} figé
+            {rankings.participantCount === 1 ? "" : "s"} · nouveau tirage le <b>{nextMonthLabel(month)}</b>
+          </>
+        }
+        actions={
+          <>
+            {previous ? (
+              <nav className="hofSeasonNav" aria-label="Saisons">
+                <Link href={`/hall-of-fame/saison/${previous}`}>‹ Saison {seasonTitle(previous)}</Link>
+              </nav>
+            ) : null}
+            {status === "in" || status === "out" ? <HallOfFameCTA username={myPseudo} month={month} status={status} /> : null}
+          </>
+        }
+      />
+      {locked ? null : (
+        <p className="hofLede">
+          <span className="verbPointer">Clique</span>
+          <span className="verbTouch">Appuie</span> sur les bulles pour découvrir le profil Letterboxd derrière&nbsp;!
+        </p>
+      )}
 
       {status === "undecided" || status === "none" ? (
         <HallOfFameCTA username={myPseudo} wrappedPseudo={wrappedPseudo} month={month} status={status} />

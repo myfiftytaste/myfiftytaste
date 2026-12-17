@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { timingSafeEqual } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { notFound } from "next/navigation";
-import BrandLockup from "../../../components/BrandLockup";
+import SiteHeader, { PageHead } from "../../../components/SiteHeader";
 import { getPool } from "../../../lib/db";
 import { parisToday } from "../../../lib/fiftyguess";
 
@@ -92,10 +92,8 @@ export default async function CoulissesPage(props: { searchParams: Promise<{ cle
 
   return (
     <main className="pageShell fgPage">
-      <header className="siteHeader">
-        <BrandLockup />
-      </header>
-      <h1 className="diversTitle">Coulisses de FiftyGuess</h1>
+      <SiteHeader />
+      <PageHead title="Coulisses de FiftyGuess" />
       <p className="fgMuted">
         Personne d&apos;autre ne voit cette page. {pending} film{pending > 1 ? "s" : ""} à valider. « Remplacer » écarte le film pour
         toujours et relance le tirage : le remplaçant apparaît ici après quelques minutes (recharge la page).

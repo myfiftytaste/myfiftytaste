@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import BrandLockup from "../../../../components/BrandLockup";
+import SiteHeader from "../../../../components/SiteHeader";
 import ContinentMap from "../../../../components/hall-of-fame/ContinentMap";
 import Laurels from "../../../../components/hall-of-fame/Laurels";
 import { ProfileBubble } from "../../../../components/hall-of-fame/ProfileCard";
@@ -35,9 +35,7 @@ export default async function SeasonPage({ params }: { params: Promise<{ month: 
 
   return (
     <main className="hof-shell pageShell" data-track="hall">
-      <header className="siteHeader">
-        <BrandLockup />
-      </header>
+      <SiteHeader />
       <nav className="hofSeasonNav" aria-label="Saisons">
         {previous ? (
           <Link href={`/hall-of-fame/saison/${previous}`}>‹ Saison {seasonTitle(previous)}</Link>
