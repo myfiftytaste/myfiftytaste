@@ -480,6 +480,42 @@ def finalize_error(conn: psycopg.Connection, job: dict[str, Any], error_code: st
     print(f"[job {job['id']}] échec ({error_code}) : {message}", file=sys.stderr, flush=True)
 
 
+DIARY_HISTORY_LIMIT = 120  # assez pour retrouver 50 films distincts malgré les revisionnages
+
+
+def write_diary_history(conn: psycopg.Connection, username: str) -> None:
+    """Écrit le journal déjà connu du membre pour que build_user_wrapped.py complète les
+    10 entrées du RSS (bride du 17/12/2026). Sans table ou sans historique : rien, le RSS seul."""
+    path = OUTPUT_DIR / f"{username}_diary_history.json"
+    path.unlink(missing_ok=True)
+    rows = conn.execute(
+        "SELECT film FROM member_diary WHERE username = %s ORDER BY logged_at DESC NULLS LAST LIMIT %s",
+        (username.lower(), DIARY_HISTORY_LIMIT),
+    ).fetchall()
+    if rows:
+        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps([r["film"] for r in rows], ensure_ascii=False), encoding="utf-8")
+
+
+def save_rss_entries(conn: psycopg.Connection, username: str) -> None:
+    """Garde chaque entrée vue dans le RSS : une entrée = un film à une date de log."""
+    items = load_json(OUTPUT_DIR / f"{username}_rss_items.json") or []
+    with conn.transaction():
+        for it in items:
+            slug = it.get("letterboxd_slug")
+            if not slug:
+                continue
+            iso = it.get("logged_at_iso")
+            conn.execute(
+                """
+                INSERT INTO member_diary (username, entry_key, logged_at, film, source)
+                VALUES (%s, %s, %s, %s, 'rss')
+                ON CONFLICT (username, entry_key) DO UPDATE SET film = EXCLUDED.film, logged_at = EXCLUDED.logged_at
+                """,
+                (username.lower(), f"{slug}|{iso or ''}", iso, Jsonb(it)),
+            )
+
+
 def process_job(conn: psycopg.Connection, job: dict[str, Any]) -> None:
     job_id = job["id"]
     username = job["display_username"] or job["username"]
@@ -494,6 +530,11 @@ def process_job(conn: psycopg.Connection, job: dict[str, Any]) -> None:
         finalize_error(conn, job, "user_not_found", "pseudo exclu à la demande de la personne")
         return
 
+    try:
+        write_diary_history(conn, username)
+    except Exception as error:  # noqa: BLE001 - sans journal (migration 015 absente), le RSS seul suffit
+        print(f"[job {job_id}] journal indisponible (non bloquant) : {redact(str(error), username)}", file=sys.stderr, flush=True)
+
     for index, (label, script, extra) in enumerate(PIPELINE_STEPS, start=1):
         update_progress(conn, job_id, index, label)
         print(f"[{index}/{len(PIPELINE_STEPS)}] {label}", flush=True)
@@ -507,6 +548,12 @@ def process_job(conn: psycopg.Connection, job: dict[str, Any]) -> None:
             error_code = classify_error(result.stderr or "")
             finalize_error(conn, job, error_code, f"étape {index}/8 ({script}), code {result.returncode}")
             return
+
+    # Avant le cache : même si l'écriture du profil échoue, les entrées vues ne sont pas perdues.
+    try:
+        save_rss_entries(conn, username)
+    except Exception as error:  # noqa: BLE001 - le profil passe avant ; journal rattrapé au prochain calcul
+        print(f"[job {job_id}] journal non enregistré (non bloquant) : {redact(str(error), username)}", file=sys.stderr, flush=True)
 
     try:
         finalize_success(conn, job, username)

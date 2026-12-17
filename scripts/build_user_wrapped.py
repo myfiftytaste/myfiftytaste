@@ -596,6 +596,28 @@ def load_aliases() -> Dict[str, str]:
     return {}
 
 
+def merge_with_history(items: List[Dict[str, Any]], history: List[Dict[str, Any]], limit: int = 50) -> List[Dict[str, Any]]:
+    """Entrées du RSS complétées par le journal déjà connu : un film par slug (l'entrée la
+    plus récente l'emporte, le RSS d'abord), triées par date de log décroissante, `limit` au plus."""
+    merged: Dict[str, Dict[str, Any]] = {}
+    for it in list(items) + list(history):
+        slug = it.get("letterboxd_slug")
+        if not slug or slug in merged:
+            continue
+        it = dict(it)
+        iso = it.get("logged_at_iso")
+        if iso and it.get("logged_hour") is None:  # entrées du journal : heure recalculée depuis la date
+            try:
+                dt = datetime.fromisoformat(iso)
+                it["logged_hour"], it["logged_minute"] = dt.hour, dt.minute
+            except ValueError:
+                pass
+        it.setdefault("letterboxd_poster_url", it.get("rss_poster_url"))
+        merged[slug] = it
+    ordered = sorted(merged.values(), key=lambda it: it.get("logged_at_iso") or "", reverse=True)
+    return ordered[:limit]
+
+
 def build_user_profile(username: str) -> Dict:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -641,8 +663,13 @@ def build_user_profile(username: str) -> Dict:
             "rss_tmdb_id": entry.get("tmdb_movieid"),
         })
         seen_slugs.add(slug)
-        if len(items) >= 50:
-            break
+
+    # Le flux ne donne plus que 10 entrées (17/12/2026) : le worker les enregistre dans
+    # member_diary et fournit l'historique déjà connu, qu'on fusionne ici.
+    (OUTPUT_DIR / f"{username}_rss_items.json").write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
+    history_file = OUTPUT_DIR / f"{username}_diary_history.json"
+    history = json.loads(history_file.read_text(encoding="utf-8")) if history_file.exists() else []
+    items = merge_with_history(items, history)
 
     if not items:
         raise RuntimeError(f"No /film/ items found in RSS for '{username}'")
