@@ -40,15 +40,16 @@ export default function ConfidentialitePage() {
           <tbody>
             <tr>
               <td data-label="Données">
-                Le pseudo Letterboxd saisi et le contenu public de son flux RSS : les 50 derniers films enregistrés,
-                leurs dates, notes, « j&apos;aime », revisionnages, et la longueur des critiques (le texte des
-                critiques n&apos;est pas conservé).
+                Le pseudo Letterboxd saisi et le contenu public de son flux RSS : les films enregistrés, leurs dates,
+                notes, « j&apos;aime », revisionnages, et la longueur des critiques (le texte des critiques n&apos;est
+                pas conservé). Depuis décembre 2026, ce flux ne montre plus que les 10 dernières entrées : chaque entrée
+                vue est gardée dans un journal, pour que le profil reste calculé sur les 50 derniers films.
               </td>
               <td data-label="Pourquoi">Calculer et afficher le profil (le wrapped).</td>
               <td data-label="Base légale">Intérêt légitime : fournir le service demandé, à partir de données rendues publiques.</td>
               <td data-label="Conservation">
                 Profil en cache : <strong>6 mois</strong> après son dernier calcul. Un profil consulté plus de 24 h
-                après son calcul est recalculé.
+                après son calcul est recalculé. Journal des entrées : gardé tant que le profil existe, effacé avec lui.
               </td>
             </tr>
             <tr>

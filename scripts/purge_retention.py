@@ -16,6 +16,8 @@ import psycopg
 
 RULES = [
     ("profile_cache", "generated_at < now() - interval '6 months'"),
+    # Journal des membres : gardé tant que le profil existe (purgé juste au-dessus après 6 mois).
+    ("member_diary", "username NOT IN (SELECT username FROM profile_cache)"),  # migration 015 à passer avant
     ("generation_log", "generated_at < now() - interval '24 months'"),
     ("job", "status IN ('done', 'error') AND created_at < now() - interval '30 days'"),
     ("feedback", "created_at < now() - interval '24 months'"),
