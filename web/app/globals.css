@@ -6854,7 +6854,7 @@ h1 {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 72px;
+  min-height: 80px;
 }
 
 /* Pages à colonne étroite : la barre du haut garde la largeur des autres onglets (le ticket ne saute pas). */
@@ -6926,13 +6926,14 @@ h1 {
   max-width: none;
 }
 
-/* Ticket : rouge uni qui ondule avec un reflet ; bleu composté dont le talon pend et se balance. */
+/* Ticket : même forme pour les deux (encoches, perforations). Rouge entier qui ondule avec un reflet ;
+   bleu composté dont le talon pend et se balance. */
 .ticket2026 {
-  --ticket: #f2412c;
+  --ticket: #d4493c;
   position: relative;
   flex: none;
   display: flex;
-  height: 60px;
+  height: 68px;
   color: #fff;
   text-decoration: none;
   filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.35));
@@ -6944,15 +6945,17 @@ h1 {
   position: relative;
   display: grid;
   align-content: center;
-  padding: 10px 6px 10px 18px;
-  border-radius: 11px 0 0 11px;
+  padding: 10px 16px 10px 21px;
+  border-radius: 12px 0 0 12px;
   background: var(--ticket);
   overflow: hidden;
+  -webkit-mask: radial-gradient(circle 8px at 0 50%, transparent 98%, #000);
+  mask: radial-gradient(circle 8px at 0 50%, transparent 98%, #000);
 }
 
 .ticket2026Title {
   font-family: var(--font-ticket), Impact, sans-serif;
-  font-size: 25px;
+  font-size: 29px;
   font-weight: 900;
   line-height: 1;
   letter-spacing: 0.005em;
@@ -6960,8 +6963,8 @@ h1 {
 }
 
 .ticket2026 small {
-  margin-top: 3px;
-  font-size: 12.5px;
+  margin-top: 4px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1.2;
   opacity: 0.92;
@@ -6969,13 +6972,29 @@ h1 {
 }
 
 .ticket2026Stub {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 40px;
-  border-radius: 0 11px 11px 0;
+  width: 50px;
+  border-radius: 0 12px 12px 0;
   background: var(--ticket);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
+  transform-origin: 0 0;
+  -webkit-mask: radial-gradient(circle 8px at 100% 50%, transparent 98%, #000);
+  mask: radial-gradient(circle 8px at 100% 50%, transparent 98%, #000);
+  animation: ticketFlap 4.2s ease-in-out infinite;
+}
+
+/* Ligne de perforation entre le corps et le talon. */
+.ticket2026Stub::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 4px;
+  background: radial-gradient(circle 2px, rgba(255, 255, 255, 0.75) 98%, transparent) 0 3px / 4px 9px repeat-y;
 }
 
 .ticket2026Shine {
@@ -6990,7 +7009,7 @@ h1 {
   top: -10%;
   bottom: -10%;
   width: 26%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
   transform: translateX(-160%) skewX(-12deg);
   animation: ticketShine 5.5s ease-in-out 1.2s infinite;
 }
@@ -6998,12 +7017,6 @@ h1 {
 .ticket2026Done {
   --ticket: #3340ff;
   animation: none;
-}
-
-.ticket2026Done .ticket2026Main {
-  padding-right: 14px;
-  -webkit-mask: radial-gradient(circle 7px at 0 50%, transparent 98%, #000);
-  mask: radial-gradient(circle 7px at 0 50%, transparent 98%, #000);
 }
 
 /* Bord déchiré le long des perforations. */
@@ -7018,22 +7031,7 @@ h1 {
 }
 
 .ticket2026Done .ticket2026Stub {
-  position: relative;
-  width: 44px;
-  transform-origin: 0 0;
-  -webkit-mask: radial-gradient(circle 7px at 100% 50%, transparent 98%, #000);
-  mask: radial-gradient(circle 7px at 100% 50%, transparent 98%, #000);
   animation: ticketSwing 3.4s ease-in-out infinite;
-}
-
-.ticket2026Done .ticket2026Stub::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -1px;
-  width: 4px;
-  background: radial-gradient(circle 2px, rgba(255, 255, 255, 0.8) 98%, transparent) 0 3px / 4px 9px repeat-y;
 }
 
 .ticket2026:focus-visible {
@@ -7049,6 +7047,12 @@ h1 {
   75% { transform: translateY(-3px) rotate(-0.2deg) skewY(-0.6deg); }
 }
 
+@keyframes ticketFlap {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(2.5deg); }
+  65% { transform: rotate(-1.5deg); }
+}
+
 @keyframes ticketShine {
   0% { transform: translateX(-160%) skewX(-12deg); }
   35%, 100% { transform: translateX(520%) skewX(-12deg); }
@@ -7061,7 +7065,7 @@ h1 {
 
 @media (max-width: 640px) {
   .topBar {
-    min-height: 62px;
+    min-height: 66px;
     gap: 10px;
   }
 
@@ -7101,37 +7105,35 @@ h1 {
   }
 
   .ticket2026 {
-    height: 50px;
+    height: 56px;
   }
 
   .ticket2026Main {
-    padding: 7px 4px 7px 13px;
-  }
-
-  .ticket2026Done .ticket2026Main {
-    padding-right: 9px;
+    padding: 7px 10px 7px 15px;
+    -webkit-mask: radial-gradient(circle 6px at 0 50%, transparent 98%, #000);
+    mask: radial-gradient(circle 6px at 0 50%, transparent 98%, #000);
   }
 
   .ticket2026Title {
-    font-size: 19px;
+    font-size: 21px;
   }
 
   .ticket2026 small {
-    font-size: 9.5px;
+    margin-top: 3px;
+    font-size: 10.5px;
   }
 
   .ticket2026Stub {
-    width: 30px;
-    font-size: 14px;
-  }
-
-  .ticket2026Done .ticket2026Stub {
-    width: 34px;
+    width: 36px;
+    font-size: 15px;
+    -webkit-mask: radial-gradient(circle 6px at 100% 50%, transparent 98%, #000);
+    mask: radial-gradient(circle 6px at 100% 50%, transparent 98%, #000);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ticket2026,
+  .ticket2026Stub,
   .ticket2026Shine::after {
     animation: none;
   }
