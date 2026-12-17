@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { letterboxdFilmUrl } from "../lib/usePinned";
 import { useEffect, useMemo, useState } from "react";
 import { readMyPseudo } from "../lib/myPseudo";
-import { letterboxdFilmUrl } from "../lib/usePinned";
 import BrandLockup from "./BrandLockup";
 
 // Onglet « Ma liste » (lot 14, maquette du 27/10/2026) : les 50 films du wrapped, triables.
