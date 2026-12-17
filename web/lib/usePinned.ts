@@ -27,7 +27,11 @@ export function usePinned(containerRef: RefObject<HTMLElement | null>) {
   return [pinned, setPinned] as const;
 }
 
-/** Lien Letterboxd d'un film, à partir de son slug. */
+/** Lien Letterboxd d'un film, à partir de son slug. Films venus de l'export (lib/letterboxdExport.ts, diaryFilm) :
+ * « tmdb-<id> » passe par la redirection TMDB de Letterboxd, « lbx-<code> » par le lien court boxd.it. */
 export function letterboxdFilmUrl(slug?: string | null) {
-  return slug ? `https://letterboxd.com/film/${slug}/` : null;
+  if (!slug) return null;
+  if (/^tmdb-\d+$/.test(slug)) return `https://letterboxd.com/tmdb/${slug.slice(5)}/`;
+  if (/^lbx-\w+$/.test(slug)) return `https://boxd.it/${slug.slice(4)}`;
+  return `https://letterboxd.com/film/${slug}/`;
 }

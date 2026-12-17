@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { readMyPseudo } from "../lib/myPseudo";
+import { letterboxdFilmUrl } from "../lib/usePinned";
 import BrandLockup from "./BrandLockup";
 
 // Onglet « Ma liste » (lot 14, maquette du 27/10/2026) : les 50 films du wrapped, triables.
@@ -58,9 +59,7 @@ function filmTitle(film: Film) {
 
 // Chaque film mène toujours à Letterboxd : sa fiche, sinon une recherche par titre.
 function letterboxdUrl(film: Film) {
-  return film.letterboxd_slug
-    ? `https://letterboxd.com/film/${film.letterboxd_slug}/`
-    : `https://letterboxd.com/search/films/${encodeURIComponent(filmTitle(film))}/`;
+  return letterboxdFilmUrl(film.letterboxd_slug) ?? `https://letterboxd.com/search/films/${encodeURIComponent(filmTitle(film))}/`;
 }
 
 function sortValue(film: Film, key: SortKey): number | string | null {

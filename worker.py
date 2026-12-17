@@ -63,6 +63,7 @@ OUTPUT_DIR = BASE_DIR / "data" / "output"
 sys.path.insert(0, str(BASE_DIR / "scripts"))
 from build_full_profile import PIPELINE_STEPS, USERNAME_RE  # noqa: E402
 from build_monthly_snapshot import build_snapshot, current_month, current_week_start  # noqa: E402
+from diary_identity import rss_doubles  # noqa: E402
 
 POLL_INTERVAL_SECONDS = 3
 
@@ -498,8 +499,10 @@ def write_diary_history(conn: psycopg.Connection, username: str) -> None:
 
 
 def save_rss_entries(conn: psycopg.Connection, username: str) -> None:
-    """Garde chaque entrée vue dans le RSS : une entrée = un film à une date de log."""
+    """Garde chaque entrée vue dans le RSS : une entrée = un film à une date de log. Le RSS remplace
+    la même séance venue de l'export ou de l'ancien cache (plus complet : heure, slug, affiche)."""
     items = load_json(OUTPUT_DIR / f"{username}_rss_items.json") or []
+    user = username.lower()
     with conn.transaction():
         for it in items:
             slug = it.get("letterboxd_slug")
@@ -510,10 +513,14 @@ def save_rss_entries(conn: psycopg.Connection, username: str) -> None:
                 """
                 INSERT INTO member_diary (username, entry_key, logged_at, film, source)
                 VALUES (%s, %s, %s, %s, 'rss')
-                ON CONFLICT (username, entry_key) DO UPDATE SET film = EXCLUDED.film, logged_at = EXCLUDED.logged_at
+                ON CONFLICT (username, entry_key) DO UPDATE SET film = EXCLUDED.film, logged_at = EXCLUDED.logged_at, source = 'rss'
                 """,
-                (username.lower(), f"{slug}|{iso or ''}", iso, Jsonb(it)),
+                (user, f"{slug}|{iso or ''}", iso, Jsonb(it)),
             )
+        rows = conn.execute("SELECT entry_key, film, source FROM member_diary WHERE username = %s", (user,)).fetchall()
+        doubles = rss_doubles(rows)
+        if doubles:
+            conn.execute("DELETE FROM member_diary WHERE username = %s AND entry_key = ANY(%s)", (user, doubles))
 
 
 def process_job(conn: psycopg.Connection, job: dict[str, Any]) -> None:

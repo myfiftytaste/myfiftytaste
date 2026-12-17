@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { unzipText } from "../lib/letterboxdExport";
+import { journalEntries, unzipText } from "../lib/letterboxdExport";
 import { exportSummary, filmsToMatch, topRecent, wrappedData } from "../lib/wrapped2026";
 
 // Page /2026 : guichet (public/wrapped-2026-guichet.html) où l'on dépose son export Letterboxd, compteur réel pendant
@@ -27,7 +27,17 @@ export default function Wrapped2026({ vs }: { vs?: { id: string; user: string } 
         const files = input instanceof File ? await unzipText(await input.arrayBuffer()) : input;
         if (!files["diary.csv"]) return tell({ w26error: "Je ne trouve pas ton journal (diary.csv) là-dedans. Il faut l'export Letterboxd : le ZIP, ou le dossier si ton ordinateur l'a dézippé." });
         const summary = exportSummary(files);
-        if (!summary.diary.length) return tell({ w26error: "Je ne trouve aucun film daté de 2026 dans ton journal Letterboxd : le wrapped part des dates de visionnage." });
+        // Journal complet gardé pour le profil Fifty (page Confidentialité) ; sans effet sur le wrapped en cas d'échec.
+        const keepJournal = (meta: Record<string, Meta | null>) => {
+          const entries = journalEntries(files, meta);
+          if (summary.username && entries.length) {
+            fetch("/api/wrapped-2026/journal", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username: summary.username, entries }) }).catch(() => {});
+          }
+        };
+        if (!summary.diary.length) {
+          keepJournal({});
+          return tell({ w26error: "Je ne trouve aucun film daté de 2026 dans ton journal Letterboxd : le wrapped part des dates de visionnage." });
+        }
         const top = topRecent(summary);
         const films = filmsToMatch(summary).sort((a, b) => Number(top.includes(`${b.t}|${b.y}`)) - Number(top.includes(`${a.t}|${a.y}`)));
         const template = fetch("/wrapped-2026-player.html").then((r) => r.text());
@@ -57,6 +67,7 @@ export default function Wrapped2026({ vs }: { vs?: { id: string; user: string } 
             tell({ w26progress: { n: done, total } });
           }
         }
+        keepJournal(meta);
         // Enregistrement (90 jours) pour revoir et partager : en cas d'échec, le wrapped se joue quand même, sans lien.
         const wrapped: ReturnType<typeof wrappedData> & { link?: string } = wrappedData(summary, meta);
         const saved = await fetch("/api/wrapped-2026/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(wrapped) })
