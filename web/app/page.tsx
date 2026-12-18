@@ -2,7 +2,6 @@
 
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useVisualTheme } from "../components/VisualThemeProvider";
 import { ApiError, postProfile } from "../lib/apiClient";
 import { USERNAME_PATTERN } from "../lib/username";
 import UpdateNote from "../components/UpdateNote";
@@ -17,7 +16,6 @@ const USERNAME_HINT = "Un pseudo Letterboxd contient entre 2 et 15 lettres, chif
 
 export default function Home() {
   const router = useRouter();
-  const theme = useVisualTheme();
   const [username, setUsername] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -66,7 +64,6 @@ export default function Home() {
 
   return (
     <main className="homeShell">
-      <div className="homeThemeLabel">Ambiance : {theme.label}</div>
       <SiteHeader />
       <section className="homePanel" aria-labelledby="home-title">
         <div className="homeCopy">

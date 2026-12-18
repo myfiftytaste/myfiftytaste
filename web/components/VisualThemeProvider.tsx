@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { scheduledTheme, visualThemes, type VisualTheme } from "../lib/visualThemes";
 
@@ -28,6 +29,7 @@ export default function VisualThemeProvider({
     visualThemes.find((item) => item.id === defaultThemeId) ?? visualThemes[0],
   );
   const [isThemeReady, setIsThemeReady] = useState(false);
+  const pathname = usePathname() ?? "";
 
   useEffect(() => {
     let selectedTheme = getRandomTheme();
@@ -77,6 +79,8 @@ export default function VisualThemeProvider({
       >
         <div className="pageThemeBackground" aria-hidden="true" />
         <div className="pageContent">{children}</div>
+        {/* Ambiance en bas à droite de tous les onglets, au-dessus de la barre d'onglets (pas sur le wrapped 2026). */}
+        {isThemeReady && !pathname.startsWith("/2026") ? <p className="themeCredit">Ambiance : {theme.label}</p> : null}
       </div>
     </VisualThemeContext.Provider>
   );

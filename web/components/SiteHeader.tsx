@@ -12,13 +12,11 @@ export default function SiteHeader() {
   );
 }
 
-/** Ligne de titre : petite ligne au-dessus (ambiance), grand titre et ligne d'info à gauche, actions de l'onglet
- * à droite (dessous sur téléphone). */
-export function PageHead({ title, kicker, sub, actions }: { title: ReactNode; kicker?: ReactNode; sub?: ReactNode; actions?: ReactNode }) {
+/** Ligne de titre : grand titre et ligne d'info à gauche, actions de l'onglet à droite (dessous sur téléphone). */
+export function PageHead({ title, sub, actions }: { title: ReactNode; sub?: ReactNode; actions?: ReactNode }) {
   return (
     <div className="pageHead">
       <div>
-        {kicker ? <p className="pageHeadTheme">{kicker}</p> : null}
         <h1>{title}</h1>
         {sub ? <p className="pageHeadSub">{sub}</p> : null}
       </div>

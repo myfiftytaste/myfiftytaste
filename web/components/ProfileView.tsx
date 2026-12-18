@@ -15,7 +15,6 @@ import Recommendations from "./Recommendations";
 import RuntimeFilmstrip from "./RuntimeFilmstrip";
 import SeverityGauge from "./SeverityGauge";
 import WorldMap from "./WorldMap";
-import { useVisualTheme } from "./VisualThemeProvider";
 import type { Badge } from "../lib/badgeSelection";
 import SiteHeader, { PageHead } from "./SiteHeader";
 
@@ -205,7 +204,6 @@ export default function ProfileView({
     highlights,
     fixettes,
   } = profile;
-  const theme = useVisualTheme();
   // document.referrer reste vide pour une navigation Next.js côté client
   // (Link ne déclenche pas un vrai rechargement) : on passe la page d'origine
   // en query param plutôt que de compter dessus.
@@ -233,7 +231,6 @@ export default function ProfileView({
             {generatedAt ? ` · mis à jour le ${frenchDay(generatedAt)}` : null}
           </>
         }
-        kicker={`Ambiance : ${theme.label}`}
       />
       {detectedFilmsCount < 50 ? (
         <p className="pageHeadNote">
@@ -312,7 +309,7 @@ export default function ProfileView({
         </p>
         <p>
           Trifouillé par{" "}
-          <a href="https://letterboxd.com/tanguytare/" target="_blank" rel="noreferrer">
+          <a className="signature" href="https://letterboxd.com/tanguytare/" target="_blank" rel="noreferrer">
             Tanguytare
           </a>{" "}
           · Projet indépendant, non affilié à Letterboxd · <Link href={feedbackHref}>Donner mon avis</Link> ·{" "}

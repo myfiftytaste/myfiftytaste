@@ -87,7 +87,7 @@ export default function DiversPage() {
       ))}
       <p className="diversFooter">
         Fifty · Projet indépendant, non affilié à Letterboxd · Données films : TMDB · Trifouillé par{" "}
-        <a href="https://letterboxd.com/tanguytare/" target="_blank" rel="noreferrer">
+        <a className="signature" href="https://letterboxd.com/tanguytare/" target="_blank" rel="noreferrer">
           Tanguytare
         </a>
       </p>
