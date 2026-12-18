@@ -4357,7 +4357,7 @@ h1 {
 
 /* Barre d'onglets (maquette validée le 26/10/2026) : en bas sur téléphone, pastille flottante sur ordinateur. */
 .pageContent {
-  padding-bottom: 110px;
+  padding-bottom: 96px;
 }
 
 .navBar {
@@ -4444,25 +4444,23 @@ h1 {
   white-space: nowrap;
 }
 
-/* Ambiance du fond (18/12/2026) : téléphone, une ligne dans la barre sous les onglets, alignée à droite ;
-   ordinateur, juste sous la pastille flottante. */
-.navBarCredit {
-  grid-column: 1 / -1;
-  justify-self: end;
-  margin: -2px 6px 0;
-  color: rgba(255, 248, 229, 0.42);
-  font-size: 10px;
-  letter-spacing: 0.02em;
+/* Ambiance du fond (18/12/2026) : petite ligne verticale, lue de bas en haut, contre le bord droit de l'écran,
+   dans la marge de la page (14 px sur téléphone, 28 px sur ordinateur) : elle ne recouvre jamais le contenu.
+   Calée juste au-dessus de la barre d'onglets. */
+.themeCredit {
+  position: fixed;
+  right: 2px;
+  bottom: calc(86px + env(safe-area-inset-bottom));
+  z-index: 40;
+  margin: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: rgba(255, 248, 229, 0.4);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
   line-height: 1.2;
   white-space: nowrap;
-}
-
-/* Accueil à la première visite (pas de barre) : même ligne, seule en bas à droite de l'écran. */
-.navBarCreditAlone {
-  position: fixed;
-  right: 14px;
-  bottom: calc(12px + env(safe-area-inset-bottom));
-  z-index: 40;
+  pointer-events: none;
 }
 
 @media (min-width: 900px) {
@@ -4486,28 +4484,12 @@ h1 {
     font-size: 13px;
   }
 
-  /* La pastille ne garde que les onglets, un peu remontée ; l'ambiance passe dessous, hors pastille, alignée
-     sur son bord droit et calée en bas de l'écran. */
-  .navBar:has(.navBarCredit) {
-    bottom: 32px;
-  }
-
-  .navBar .navBarCredit {
-    position: absolute;
-    top: 100%;
-    right: 22px;
-    margin: 9px 0 0;
+  .themeCredit {
+    right: 8px;
+    bottom: 24px;
     font-size: 10.5px;
   }
 
-  .navBarCreditAlone {
-    right: 24px;
-    bottom: 24px;
-  }
-
-  .navBarCreditAlone .navBarCredit {
-    margin: 0;
-  }
 }
 
 /* Pages Divers et Jeu (onglets de la barre de navigation). */

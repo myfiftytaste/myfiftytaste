@@ -52,9 +52,9 @@ export default function NavBar() {
   const [myPseudo, setMyPseudo] = useState<string | null>(null);
   useEffect(() => setMyPseudo(readMyPseudo()), [pathname]);
   const theme = useVisualTheme();
-  // Ambiance du fond (18/12/2026) : dans la barre elle-même, en bas à droite, pour ne rien recouvrir.
+  // Ambiance du fond (18/12/2026) : à la verticale contre le bord droit, dans la marge de la page.
   const credit = (
-    <p className="navBarCredit">
+    <p className="themeCredit">
       Ambiance : <i>{theme.label.replace(/, \d{4}$/, "")}</i>
       {theme.label.match(/, \d{4}$/)?.[0]}
     </p>
@@ -74,11 +74,13 @@ export default function NavBar() {
   ] as const;
 
   // Première visite : pas d'onglets sur l'accueil tant qu'aucun pseudo n'a été saisi (retours du 27/10/2026).
-  if (pathname === "/" && !myPseudo) return <div className="navBarCreditAlone">{credit}</div>;
+  if (pathname === "/" && !myPseudo) return credit;
   // Wrapped 2026 : page à part, sans barre d'onglets (diffusion par l'adresse /2026 seulement).
   if (pathname.startsWith("/2026")) return null;
 
   return (
+    <>
+    {credit}
     <nav className="navBar" aria-label="Navigation principale">
       {tabs.map((tab) => (
         <Link
@@ -106,7 +108,7 @@ export default function NavBar() {
           <span className="navBarLabel">{tab.label}</span>
         </Link>
       ))}
-      {credit}
     </nav>
+    </>
   );
 }
