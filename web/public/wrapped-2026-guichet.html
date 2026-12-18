@@ -48,6 +48,7 @@ button{font:inherit;cursor:pointer;border:0}
 .link code{font:600 14px "Inter Tight",sans-serif;background:var(--pink);border-radius:999px;padding:9px 14px;user-select:all}
 .link .again{min-height:42px;display:inline-flex;align-items:center;padding:9px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;text-decoration:none}
 .link .again[hidden]{display:none}
+.bubble .t .again{display:inline-block;margin:4px 2px;padding:5px 12px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
 .link button{min-height:42px;padding:9px 18px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:14px}
 .link button:focus-visible,.slot:focus-within{outline:3px solid var(--yellow);outline-offset:3px}
 .booth{width:72%;margin-top:18px;display:grid;justify-items:center}
@@ -154,8 +155,16 @@ lay(); new ResizeObserver(lay).observe($(".marquee"));
 const avec = new URLSearchParams(location.search).get("avec");
 if (avec) { $("#invite").textContent = `${avec} t'attend en salle : fais ton wrapped pour comparer vos années.`; $("#invite").hidden = false; }
 // Navigateur intégré d'Instagram, Facebook ou TikTok : pas de session Letterboxd, téléchargement du ZIP peu fiable.
-if (/Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview/.test(navigator.userAgent)) {
-  $("#say").innerHTML = '<span class="step">!</span><span>Tu es dans le navigateur d\'une appli : ouvre cette page dans <b>Safari</b> ou <b>Chrome</b> (menu <b>•••</b> en haut à droite, « Ouvrir dans le navigateur »). Ici, tu ne pourras pas récupérer ton export Letterboxd.</span>';
+// On ne peut pas forcer la sortie : le bouton tente les passages connus (Android : lien « intent » ; Instagram sur
+// iPhone : instagram://extbrowser), sans garantie, et le menu ••• reste la voie sûre.
+const ua = navigator.userAgent;
+if (/Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview/.test(ua)) {
+  const page = top.location.href;
+  const exit = /Android/.test(ua) ? `intent:${page}#Intent;end`
+    : /Instagram/.test(ua) ? `instagram://extbrowser/?url=${encodeURIComponent(page)}` : "";
+  $("#say").innerHTML = '<span class="step">!</span><span>Tu es dans le navigateur d\'une appli : ici, tu ne pourras pas récupérer ton export Letterboxd. '
+    + (exit ? `<a class="again" href="${exit}" target="_top">Ouvrir dans mon navigateur</a> ou passe` : "Passe")
+    + ' par le menu <b>•••</b> en haut à droite, « Ouvrir dans le navigateur ».</span>';
 }
 const say = $("#say"), linkRow = $("#linkRow"), out = $("#out"), tk = $("#tk"), slot = $("#slot"), STEP1 = say.innerHTML;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
