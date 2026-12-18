@@ -93,7 +93,7 @@ export const visualThemes: VisualTheme[] = [
   {
     // Image originale (désert au crépuscule) : le film n'est qu'une référence d'ambiance.
     id: "dune",
-    label: "inspirée de Dune, 2026",
+    label: "Dune : Troisième partie, 2026",
     background: "/branding/bg-dune-v1.jpg",
     // Le marcheur est à droite (78 %) : ce point reste à l'écran quand le téléphone recadre l'image.
     backgroundPosition: "78% top",
