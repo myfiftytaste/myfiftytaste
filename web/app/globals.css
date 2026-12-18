@@ -7141,32 +7141,24 @@ h1 {
   }
 }
 
-/* Ambiance du fond en bas à droite (18/12/2026) : petite pastille flottante, comme la barre d'onglets,
-   lisible au-dessus du contenu qui défile ; toujours au-dessus de la barre sur téléphone. */
+/* Ambiance du fond en bas à droite (18/12/2026) : simple ligne discrète, toujours au-dessus de la barre
+   d'onglets sur téléphone ; titre du film en italique. */
 .themeCredit {
   position: fixed;
-  right: 12px;
-  bottom: calc(82px + env(safe-area-inset-bottom));
+  right: 14px;
+  bottom: calc(80px + env(safe-area-inset-bottom));
   z-index: 40;
   margin: 0;
-  padding: 5px 11px;
-  border: 1px solid var(--theme-border-tint);
-  border-radius: 999px;
-  background: rgba(8, 10, 18, 0.72);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  color: rgba(255, 248, 229, 0.62);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  line-height: 1.4;
-  text-transform: uppercase;
+  color: rgba(255, 248, 229, 0.42);
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
   pointer-events: none;
 }
 
 /* La fin de page remonte au-dessus de la pastille. */
 .visualThemeRoot:has(> .themeCredit) .pageContent {
-  padding-bottom: 124px;
+  padding-bottom: 112px;
 }
 
 /* Ordinateur : barre d'onglets flottante au centre (600 px). La pastille se met à sa droite, à sa hauteur,
@@ -7174,14 +7166,13 @@ h1 {
 @media (min-width: 900px) {
   .themeCredit {
     right: 24px;
-    bottom: 104px;
-    font-size: 0.62rem;
+    bottom: 100px;
   }
 }
 
 @media (min-width: 1240px) {
   .themeCredit {
-    bottom: 42px;
+    bottom: 46px;
   }
 }
 

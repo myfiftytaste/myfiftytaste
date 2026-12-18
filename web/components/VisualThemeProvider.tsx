@@ -80,7 +80,7 @@ export default function VisualThemeProvider({
         <div className="pageThemeBackground" aria-hidden="true" />
         <div className="pageContent">{children}</div>
         {/* Ambiance en bas à droite de tous les onglets, au-dessus de la barre d'onglets (pas sur le wrapped 2026). */}
-        {isThemeReady && !pathname.startsWith("/2026") ? <p className="themeCredit">Ambiance : {theme.label}</p> : null}
+        {isThemeReady && !pathname.startsWith("/2026") ? <p className="themeCredit">Ambiance : <i>{theme.label.replace(/, \d{4}$/, "")}</i>{theme.label.match(/, \d{4}$/)?.[0]}</p> : null}
       </div>
     </VisualThemeContext.Provider>
   );
