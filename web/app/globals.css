@@ -4444,8 +4444,8 @@ h1 {
   white-space: nowrap;
 }
 
-/* Ambiance du fond (18/12/2026) : une ligne dans la barre, en bas à droite. Téléphone : sous les onglets,
-   alignée à droite ; ordinateur : au bout de la pastille, après un filet. Jamais sur le contenu. */
+/* Ambiance du fond (18/12/2026) : une ligne dans la barre, sous les onglets, alignée à droite (téléphone et
+   ordinateur). Jamais sur le contenu. */
 .navBarCredit {
   grid-column: 1 / -1;
   justify-self: end;
@@ -4470,8 +4470,7 @@ h1 {
     left: 50%;
     right: auto;
     bottom: 20px;
-    grid-template-columns: repeat(5, minmax(104px, auto)) auto;
-    width: auto;
+    width: 600px;
     padding: 6px;
     transform: translateX(-50%);
     border: 1px solid var(--theme-border-tint);
@@ -4487,14 +4486,14 @@ h1 {
     font-size: 13px;
   }
 
+  /* Même place que sur téléphone : sous les onglets, à droite ; la pastille garde sa largeur et prend un rayon fixe. */
+  .navBar:has(.navBarCredit) {
+    border-radius: 30px;
+  }
+
   .navBarCredit {
-    grid-column: auto;
-    align-self: center;
-    margin: 0 14px 0 6px;
-    padding-left: 14px;
-    border-left: 1px solid var(--theme-border-tint);
-    font-size: 11px;
-    line-height: 22px;
+    margin: -3px 16px 1px;
+    font-size: 10.5px;
   }
 
   .navBarCreditAlone {
@@ -4504,8 +4503,6 @@ h1 {
 
   .navBarCreditAlone .navBarCredit {
     margin: 0;
-    padding-left: 0;
-    border-left: 0;
   }
 }
 
