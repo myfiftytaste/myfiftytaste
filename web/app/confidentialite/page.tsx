@@ -8,7 +8,7 @@ export default function ConfidentialitePage() {
   return (
     <LegalPage
       title="Confidentialité et cookies"
-      updated="8 novembre 2026"
+      updated="17 décembre 2026"
       lede={
         <>
           <p>
@@ -43,7 +43,8 @@ export default function ConfidentialitePage() {
                 Le pseudo Letterboxd saisi et le contenu public de son flux RSS : les films enregistrés, leurs dates,
                 notes, « j&apos;aime », revisionnages, et la longueur des critiques (le texte des critiques n&apos;est
                 pas conservé). Depuis décembre 2026, ce flux ne montre plus que les 10 dernières entrées : chaque entrée
-                vue est gardée dans un journal, pour que le profil reste calculé sur les 50 derniers films.
+                vue est gardée dans un journal, pour que le profil reste calculé sur les 50 derniers films. Pour ne rien
+                manquer entre deux visites, le flux de chaque profil est relu tous les 3 jours.
               </td>
               <td data-label="Pourquoi">Calculer et afficher le profil (le wrapped).</td>
               <td data-label="Base légale">Intérêt légitime : fournir le service demandé, à partir de données rendues publiques.</td>
@@ -54,8 +55,8 @@ export default function ConfidentialitePage() {
             </tr>
             <tr>
               <td data-label="Données">
-                Wrapped 2026 (page /2026) : ton export Letterboxd est lu sur ton appareil et n&apos;est jamais envoyé.
-                Seuls les titres et années des films de ton journal 2026 partent vers Fifty pour être retrouvés sur TMDB.
+                Wrapped 2026 (page /2026) : ton export Letterboxd est lu sur ton appareil, le fichier n&apos;est jamais
+                envoyé. Les titres et années des films de ton journal 2026 partent vers Fifty pour être retrouvés sur TMDB.
                 Pour que tu puisses revoir et partager ton wrapped, son résumé est enregistré : pseudo, films de 2026
                 (titre, année, date, note, revisionnage, données TMDB), compteurs (critiques, mots, watchlist,
                 « j&apos;aime ») et un extrait de 900 caractères au plus de ta plus longue critique de l&apos;année. Ni le
@@ -71,6 +72,25 @@ export default function ConfidentialitePage() {
               <td data-label="Conservation">
                 <strong>90 jours</strong> après le dépôt, puis effacement automatique. Les films retrouvés sur TMDB sont
                 gardés dans un cache commun qui ne contient rien de personnel (titre, année, données du film).
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Données">
+                Journal de ton export, envoyé quand tu déposes ton export sur /2026 : pour chaque séance de ton journal
+                Letterboxd (toutes années), le titre, l&apos;année, les dates d&apos;enregistrement et de visionnage, la note,
+                le revisionnage, le lien court Letterboxd de la séance, le nombre de mots de ta critique et, s&apos;ils ont
+                été retrouvés, l&apos;identifiant et l&apos;affiche TMDB du film. Jamais le texte des critiques, ni ta
+                watchlist, tes listes, tes tags ou tes « j&apos;aime ». Il rejoint le journal des entrées du profil (ligne
+                du flux RSS ci-dessus) sous le pseudo indiqué dans ton export ; un nouveau dépôt complète le précédent, et
+                une séance retrouvée dans le flux RSS remplace la même séance venue de l&apos;export. Si tu as
+                déjà un profil Fifty, il est recalculé avec ce journal.
+              </td>
+              <td data-label="Pourquoi">
+                Calculer ton profil Fifty sur tes 50 derniers films, que le flux RSS ne montre plus en entier.
+              </td>
+              <td data-label="Base légale">Intérêt légitime : fournir le service que tu demandes en déposant ton export.</td>
+              <td data-label="Conservation">
+                Avec le profil, effacé avec lui ; sans profil Fifty, <strong>6 mois</strong> après le premier dépôt.
               </td>
             </tr>
             <tr>

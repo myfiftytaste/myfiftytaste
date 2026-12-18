@@ -1,6 +1,7 @@
 """Applique les durées de conservation annoncées sur la page Confidentialité (lot 9).
 
     profils en cache      6 mois après leur dernier calcul
+    journal des membres   avec le profil ; sans profil, 6 mois après le premier dépôt de l'export
     historique de calcul  24 mois
     journal des tâches    30 jours (jobs terminés seulement)
     retours               24 mois
@@ -16,8 +17,9 @@ import psycopg
 
 RULES = [
     ("profile_cache", "generated_at < now() - interval '6 months'"),
-    # Journal des membres : gardé tant que le profil existe (purgé juste au-dessus après 6 mois).
-    ("member_diary", "username NOT IN (SELECT username FROM profile_cache)"),  # migration 015 à passer avant
+    # Journal des membres : gardé tant que le profil existe (purgé juste au-dessus après 6 mois) ; sans profil
+    # (export déposé au wrapped 2026 seulement), 6 mois après le premier dépôt.
+    ("member_diary", "username NOT IN (SELECT username FROM profile_cache) AND first_seen_at < now() - interval '6 months'"),
     ("generation_log", "generated_at < now() - interval '24 months'"),
     ("job", "status IN ('done', 'error') AND created_at < now() - interval '30 days'"),
     ("feedback", "created_at < now() - interval '24 months'"),

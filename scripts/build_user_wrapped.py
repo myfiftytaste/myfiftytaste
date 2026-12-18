@@ -10,6 +10,8 @@ from datetime import UTC, datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from statistics import mean, median
+
+from diary_identity import same_film
 from typing import Any, Dict, List, Optional, Tuple
 
 import feedparser
@@ -597,37 +599,40 @@ def load_aliases() -> Dict[str, str]:
 
 
 def merge_with_history(items: List[Dict[str, Any]], history: List[Dict[str, Any]], limit: int = 50) -> List[Dict[str, Any]]:
-    """Entrées du RSS complétées par le journal déjà connu : un film par slug (l'entrée la
-    plus récente l'emporte, le RSS d'abord), triées par date de log décroissante, `limit` au plus."""
-    merged: Dict[str, Dict[str, Any]] = {}
-    for it in list(items) + list(history):
-        slug = it.get("letterboxd_slug")
-        if not slug or slug in merged:
+    """Entrées du RSS complétées par le journal déjà connu (RSS, cache, export) : un film une seule
+    fois (même TMDB, même slug ou même titre et année : scripts/diary_identity.py), l'entrée la plus
+    récente l'emporte, le RSS d'abord ; tri par date de log décroissante, `limit` au plus."""
+    # L'export ne sert qu'à remonter avant la plus ancienne entrée du RSS : tout ce qui a été loggé depuis y est déjà,
+    # et un export déposé sous le pseudo d'un autre ne peut pas écraser ses dernières séances.
+    oldest_rss = min((it.get("logged_at_iso") or "" for it in items), default="")[:10]
+    candidates = [
+        it for it in list(items) + list(history)
+        if it.get("letterboxd_slug")
+        and not (oldest_rss and it.get("source") == "export" and (it.get("logged_at_iso") or "")[:10] > oldest_rss)
+    ]
+    candidates.sort(key=lambda it: it.get("logged_at_iso") or "", reverse=True)  # tri stable : le RSS reste devant à égalité
+    kept: List[Dict[str, Any]] = []
+    for it in candidates:
+        if any(same_film(it, k) for k in kept):
             continue
         it = dict(it)
         iso = it.get("logged_at_iso")
-        if iso and it.get("logged_hour") is None:  # entrées du journal : heure recalculée depuis la date
+        # Entrées du cache : heure recalculée depuis la date. L'export n'a pas d'heure (logged_hour: None, gardé tel quel).
+        if iso and "logged_hour" not in it:
             try:
                 dt = datetime.fromisoformat(iso)
                 it["logged_hour"], it["logged_minute"] = dt.hour, dt.minute
             except ValueError:
                 pass
         it.setdefault("letterboxd_poster_url", it.get("rss_poster_url"))
-        merged[slug] = it
-    ordered = sorted(merged.values(), key=lambda it: it.get("logged_at_iso") or "", reverse=True)
-    return ordered[:limit]
+        kept.append(it)
+        if len(kept) >= limit:
+            break
+    return kept
 
 
-def build_user_profile(username: str) -> Dict:
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-    # Fetch RSS
-    try:
-        feed = fetch_rss(username)
-    except Exception as e:
-        raise RuntimeError(f"Failed to fetch/parse RSS for '{username}': {e}")
-
-    # Parse items and keep only /film/ links
+def rss_items(feed: feedparser.FeedParserDict) -> List[Dict[str, Any]]:
+    """Entrées de journal du flux (liens /film/ seulement), une par film."""
     items = []
     seen_slugs = set()
     for entry in feed.entries:
@@ -661,8 +666,25 @@ def build_user_profile(username: str) -> Dict:
             "review_word_count": word_count,
             # Identifiant TMDB fourni par le flux Letterboxd (tmdb:movieId) : sert au calcul mainstream.
             "rss_tmdb_id": entry.get("tmdb_movieid"),
+            # Pour reconnaître la même séance venue de l'export Letterboxd (scripts/diary_identity.py).
+            "film_title": entry.get("letterboxd_filmtitle"),
+            "watched_date": entry.get("letterboxd_watcheddate"),
+            "rewatch": (entry.get("letterboxd_rewatch") or "").lower() == "yes",
         })
         seen_slugs.add(slug)
+    return items
+
+
+def build_user_profile(username: str) -> Dict:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Fetch RSS
+    try:
+        feed = fetch_rss(username)
+    except Exception as e:
+        raise RuntimeError(f"Failed to fetch/parse RSS for '{username}': {e}")
+
+    items = rss_items(feed)
 
     # Le flux ne donne plus que 10 entrées (17/12/2026) : le worker les enregistre dans
     # member_diary et fournit l'historique déjà connu, qu'on fusionne ici.

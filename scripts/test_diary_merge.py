@@ -23,4 +23,17 @@ assert all(merged[i]["logged_at_iso"] >= merged[i + 1]["logged_at_iso"] for i in
 assert [m["letterboxd_slug"] for m in module.merge_with_history(rss, [])] == [f"new-{i}" for i in range(10)]
 # Un même film revu : une seule entrée, la plus récente.
 assert len(module.merge_with_history([entry("a", "2026-12-10T00:00:00+00:00")], [entry("a", "2026-03-01T00:00:00+00:00")])) == 1
+# Entrée venue de l'export (slug synthétique, sans heure) : même film que le RSS -> une seule entrée, celle du RSS.
+rss_film = {**entry("babylon", "2026-12-16T22:00:00+00:00"), "rss_tmdb_id": "615777", "logged_hour": 22, "logged_minute": 0}
+export_film = {"letterboxd_slug": "tmdb-615777", "rss_tmdb_id": 615777, "logged_at_iso": "2026-12-16T00:00:00+00:00",
+               "logged_hour": None, "logged_minute": None, "rss_poster_url": None}
+other_export = {**export_film, "letterboxd_slug": "lbx-abc", "rss_tmdb_id": None, "film_title": "Inconnu", "year": 1999,
+                "logged_at_iso": "2026-11-01T00:00:00+00:00"}
+merged = module.merge_with_history([rss_film], [export_film, other_export])
+assert [m["letterboxd_slug"] for m in merged] == ["babylon", "lbx-abc"]
+assert merged[1]["logged_hour"] is None  # pas d'heure inventée pour l'export : exclue des stats d'heure de log
+# Export plus récent que la plus ancienne entrée du RSS : ignoré (le RSS fait foi sur cette période).
+late = {**other_export, "source": "export", "letterboxd_slug": "lbx-late", "film_title": "Faux", "logged_at_iso": "2026-12-17T12:00:00+00:00"}
+assert [m["letterboxd_slug"] for m in module.merge_with_history([rss_film], [late])] == ["babylon"]
+assert [m["letterboxd_slug"] for m in module.merge_with_history([], [late])] == ["lbx-late"]  # sans RSS : l'export seul
 print("test_diary_merge OK")
