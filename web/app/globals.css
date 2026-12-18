@@ -6901,10 +6901,19 @@ h1 {
   font-weight: 600;
 }
 
+/* Note sous la ligne de titre : un filet à gauche, aligné sur le contenu. */
+.pageHead:has(+ .pageHeadNote) {
+  margin-bottom: 14px;
+}
+
 .pageHeadNote {
-  margin: -12px 0 24px;
+  max-width: 68ch;
+  margin: 0 0 26px;
+  padding: 1px 0 1px 12px;
+  border-left: 2px solid var(--theme-accent);
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
 }
 
 .pageHeadNote a {
