@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { readMyPseudo } from "../lib/myPseudo";
+import { useVisualTheme } from "./VisualThemeProvider";
 
 // Barre d'onglets validée sur la maquette du 26/10/2026 : en bas sur téléphone,
 // pastille flottante sur ordinateur (même composant, seul le CSS change).
@@ -50,6 +51,14 @@ export default function NavBar() {
   // Lu après le premier rendu : le serveur ne connaît pas le cookie au moment du rendu de la mise en page.
   const [myPseudo, setMyPseudo] = useState<string | null>(null);
   useEffect(() => setMyPseudo(readMyPseudo()), [pathname]);
+  const theme = useVisualTheme();
+  // Ambiance du fond (18/12/2026) : dans la barre elle-même, en bas à droite, pour ne rien recouvrir.
+  const credit = (
+    <p className="navBarCredit">
+      Ambiance : <i>{theme.label.replace(/, \d{4}$/, "")}</i>
+      {theme.label.match(/, \d{4}$/)?.[0]}
+    </p>
+  );
 
   const tabs = [
     {
@@ -65,7 +74,7 @@ export default function NavBar() {
   ] as const;
 
   // Première visite : pas d'onglets sur l'accueil tant qu'aucun pseudo n'a été saisi (retours du 27/10/2026).
-  if (pathname === "/" && !myPseudo) return null;
+  if (pathname === "/" && !myPseudo) return <div className="navBarCreditAlone">{credit}</div>;
   // Wrapped 2026 : page à part, sans barre d'onglets (diffusion par l'adresse /2026 seulement).
   if (pathname.startsWith("/2026")) return null;
 
@@ -97,6 +106,7 @@ export default function NavBar() {
           <span className="navBarLabel">{tab.label}</span>
         </Link>
       ))}
+      {credit}
     </nav>
   );
 }
