@@ -9,6 +9,7 @@ on:
         description: 'Fond à afficher pour tout le monde'
         type: choice
         options:
+          - dune
           - midsommar
           - lalaland
           - akira
