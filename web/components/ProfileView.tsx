@@ -233,7 +233,7 @@ export default function ProfileView({
             {generatedAt ? ` · mis à jour le ${frenchDay(generatedAt)}` : null}
           </>
         }
-        actions={<span className="pageHeadTheme">Ambiance : {theme.label}</span>}
+        kicker={`Ambiance : ${theme.label}`}
       />
       {detectedFilmsCount < 50 ? (
         <p className="pageHeadNote">

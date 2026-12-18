@@ -6929,6 +6929,7 @@ h1 {
 }
 
 .pageHeadTheme {
+  margin: 0 0 10px;
   color: rgba(255, 248, 229, 0.66);
   font-size: 0.7rem;
   font-weight: 600;
