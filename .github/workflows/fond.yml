@@ -1,7 +1,8 @@
 name: Changer le fond du site
 
-# Bouton « Run workflow » : choisit le fond imposé à tout le monde (web/lib/fond-du-moment.json),
-# le committe sur main, et Vercel redéploie la production (2 à 3 minutes).
+# Bouton « Run workflow » : choisit le fond imposé à tout le monde (web/lib/fond-du-moment.json).
+# main est protégée (PR obligatoire, vérification Vercel) : le workflow ouvre une PR « Fond du site »,
+# fusionnée automatiquement une fois Vercel au vert si la fusion automatique est permise, sinon à la main.
 on:
   workflow_dispatch:
     inputs:
@@ -19,6 +20,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: fond
@@ -35,14 +37,22 @@ jobs:
       - name: Écrit le fond choisi et le publie
         env:
           FOND: ${{ github.event.inputs.fond }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           printf '{\n  "themeId": "%s"\n}\n' "$FOND" > web/lib/fond-du-moment.json
           if git diff --quiet; then
             echo "Le fond est déjà $FOND : rien à changer." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          branch="fond/$FOND-$(date +%Y%m%d-%H%M)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
           git commit -am "Fond du site : $FOND"
-          git push origin HEAD:main
-          echo "Fond passé à **$FOND** : Vercel redéploie la production (2 à 3 minutes)." >> "$GITHUB_STEP_SUMMARY"
+          git push origin "$branch"
+          url=$(gh pr create --base main --head "$branch" --title "Fond du site : $FOND" --body "Ouverte par le bouton « Changer le fond du site ». À la fusion, Vercel redéploie la production (2 à 3 minutes).")
+          if gh pr merge "$url" --auto --squash --delete-branch; then
+            echo "PR ouverte : $url. Elle se fusionnera seule dès que Vercel sera au vert." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "PR ouverte : $url. Fusionne-la à la main (fusion automatique désactivée dans les réglages du dépôt)." >> "$GITHUB_STEP_SUMMARY"
+          fi
