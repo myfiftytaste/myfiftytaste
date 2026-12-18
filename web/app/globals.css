@@ -173,17 +173,6 @@ a {
   padding: 72px 0;
 }
 
-.homeThemeLabel {
-  position: absolute;
-  top: 84px;
-  left: 0;
-  color: rgba(255, 248, 229, 0.62);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.42);
-}
 
 .homePanel,
 .profileUnavailable {
@@ -2874,11 +2863,6 @@ h1 {
     padding-top: 92px;
   }
 
-  .homeThemeLabel {
-    top: 66px;
-    left: 2px;
-    font-size: 0.58rem;
-  }
 
   .homePanel,
   .profileUnavailable {
@@ -4460,6 +4444,29 @@ h1 {
   white-space: nowrap;
 }
 
+/* Ambiance du fond (18/12/2026) : petite ligne verticale, lue de bas en haut, contre le bord droit de l'écran,
+   dans la marge de la page (14 px sur téléphone, 28 px sur ordinateur) : elle ne recouvre jamais le contenu.
+   Toujours partie du plus bas possible : bas de l'écran, ou juste au-dessus de la barre d'onglets du téléphone. */
+.themeCredit {
+  position: fixed;
+  right: 2px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 40;
+  margin: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: rgba(255, 248, 229, 0.4);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.themeCredit:has(+ .navBar) {
+  bottom: calc(86px + env(safe-area-inset-bottom));
+}
+
 @media (min-width: 900px) {
   .navBar {
     left: 50%;
@@ -4480,6 +4487,14 @@ h1 {
     border-radius: 999px;
     font-size: 13px;
   }
+
+  .themeCredit,
+  .themeCredit:has(+ .navBar) {
+    right: 8px;
+    bottom: 24px;
+    font-size: 10.5px;
+  }
+
 }
 
 /* Pages Divers et Jeu (onglets de la barre de navigation). */
@@ -6928,14 +6943,6 @@ h1 {
   gap: 10px 14px;
 }
 
-.pageHeadTheme {
-  margin: 0 0 10px;
-  color: rgba(255, 248, 229, 0.66);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
 
 .pageHeadActions .hofChoiceLine,
 .pageHeadActions .hofSeasonNav {
@@ -7163,4 +7170,9 @@ h1 {
     animation: none;
     transform: translate(1px, 2px) rotate(22deg);
   }
+}
+
+.signature {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
