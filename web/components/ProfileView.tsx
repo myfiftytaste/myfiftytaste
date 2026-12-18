@@ -237,8 +237,8 @@ export default function ProfileView({
       />
       {detectedFilmsCount < 50 ? (
         <p className="pageHeadNote">
-          Letterboxd ne montre plus que tes 10 derniers films. <Link href="/2026">Dépose ton export Letterboxd</Link> pour
-          retrouver tes 50 : ton profil sera recalculé avec.
+          Ton profil ne compte que {detectedFilmsCount} films : Letterboxd n&apos;en montre plus que 10 à la fois.{" "}
+          <Link href="/2026">Dépose ton export Letterboxd</Link> pour qu&apos;il en compte jusqu&apos;à 50.
         </p>
       ) : null}
 
