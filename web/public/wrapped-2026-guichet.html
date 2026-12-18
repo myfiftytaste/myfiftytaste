@@ -153,6 +153,10 @@ lay(); new ResizeObserver(lay).observe($(".marquee"));
 // Venu par un lien « Compare-toi à moi » : on annonce qui attend en salle.
 const avec = new URLSearchParams(location.search).get("avec");
 if (avec) { $("#invite").textContent = `${avec} t'attend en salle : fais ton wrapped pour comparer vos années.`; $("#invite").hidden = false; }
+// Navigateur intégré d'Instagram, Facebook ou TikTok : pas de session Letterboxd, téléchargement du ZIP peu fiable.
+if (/Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview/.test(navigator.userAgent)) {
+  $("#say").innerHTML = '<span class="step">!</span><span>Tu es dans le navigateur d\'une appli : ouvre cette page dans <b>Safari</b> ou <b>Chrome</b> (menu <b>•••</b> en haut à droite, « Ouvrir dans le navigateur »). Ici, tu ne pourras pas récupérer ton export Letterboxd.</span>';
+}
 const say = $("#say"), linkRow = $("#linkRow"), out = $("#out"), tk = $("#tk"), slot = $("#slot"), STEP1 = say.innerHTML;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const speak = (html) => (say.innerHTML = `<span class="step">✓</span><span>${html}</span>`);

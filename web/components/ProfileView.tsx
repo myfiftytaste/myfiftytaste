@@ -235,6 +235,12 @@ export default function ProfileView({
         }
         actions={<span className="pageHeadTheme">Ambiance : {theme.label}</span>}
       />
+      {detectedFilmsCount < 50 ? (
+        <p className="pageHeadNote">
+          Letterboxd ne montre plus que tes 10 derniers films. <Link href="/2026">Dépose ton export Letterboxd</Link> pour
+          retrouver tes 50 : ton profil sera recalculé avec.
+        </p>
+      ) : null}
 
       <section className="headerBand" aria-label="Profil" data-track="profil">
         <ProfileBadgesHeader username={hero.username} letterboxdUrl={letterboxdProfileUrl} badges={badges} avatarColor={avatarColor} />

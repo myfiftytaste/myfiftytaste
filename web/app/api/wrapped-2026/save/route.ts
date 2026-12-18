@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { clientIp, getPool, RATE_LIMIT_MESSAGE, withinRateLimit } from "../../../../lib/db";
+import { clientIp, getPool, RATE_LIMIT_MESSAGE, withinRateLimit, WRAPPED_RATE_LIMIT } from "../../../../lib/db";
 import { cleanWrapped, saveWrapped } from "../../../../lib/wrapped2026Store";
 
 // POST /api/wrapped-2026/save : enregistre le résumé du wrapped 2026 (90 jours) → 200 { id }.
@@ -9,7 +9,7 @@ export async function POST(request: NextRequest) {
   let data;
   try { data = cleanWrapped(JSON.parse(raw)); } catch { data = null; }
   if (!data) return NextResponse.json({ error: "Requête invalide." }, { status: 400 });
-  if (!(await withinRateLimit(getPool(), `wrapped2026save|${clientIp(request)}`))) {
+  if (!(await withinRateLimit(getPool(), `wrapped2026save|${clientIp(request)}`, WRAPPED_RATE_LIMIT))) {
     return NextResponse.json({ error: RATE_LIMIT_MESSAGE }, { status: 429 });
   }
   try {

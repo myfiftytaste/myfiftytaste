@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { clientIp, getPool, RATE_LIMIT_MESSAGE, USERNAME_PATTERN, withinRateLimit } from "../../../../lib/db";
+import { clientIp, getPool, RATE_LIMIT_MESSAGE, USERNAME_PATTERN, withinRateLimit, WRAPPED_RATE_LIMIT } from "../../../../lib/db";
 import { diaryFilm, validEntry, type JournalEntry } from "../../../../lib/letterboxdExport";
 import { triggerWorkerDispatch } from "../../../../lib/workerDispatch";
 
@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Requête invalide." }, { status: 400 });
   }
   const pool = getPool();
-  if (!(await withinRateLimit(pool, `wrapped2026journal|${clientIp(request)}`))) {
+  if (!(await withinRateLimit(pool, `wrapped2026journal|${clientIp(request)}`, WRAPPED_RATE_LIMIT))) {
     return NextResponse.json({ error: RATE_LIMIT_MESSAGE }, { status: 429 });
   }
   // Une entrée par séance de l'export (lien boxd.it), même si le fichier en répète une.

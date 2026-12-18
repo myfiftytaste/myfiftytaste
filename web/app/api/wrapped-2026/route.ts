@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import community from "../../../data/megabank-community.json";
-import { clientIp, getPool, RATE_LIMIT_MESSAGE, USERNAME_PATTERN, withinRateLimit } from "../../../lib/db";
+import { clientIp, getPool, RATE_LIMIT_MESSAGE, USERNAME_PATTERN, withinRateLimit, WRAPPED_RATE_LIMIT } from "../../../lib/db";
 import { compact, filmMeta, findTmdbId, mapLimit, rssTmdbIds, type FilmMeta } from "../../../lib/tmdbMatch";
 
 // POST /api/wrapped-2026 : rattache à TMDB les films de l'export Letterboxd (titre + année) pour le wrapped 2026.
@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
     || !films.every((f: { t?: unknown; y?: unknown }) => typeof f?.t === "string" && f.t.length <= 200 && Number.isInteger(f.y) && (f.y as number) > 1870 && (f.y as number) < 2100)) {
     return NextResponse.json({ error: "Requête invalide." }, { status: 400 });
   }
-  if (!(await withinRateLimit(getPool(), `wrapped2026|${clientIp(request)}`))) {
+  if (!(await withinRateLimit(getPool(), `wrapped2026|${clientIp(request)}`, WRAPPED_RATE_LIMIT))) {
     return NextResponse.json({ error: RATE_LIMIT_MESSAGE }, { status: 429 });
   }
 

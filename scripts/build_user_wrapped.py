@@ -678,19 +678,22 @@ def rss_items(feed: feedparser.FeedParserDict) -> List[Dict[str, Any]]:
 def build_user_profile(username: str) -> Dict:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Fetch RSS
-    try:
-        feed = fetch_rss(username)
-    except Exception as e:
-        raise RuntimeError(f"Failed to fetch/parse RSS for '{username}': {e}")
-
-    items = rss_items(feed)
-
     # Le flux ne donne plus que 10 entrées (17/12/2026) : le worker les enregistre dans
     # member_diary et fournit l'historique déjà connu, qu'on fusionne ici.
-    (OUTPUT_DIR / f"{username}_rss_items.json").write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
     history_file = OUTPUT_DIR / f"{username}_diary_history.json"
     history = json.loads(history_file.read_text(encoding="utf-8")) if history_file.exists() else []
+
+    # Fetch RSS
+    try:
+        items = rss_items(fetch_rss(username))
+    except Exception as e:
+        # Letterboxd refuse la machine (429) mais le journal est connu (export, entrées déjà vues) : on calcule avec.
+        if "(rate_limited)" not in str(e) or not history:
+            raise RuntimeError(f"Failed to fetch/parse RSS for '{username}': {e}")
+        print(f"[rss] flux refusé, profil calculé sur le journal connu ({len(history)} entrées)", file=sys.stderr, flush=True)
+        items = []
+
+    (OUTPUT_DIR / f"{username}_rss_items.json").write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
     items = merge_with_history(items, history)
 
     if not items:

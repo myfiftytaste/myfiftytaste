@@ -6901,6 +6901,17 @@ h1 {
   font-weight: 600;
 }
 
+.pageHeadNote {
+  margin: -12px 0 24px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.pageHeadNote a {
+  color: var(--theme-accent);
+  font-weight: 600;
+}
+
 .pageHeadActions {
   display: flex;
   align-items: center;
