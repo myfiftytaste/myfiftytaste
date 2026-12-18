@@ -543,6 +543,10 @@ def sweep_member_rss(conn: psycopg.Connection) -> None:
         except Exception as error:  # noqa: BLE001 - un compte supprimé ou privé ne bloque pas les autres
             failed += 1
             print(f"RSS non lu : {redact(str(error), name)}", file=sys.stderr, flush=True)
+            if "(rate_limited)" in str(error):
+                # Letterboxd refuse cette machine (429) : insister pour les autres membres n'y changera rien.
+                print("Letterboxd limite les requêtes : arrêt, prochain passage dans 3 jours.", file=sys.stderr, flush=True)
+                break
     print(f"RSS des membres : {saved} lu(s), {failed} en échec.", flush=True)
 
 
