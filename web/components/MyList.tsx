@@ -4,7 +4,7 @@ import Link from "next/link";
 import { letterboxdFilmUrl } from "../lib/usePinned";
 import { useEffect, useMemo, useState } from "react";
 import { readMyPseudo } from "../lib/myPseudo";
-import BrandLockup from "./BrandLockup";
+import SiteHeader, { PageHead } from "./SiteHeader";
 
 // Onglet « Ma liste » (lot 14, maquette du 27/10/2026) : les 50 films du wrapped, triables.
 // Vue A par défaut (mur d'affiches), vue B en option (liste compacte, groupée par mois sur le tri par date).
@@ -173,10 +173,8 @@ export default function MyList() {
 
   return (
     <main className="pageShell listShell" data-track="liste">
-      <header className="siteHeader">
-        <BrandLockup />
-      </header>
-      <h1 className="listTitle">Ma liste</h1>
+      <SiteHeader />
+      <PageHead title="Ma liste" />
 
       {pseudo === null ? (
         <p className="listEmpty">

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import BrandLockup from "../../components/BrandLockup";
+import SiteHeader from "../../components/SiteHeader";
 import Fiftyguess from "../../components/Fiftyguess";
 
 export const metadata: Metadata = { title: "FiftyGuess · Fifty" };
@@ -8,9 +8,7 @@ export const metadata: Metadata = { title: "FiftyGuess · Fifty" };
 export default function JeuPage() {
   return (
     <main className="pageShell fgPage" data-track="jeu">
-      <header className="siteHeader">
-        <BrandLockup />
-      </header>
+      <SiteHeader />
       <Fiftyguess />
     </main>
   );

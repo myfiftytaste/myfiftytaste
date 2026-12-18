@@ -175,8 +175,8 @@ a {
 
 .homeThemeLabel {
   position: absolute;
-  top: 24px;
-  right: 0;
+  top: 84px;
+  left: 0;
   color: rgba(255, 248, 229, 0.62);
   font-size: 0.68rem;
   font-weight: 600;
@@ -782,28 +782,23 @@ a {
 
 .pageShell {
   position: relative;
-  width: min(1180px, calc(100% - 32px));
+  width: min(1180px, calc(100% - 56px));
   margin: 0 auto;
   padding: 56px 0 40px;
 }
 
-.pageThemeLabel {
-  position: absolute;
-  top: 24px;
-  right: 0;
-  color: rgba(255, 248, 229, 0.66);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.42);
-}
-
 /* Logo en haut à gauche, à la hauteur du titre du fond affiché en haut à droite. */
-.siteHeader,
-.homeShell > .brandLockup {
+.siteHeader {
   position: absolute;
   top: 8px;
+  left: 0;
+}
+
+/* Accueil : même barre du haut, posée au-dessus du formulaire centré ; l'ambiance passe dessous. */
+.homeShell > .topBar {
+  position: absolute;
+  top: 0;
+  right: 0;
   left: 0;
 }
 
@@ -2875,9 +2870,13 @@ h1 {
     padding: 54px 0 22px;
   }
 
+  .homeShell {
+    padding-top: 92px;
+  }
+
   .homeThemeLabel {
-    top: 16px;
-    right: 4px;
+    top: 66px;
+    left: 2px;
     font-size: 0.58rem;
   }
 
@@ -2896,18 +2895,12 @@ h1 {
   }
 
   .pageShell {
-    width: min(100% - 22px, 1180px);
+    width: min(100% - 28px, 1180px);
     padding-top: 56px;
   }
 
-  .pageThemeLabel {
-    top: 16px;
-    right: 2px;
-    font-size: 0.58rem;
-  }
 
-  .siteHeader,
-  .homeShell > .brandLockup {
+  .siteHeader {
     top: 0;
   }
 
@@ -3197,22 +3190,7 @@ h1 {
   margin: 12px auto 0;
 }
 
-.hofSeasonMeta {
-  display: flex;
-  justify-content: center;
-  gap: 28px;
-  margin-top: 22px;
-  font-size: 12px;
-  color: var(--hof-muted-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  flex-wrap: wrap;
-}
 
-.hofSeasonMeta b {
-  color: var(--hof-gold);
-  font-weight: 600;
-}
 
 .hofMapNote {
   text-align: center;
@@ -4509,12 +4487,6 @@ h1 {
   width: min(640px, calc(100% - 32px));
 }
 
-.diversTitle {
-  margin: 28px 0 20px;
-  font-size: clamp(2rem, 6vw, 2.6rem);
-  text-align: left;
-}
-
 .diversGroup {
   margin-bottom: 22px;
 }
@@ -5221,12 +5193,6 @@ h1 {
 /* ---- Onglet « Ma liste » (lot 14) ---- */
 .listShell {
   max-width: 1100px;
-}
-
-.listTitle {
-  margin: 8px 0 14px;
-  font-family: var(--font-title), Georgia, serif;
-  font-size: clamp(2rem, 6vw, 3rem);
 }
 
 .listEmpty {
@@ -6273,7 +6239,6 @@ h1 {
   gap: 20px;
 }
 
-.fgTop,
 .fgRulesHead {
   display: flex;
   flex-wrap: wrap;
@@ -6282,13 +6247,6 @@ h1 {
   gap: 12px;
 }
 
-.fgLinks {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.fgLinks a,
 .fgLink,
 .fgGhost,
 .fgPrimary,
@@ -6883,4 +6841,305 @@ h1 {
   height: 100%;
   border: 0;
   background: #000;
+}
+
+/* ================= En-tête commun et ticket 2026 (17/12/2026) ================= */
+/* Barre du haut dans le flux (logo, ticket), puis ligne de titre ; mêmes marges que le contenu. */
+.pageShell:has(> .topBar) {
+  padding-top: 10px;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 80px;
+}
+
+/* Pages à colonne étroite : la barre du haut garde la largeur des autres onglets (le ticket ne saute pas). */
+.diversShell > .topBar,
+.legalShell > .topBar,
+.listShell > .topBar,
+.fgPage > .topBar {
+  left: 50%;
+  width: min(1180px, calc(100vw - 56px));
+  transform: translateX(-50%);
+}
+
+.topBar {
+  position: relative;
+}
+
+.pageHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin: 14px 0 26px;
+}
+
+.pageHead h1 {
+  margin: 0;
+  font-family: var(--font-title), Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-align: left;
+}
+
+.pageHeadSub {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.pageHeadSub b {
+  color: var(--theme-accent);
+  font-weight: 600;
+}
+
+.pageHeadActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.pageHeadTheme {
+  color: rgba(255, 248, 229, 0.66);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.pageHeadActions .hofChoiceLine,
+.pageHeadActions .hofSeasonNav {
+  margin: 0;
+}
+
+.hof-shell > .hofLede {
+  margin: 0 0 28px;
+  max-width: none;
+}
+
+/* Ticket : même forme pour les deux (encoches, perforations). Rouge entier qui ondule avec un reflet ;
+   bleu composté dont le talon pend et se balance. */
+.ticket2026 {
+  --ticket: #d4493c;
+  position: relative;
+  flex: none;
+  display: flex;
+  height: 68px;
+  color: #fff;
+  text-decoration: none;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.35));
+  transform-origin: 70% 60%;
+  animation: ticketWave 4.2s ease-in-out infinite;
+}
+
+.ticket2026Main {
+  position: relative;
+  display: grid;
+  align-content: center;
+  padding: 10px 16px 10px 21px;
+  border-radius: 12px 0 0 12px;
+  background: var(--ticket);
+  overflow: hidden;
+  -webkit-mask: radial-gradient(circle 8px at 0 50%, transparent 98%, #000);
+  mask: radial-gradient(circle 8px at 0 50%, transparent 98%, #000);
+}
+
+.ticket2026Title {
+  font-family: var(--font-ticket), Impact, sans-serif;
+  font-size: 29px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.ticket2026 small {
+  margin-top: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  opacity: 0.92;
+  white-space: nowrap;
+}
+
+.ticket2026Stub {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  border-radius: 0 12px 12px 0;
+  background: var(--ticket);
+  font-size: 20px;
+  font-weight: 700;
+  transform-origin: 0 0;
+  -webkit-mask: radial-gradient(circle 8px at 100% 50%, transparent 98%, #000);
+  mask: radial-gradient(circle 8px at 100% 50%, transparent 98%, #000);
+  animation: ticketFlap 4.2s ease-in-out infinite;
+}
+
+/* Ligne de perforation entre le corps et le talon. */
+.ticket2026Stub::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 4px;
+  background: radial-gradient(circle 2px, rgba(255, 255, 255, 0.75) 98%, transparent) 0 3px / 4px 9px repeat-y;
+}
+
+.ticket2026Shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ticket2026Shine::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  width: 26%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(-160%) skewX(-12deg);
+  animation: ticketShine 5.5s ease-in-out 1.2s infinite;
+}
+
+.ticket2026Done {
+  --ticket: #3340ff;
+  animation: none;
+}
+
+/* Bord déchiré le long des perforations. */
+.ticket2026Done .ticket2026Main::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -1px;
+  bottom: 0;
+  width: 3px;
+  background: repeating-linear-gradient(transparent 0 3px, rgba(255, 255, 255, 0.6) 3px 6px);
+}
+
+.ticket2026Done .ticket2026Stub {
+  animation: ticketSwing 3.4s ease-in-out infinite;
+}
+
+.ticket2026:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+@keyframes ticketWave {
+  0%, 100% { transform: translateY(0) rotate(-0.8deg) skewY(0); }
+  25% { transform: translateY(-2px) rotate(0.4deg) skewY(0.6deg); }
+  50% { transform: translateY(-1px) rotate(1deg) skewY(0); }
+  75% { transform: translateY(-3px) rotate(-0.2deg) skewY(-0.6deg); }
+}
+
+@keyframes ticketFlap {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(2.5deg); }
+  65% { transform: rotate(-1.5deg); }
+}
+
+@keyframes ticketShine {
+  0% { transform: translateX(-160%) skewX(-12deg); }
+  35%, 100% { transform: translateX(520%) skewX(-12deg); }
+}
+
+@keyframes ticketSwing {
+  0%, 100% { transform: translate(1px, 2px) rotate(22deg); }
+  50% { transform: translate(1px, 2px) rotate(16deg); }
+}
+
+@media (max-width: 640px) {
+  .topBar {
+    min-height: 66px;
+    gap: 10px;
+  }
+
+  .diversShell > .topBar,
+  .legalShell > .topBar,
+  .listShell > .topBar,
+  .fgPage > .topBar {
+    width: calc(100vw - 28px);
+  }
+
+  .topBar .brandLockup {
+    gap: 6px;
+  }
+
+  .topBar .brandLockup img {
+    height: 19px;
+  }
+
+  .topBar .brandLockup span {
+    font-size: 1rem;
+  }
+
+  .pageHead {
+    margin: 10px 0 20px;
+  }
+
+  .pageHead h1 {
+    font-size: 2.25rem;
+  }
+
+  .pageHeadSub {
+    font-size: 0.82rem;
+  }
+
+  .pageHeadActions {
+    width: 100%;
+  }
+
+  .ticket2026 {
+    height: 56px;
+  }
+
+  .ticket2026Main {
+    padding: 7px 10px 7px 15px;
+    -webkit-mask: radial-gradient(circle 6px at 0 50%, transparent 98%, #000);
+    mask: radial-gradient(circle 6px at 0 50%, transparent 98%, #000);
+  }
+
+  .ticket2026Title {
+    font-size: 21px;
+  }
+
+  .ticket2026 small {
+    margin-top: 3px;
+    font-size: 10.5px;
+  }
+
+  .ticket2026Stub {
+    width: 36px;
+    font-size: 15px;
+    -webkit-mask: radial-gradient(circle 6px at 100% 50%, transparent 98%, #000);
+    mask: radial-gradient(circle 6px at 100% 50%, transparent 98%, #000);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket2026,
+  .ticket2026Stub,
+  .ticket2026Shine::after {
+    animation: none;
+  }
+
+  .ticket2026Done .ticket2026Stub {
+    animation: none;
+    transform: translate(1px, 2px) rotate(22deg);
+  }
 }

@@ -17,7 +17,7 @@ import SeverityGauge from "./SeverityGauge";
 import WorldMap from "./WorldMap";
 import { useVisualTheme } from "./VisualThemeProvider";
 import type { Badge } from "../lib/badgeSelection";
-import BrandLockup from "./BrandLockup";
+import SiteHeader, { PageHead } from "./SiteHeader";
 
 export type Card = {
   id: string;
@@ -175,13 +175,18 @@ function formatPercent(value: number) {
   return `${Math.round(value * 100)}%`;
 }
 
+// « 17 décembre » à l'heure de Paris.
+const frenchDay = (iso: string) => new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "Europe/Paris" });
+
 export default function ProfileView({
   profile,
   badges = [],
   runtimeStats = null,
   avatarColor = null,
+  generatedAt = null,
 }: {
   profile: DisplayProfile;
+  generatedAt?: string | null;
   badges?: Badge[];
   avatarColor?: AvatarColor | null;
   runtimeStats?: RuntimeStats | null;
@@ -219,10 +224,17 @@ export default function ProfileView({
 
   return (
     <main className="pageShell">
-      <div className="pageThemeLabel">{theme.label}</div>
-      <header className="siteHeader">
-        <BrandLockup />
-      </header>
+      <SiteHeader />
+      <PageHead
+        title="Mon Wrapped"
+        sub={
+          <>
+            @{hero.username} · tes <b>{detectedFilmsCount} derniers films</b>
+            {generatedAt ? ` · mis à jour le ${frenchDay(generatedAt)}` : null}
+          </>
+        }
+        actions={<span className="pageHeadTheme">Ambiance : {theme.label}</span>}
+      />
 
       <section className="headerBand" aria-label="Profil" data-track="profil">
         <ProfileBadgesHeader username={hero.username} letterboxdUrl={letterboxdProfileUrl} badges={badges} avatarColor={avatarColor} />

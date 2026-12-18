@@ -6,7 +6,7 @@ import { useVisualTheme } from "../components/VisualThemeProvider";
 import { ApiError, postProfile } from "../lib/apiClient";
 import { USERNAME_PATTERN } from "../lib/username";
 import UpdateNote from "../components/UpdateNote";
-import BrandLockup from "../components/BrandLockup";
+import SiteHeader from "../components/SiteHeader";
 import { rememberMyPseudo } from "../lib/myPseudo";
 
 function cleanUsername(value: string) {
@@ -67,7 +67,7 @@ export default function Home() {
   return (
     <main className="homeShell">
       <div className="homeThemeLabel">{theme.label}</div>
-      <BrandLockup />
+      <SiteHeader />
       <section className="homePanel" aria-labelledby="home-title">
         <div className="homeCopy">
           <h1 id="home-title">Bonjour :)</h1>

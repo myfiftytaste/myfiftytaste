@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import BrandLockup from "../../components/BrandLockup";
+import SiteHeader from "../../components/SiteHeader";
 
 // Fidèle à feedback-et-note-maj-mockup.html, bloc 3 uniquement (le formulaire
 // — les blocs 1/2, note de mise à jour froissée/dépliée, sont un chantier
@@ -111,9 +111,7 @@ export default function FeedbackPage() {
 
   return (
     <main className="feedback-shell pageShell">
-      <header className="siteHeader">
-        <BrandLockup />
-      </header>
+      <SiteHeader />
 
       <section className="feedbackMasthead">
         <p className="hofEyebrow">Feedback</p>

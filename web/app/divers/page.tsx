@@ -1,5 +1,5 @@
 import Link from "next/link";
-import BrandLockup from "../../components/BrandLockup";
+import SiteHeader, { PageHead } from "../../components/SiteHeader";
 import InstallAppRow from "../../components/InstallAppRow";
 import UpdateNote from "../../components/UpdateNote";
 import { AMBIANCES_OPEN } from "../../lib/ambiance";
@@ -61,10 +61,8 @@ function RowContent({ row }: { row: Row }) {
 export default function DiversPage() {
   return (
     <main className="pageShell diversShell">
-      <header className="siteHeader">
-        <BrandLockup />
-      </header>
-      <h1 className="diversTitle">Divers</h1>
+      <SiteHeader />
+      <PageHead title="Divers" />
       {groups.map((group) => (
         <section key={group.title} className="diversGroup" aria-label={group.title}>
           <h2>{group.title}</h2>
