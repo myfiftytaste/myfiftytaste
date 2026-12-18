@@ -153,7 +153,8 @@ export function validEntry(e: unknown): e is JournalEntry {
 /** Film du journal (member_diary.film), même forme que les entrées du RSS (scripts/build_user_wrapped.py, fetch_rss).
  * Slug synthétique : « tmdb-<id> » ou « lbx-<code boxd.it> » (lib/usePinned.ts, letterboxdFilmUrl), jamais deviné. */
 export function diaryFilm(e: JournalEntry) {
-  const stars = e.r ? " - " + "★".repeat(Math.floor(e.r)) + (e.r % 1 ? "½" : "") : "";
+  // Coupé dans une chaîne fixe : jamais plus de 5 étoiles, même si la note n'avait pas été validée (CodeQL).
+  const stars = e.r ? " - " + "★★★★★".slice(0, Math.floor(e.r)) + (e.r % 1 ? "½" : "") : "";
   const at = `${e.d}T12:00:00+00:00`; // l'export n'a ni heure ni fuseau : midi UTC garde le bon jour partout
   return {
     source: "export",
