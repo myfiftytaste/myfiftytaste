@@ -66,7 +66,7 @@ export default function Home() {
 
   return (
     <main className="homeShell">
-      <div className="homeThemeLabel">{theme.label}</div>
+      <div className="homeThemeLabel">Ambiance : {theme.label}</div>
       <SiteHeader />
       <section className="homePanel" aria-labelledby="home-title">
         <div className="homeCopy">

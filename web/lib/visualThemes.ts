@@ -1,7 +1,7 @@
 import fondDuMoment from "./fond-du-moment.json";
 
 export type VisualTheme = {
-  id: "hanabi" | "grande-bellezza" | "akira" | "midsommar" | "lalaland";
+  id: "hanabi" | "grande-bellezza" | "akira" | "midsommar" | "lalaland" | "dune";
   // Fond réservé au calendrier ci-dessous : jamais tiré au hasard.
   scheduledOnly?: boolean;
   label: string;
@@ -88,6 +88,24 @@ export const visualThemes: VisualTheme[] = [
     surfaceTint: "rgba(18, 15, 38, 0.74)",
     borderTint: "rgba(240, 194, 79, 0.30)",
     glow: "rgba(154, 139, 208, 0.12)",
+    scheduledOnly: true
+  },
+  {
+    // Image originale (désert au crépuscule) : le film n'est qu'une référence d'ambiance.
+    id: "dune",
+    label: "inspirée de Dune, 2026",
+    background: "/branding/bg-dune-v1.jpg",
+    // Le marcheur est à droite (78 %) : ce point reste à l'écran quand le téléphone recadre l'image.
+    backgroundPosition: "78% top",
+    backgroundOverlay:
+      // Image plus sombre que les autres : voile allégé pour que les dunes restent visibles.
+      "linear-gradient(180deg, rgba(10, 13, 24, 0) 0%, rgba(10, 13, 24, 0.3) 62%, rgba(10, 13, 24, 0.78) 100%)",
+    accent: "#D9A86C",
+    accentSoft: "#8C9CC0",
+    accentMuted: "#A9845A",
+    surfaceTint: "rgba(14, 17, 30, 0.74)",
+    borderTint: "rgba(217, 168, 108, 0.30)",
+    glow: "rgba(140, 156, 192, 0.11)",
     scheduledOnly: true
   }
 ];
