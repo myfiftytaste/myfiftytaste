@@ -4446,11 +4446,11 @@ h1 {
 
 /* Ambiance du fond (18/12/2026) : petite ligne verticale, lue de bas en haut, contre le bord droit de l'écran,
    dans la marge de la page (14 px sur téléphone, 28 px sur ordinateur) : elle ne recouvre jamais le contenu.
-   Calée juste au-dessus de la barre d'onglets. */
+   Toujours partie du plus bas possible : bas de l'écran, ou juste au-dessus de la barre d'onglets du téléphone. */
 .themeCredit {
   position: fixed;
   right: 2px;
-  bottom: calc(86px + env(safe-area-inset-bottom));
+  bottom: calc(14px + env(safe-area-inset-bottom));
   z-index: 40;
   margin: 0;
   writing-mode: vertical-rl;
@@ -4461,6 +4461,10 @@ h1 {
   line-height: 1.2;
   white-space: nowrap;
   pointer-events: none;
+}
+
+.themeCredit:has(+ .navBar) {
+  bottom: calc(86px + env(safe-area-inset-bottom));
 }
 
 @media (min-width: 900px) {
@@ -4484,7 +4488,8 @@ h1 {
     font-size: 13px;
   }
 
-  .themeCredit {
+  .themeCredit,
+  .themeCredit:has(+ .navBar) {
     right: 8px;
     bottom: 24px;
     font-size: 10.5px;
