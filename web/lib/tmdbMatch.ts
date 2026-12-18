@@ -60,9 +60,15 @@ function verify(c: TmdbCandidate, title: string, year: number) {
 }
 
 async function getJson(url: string, key: string) {
-  const res = await fetch(`${url}${url.includes("?") ? "&" : "?"}api_key=${key}`, { cache: "no-store" });
-  if (!res.ok) throw new Error(`TMDB ${res.status}`);
-  return res.json();
+  // TMDB limite le débit (429) : plusieurs wrapped en même temps le déclenchent. Trois nouveaux essais espacés,
+  // sinon le film manquerait sans bruit au wrapped.
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(`${url}${url.includes("?") ? "&" : "?"}api_key=${key}`, { cache: "no-store" });
+    if (res.ok) return res.json();
+    if (attempt >= 3 || (res.status !== 429 && res.status < 500)) throw new Error(`TMDB ${res.status}`);
+    const wait = Math.min(Number(res.headers.get("retry-after")) || 0, 5) * 1000 || 600 * 2 ** attempt;
+    await new Promise((resolve) => setTimeout(resolve, wait + Math.random() * 300));
+  }
 }
 
 async function candidates(title: string, year: number, key: string): Promise<TmdbCandidate[]> {
@@ -116,7 +122,7 @@ export async function filmMeta(id: number, key: string): Promise<FilmMeta> {
 export async function rssTmdbIds(username: string): Promise<Map<string, number>> {
   const ids = new Map<string, number>();
   try {
-    const res = await fetch(`https://letterboxd.com/${username}/rss/`, { cache: "no-store" });
+    const res = await fetch(`https://letterboxd.com/${username}/rss/`, { cache: "no-store", signal: AbortSignal.timeout(4000) }); // raccourci : jamais plus de 4 s
     if (!res.ok) return ids;
     const xml = await res.text();
     const tag = (item: string, name: string) => new RegExp(`<${name}>([^<]*)</${name}>`).exec(item)?.[1];

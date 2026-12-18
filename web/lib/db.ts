@@ -52,6 +52,8 @@ export function getPool(): Pool {
 // personnes (box, réseau d'entreprise) : garder la limite large plutôt que
 // stricte, et un message qui ne fait pas peser la faute sur l'utilisateur.
 export const RATE_LIMIT_MAX_REQUESTS = 5;
+// Wrapped 2026 : une même IP peut être partagée (wifi d'école, 4G des opérateurs) ; un passage fait un appel par route.
+export const WRAPPED_RATE_LIMIT = 15;
 export const RATE_LIMIT_WINDOW_MINUTES = 10;
 export const RATE_LIMIT_MESSAGE =
   "Tu n'es pas le seul cowboy en ville. Trop de profils lancés depuis ta connexion : patiente quelques minutes.";
@@ -66,7 +68,7 @@ export function clientIp(request: NextRequest): string {
 
 /** Incrémente le compteur de la fenêtre courante pour cette IP (la remet à 1 si la
  * fenêtre précédente est expirée) et renvoie true si la requête reste sous la limite. */
-export async function withinRateLimit(pool: Pool, ip: string): Promise<boolean> {
+export async function withinRateLimit(pool: Pool, ip: string, max = RATE_LIMIT_MAX_REQUESTS): Promise<boolean> {
   // Empreinte plutôt qu'IP en clair (RGPD). Salée avec DATABASE_URL, secret déjà
   // présent côté serveur : sans sel, les ~4 milliards d'IPv4 se retrouveraient
   // par force brute. Les fenêtres de plus d'un jour sont purgées au passage.
@@ -88,5 +90,5 @@ export async function withinRateLimit(pool: Pool, ip: string): Promise<boolean> 
     [key, RATE_LIMIT_WINDOW_MINUTES],
   );
   const count = result.rows[0]?.request_count ?? 0;
-  return count <= RATE_LIMIT_MAX_REQUESTS;
+  return count <= max;
 }

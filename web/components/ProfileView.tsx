@@ -233,8 +233,14 @@ export default function ProfileView({
             {generatedAt ? ` · mis à jour le ${frenchDay(generatedAt)}` : null}
           </>
         }
-        actions={<span className="pageHeadTheme">Ambiance : {theme.label}</span>}
+        kicker={`Ambiance : ${theme.label}`}
       />
+      {detectedFilmsCount < 50 ? (
+        <p className="pageHeadNote">
+          Ton profil ne compte que {detectedFilmsCount} films : Letterboxd n&apos;en montre plus que 10 à la fois.{" "}
+          <Link href="/2026">Dépose ton export Letterboxd</Link> pour qu&apos;il en compte jusqu&apos;à 50.
+        </p>
+      ) : null}
 
       <section className="headerBand" aria-label="Profil" data-track="profil">
         <ProfileBadgesHeader username={hero.username} letterboxdUrl={letterboxdProfileUrl} badges={badges} avatarColor={avatarColor} />

@@ -6901,6 +6901,26 @@ h1 {
   font-weight: 600;
 }
 
+/* Note sous la ligne de titre : un filet à gauche, aligné sur le contenu. */
+.pageHead:has(+ .pageHeadNote) {
+  margin-bottom: 14px;
+}
+
+.pageHeadNote {
+  max-width: 68ch;
+  margin: 0 0 26px;
+  padding: 1px 0 1px 12px;
+  border-left: 2px solid var(--theme-accent);
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.pageHeadNote a {
+  color: var(--theme-accent);
+  font-weight: 600;
+}
+
 .pageHeadActions {
   display: flex;
   align-items: center;
@@ -6909,6 +6929,7 @@ h1 {
 }
 
 .pageHeadTheme {
+  margin: 0 0 10px;
   color: rgba(255, 248, 229, 0.66);
   font-size: 0.7rem;
   font-weight: 600;
