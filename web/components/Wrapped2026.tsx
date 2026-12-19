@@ -74,8 +74,17 @@ export default function Wrapped2026({ vs }: { vs?: { id: string; user: string } 
           .then((r) => (r.ok ? r.json() : null)).catch(() => null);
         if (saved?.id) {
           wrapped.link = `${location.origin}/2026/${saved.id}`;
-          // Mémoire de ce navigateur : en revenant sur /2026, le guichet propose de revoir ce wrapped (90 jours).
-          try { localStorage.setItem("fifty_wrapped_2026", JSON.stringify({ path: `/2026/${saved.id}`, at: Date.now() })); } catch { /* navigation privée */ }
+          // Mémoire de ce navigateur : en revenant sur /2026, le guichet et le ticket bleu proposent de revoir ce wrapped
+          // (90 jours). Plusieurs dépôts : on garde le plus fourni en films de 2026 (un vieil export redéposé ne
+          // remplace pas un plus complet).
+          try {
+            const n = summary.diary.length;
+            const prev = JSON.parse(localStorage.getItem("fifty_wrapped_2026") ?? "null");
+            const prevAlive = prev && Date.now() - prev.at < 90 * 864e5;
+            if (!prevAlive || n >= (prev.n ?? 0)) {
+              localStorage.setItem("fifty_wrapped_2026", JSON.stringify({ path: `/2026/${saved.id}`, at: Date.now(), n }));
+            }
+          } catch { /* navigation privée */ }
         }
         link.current = saved?.id ? `/2026/${saved.id}` : null;
         // vs n'est pas enregistré : il ne sert qu'à afficher la comparaison.
