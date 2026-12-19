@@ -230,7 +230,8 @@ export default function ConfidentialitePage() {
               </td>
               <td data-label="Type">Stockage local du navigateur</td>
               <td data-label="À quoi il sert">
-                Retenir le lien de ton wrapped 2026, pour te proposer de le revoir quand tu reviens sur /2026.
+                Retenir le lien de ton wrapped 2026 (le plus complet si tu en as fait plusieurs) et son nombre de films,
+                pour te proposer de le revoir quand tu reviens sur /2026.
               </td>
               <td data-label="Durée">90 jours (ignoré au-delà)</td>
             </tr>
