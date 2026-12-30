@@ -8,7 +8,7 @@ export default function ConfidentialitePage() {
   return (
     <LegalPage
       title="Confidentialité et cookies"
-      updated="17 décembre 2026"
+      updated="30 décembre 2026"
       lede={
         <>
           <p>
@@ -66,11 +66,17 @@ export default function ConfidentialitePage() {
               </td>
               <td data-label="Pourquoi">
                 Afficher ton wrapped 2026 et le rouvrir par son lien, que seules les personnes à qui tu l&apos;envoies
-                peuvent ouvrir (il contient un code impossible à deviner).
+                peuvent ouvrir (il contient un code impossible à deviner). Mesurer l&apos;usage de la page, et calculer des
+                chiffres d&apos;ensemble (par exemple le nombre moyen de films vus) que Fifty peut publier, y compris sur les
+                réseaux sociaux : <strong>jamais un pseudo ni les résultats d&apos;une personne</strong>.
               </td>
-              <td data-label="Base légale">Intérêt légitime : fournir le service que tu demandes en déposant ton export.</td>
+              <td data-label="Base légale">
+                Intérêt légitime : fournir le service que tu demandes en déposant ton export, suivre l&apos;usage de la page
+                et faire connaître Fifty avec des chiffres d&apos;ensemble.
+              </td>
               <td data-label="Conservation">
-                <strong>90 jours</strong> après le dépôt, puis effacement automatique. Les films retrouvés sur TMDB sont
+                <strong>90 jours</strong> après le dépôt, puis effacement automatique. Les chiffres d&apos;ensemble, qui ne
+                désignent personne, sont gardés au-delà. Les films retrouvés sur TMDB sont
                 gardés dans un cache commun qui ne contient rien de personnel (titre, année, données du film).
               </td>
             </tr>
