@@ -11,7 +11,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from statistics import mean, median
 
-from diary_identity import same_film
+from diary_identity import normalize, same_film
 from typing import Any, Dict, List, Optional, Tuple
 
 import feedparser
@@ -586,6 +586,25 @@ def load_megabank_index() -> Tuple[Dict[str, Dict], Dict[str, Dict]]:
     return by_slug, by_title
 
 
+def megabank_from_export(it: Dict[str, Any], directors: List[str], by_film: Dict[str, List[Dict]]) -> Optional[Dict]:
+    """Fiche Megabank d'un film venu de l'export, dont le slug est synthétique (« tmdb-… », « lbx-… »).
+
+    Même titre et même cinéaste (d'après TMDB) : un remake homonyme n'est jamais confondu. Si la même personne
+    a signé deux films du même titre (Funny Games), l'année à la fin du slug Letterboxd départage."""
+    names = {normalize(d) for d in directors}
+    year = str(it.get("year") or "")
+    unsuffixed = None
+    for record in by_film.get(normalize(it.get("film_title") or it.get("title")), []):
+        if not names & {normalize(d) for d in record.get("directors") or [] if isinstance(d, str)}:
+            continue
+        suffix = re.search(r"-((?:18|19|20)\d\d)$", record["letterboxd_slug"])
+        if not suffix:
+            unsuffixed = record
+        elif suffix.group(1) == year:
+            return record
+    return unsuffixed
+
+
 def load_aliases() -> Dict[str, str]:
     if ALIASES_JSON.exists():
         try:
@@ -704,9 +723,13 @@ def build_user_profile(username: str) -> Dict:
 
     # Load aliases
     aliases = load_aliases()
+    by_film = defaultdict(list)
+    for record in by_slug.values():
+        by_film[normalize(str(record.get("title") or ""))].append(record)
     supplemental = load_supplemental_metadata()
     supplemental_overrides = load_supplemental_overrides()
     releves = json.loads(MEGABANK_RELEVES_JSON.read_text(encoding="utf-8")) if MEGABANK_RELEVES_JSON.exists() else {}
+    releves_by_tmdb = {str(v["tmdb_id"]): v for v in releves.values() if v.get("tmdb_id")}
     tmdb_review_candidates = load_tmdb_review_candidates(username)
     tmdb_details_cache = load_tmdb_details_cache()
 
@@ -736,6 +759,14 @@ def build_user_profile(username: str) -> Dict:
         lookup_slug = aliases.get(slug, slug)
         matched = by_slug.get(lookup_slug)
         match_type = "slug"
+        if not matched and slug.startswith(("tmdb-", "lbx-")):
+            # Les cinéastes viennent de l'étape TMDB : le film est retrouvé au second passage (étape 4).
+            sup = supplemental.get(slug) or {}
+            confirmed = sup if sup.get("status") == "confirmed" and not sup.get("needs_manual_review") else {}
+            directors = confirmed.get("directors") or tmdb_directors(
+                tmdb_details_cache.get(str(it.get("rss_tmdb_id") or confirmed.get("tmdb_id")))
+            )
+            matched = megabank_from_export(it, directors, by_film)
         if not matched:
             # fallback by normalized title
             norm = normalize_title(it["rss_title"])
@@ -771,6 +802,7 @@ def build_user_profile(username: str) -> Dict:
         if matched:
             megabank_social_count += 1
             entry.update({"matched": True, "source": "megabank", "has_social_stats": True, "has_metadata": True})
+            entry["megabank_slug"] = matched.get("letterboxd_slug")
             # copy requested fields
             for k in [
                 "title",
@@ -981,7 +1013,7 @@ def build_user_profile(username: str) -> Dict:
             ]
         else:
             normalized_directors = []
-        releve = releves.get(slug) or releves.get(lookup_slug)
+        releve = releves.get(slug) or releves.get(lookup_slug) or releves_by_tmdb.get(str(it.get("rss_tmdb_id")))
         if releve and safe_float(entry.get("average_rating")) is None:
             entry["average_rating"] = releve["average_rating"]
             entry["total_ratings"] = releve.get("total_ratings")
