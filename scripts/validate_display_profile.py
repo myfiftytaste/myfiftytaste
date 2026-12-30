@@ -293,6 +293,10 @@ def validate(username: str) -> list[str]:
             optional_keys = {"best_rated", "worst_rated"}
         elif isinstance(highlights.get("best_rated"), dict):
             optional_keys = {"worst_rated"}
+        # Aucun film avec un nombre de vues Letterboxd (petit profil de sorties récentes, 30/12/2026) : ni « plus
+        # niche » ni « plus mainstream ». Les deux vont ensemble ; une seule case vide reste une erreur.
+        if highlights.get("most_niche") is None and highlights.get("most_mainstream") is None:
+            optional_keys |= {"most_niche", "most_mainstream"}
         for key in FILM_HIGHLIGHT_KEYS:
             value = highlights.get(key)
             if value is None and key in optional_keys:

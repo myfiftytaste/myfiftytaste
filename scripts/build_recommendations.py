@@ -953,7 +953,8 @@ def build_recommendations(username: str) -> tuple[Path, Path]:
     wrapped = json.loads(wrapped_path.read_text(encoding="utf-8"))
     metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
     films = wrapped.get("films") or []
-    seen_slugs = {film.get("letterboxd_slug") for film in films if film.get("letterboxd_slug")}
+    # megabank_slug : vrai slug d'un film venu de l'export (slug synthétique), pour ne pas recommander un film déjà vu.
+    seen_slugs = {film[key] for film in films for key in ("letterboxd_slug", "megabank_slug") if film.get(key)}
     context = build_profile_context(wrapped, metrics)
     out_json = OUTPUT_DIR / f"{username}_recommendations.json"
     out_md = OUTPUT_DIR / f"{username}_recommendations_report.md"
