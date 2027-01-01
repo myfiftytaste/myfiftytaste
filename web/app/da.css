@@ -175,6 +175,7 @@ button:disabled {
 
 .pageHeadLong h1 {
   font-size: min(54px, 13.4vw);
+  line-height: 0.98;
 }
 
 .pageHeadSub {
@@ -302,8 +303,18 @@ button:disabled {
     font-size: clamp(96px, 11vw, 160px);
   }
 
+  .pageHeadLong {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
   .pageHeadLong h1 {
     font-size: 84px;
+  }
+
+  .pageHeadLong .pageHeadActions {
+    max-width: none;
   }
 
   .page-wrapped h1,
@@ -1869,15 +1880,34 @@ a.pinMore {
   margin: -10px 0 30px !important;
 }
 
+/* Saisons voisines : de vrais boutons, détachés de la ligne « me retirer ». */
 .hofSeasonNav {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 20px;
-  font-weight: 700;
+  gap: 10px;
 }
 
-.hofChoiceLine {
-  margin-top: 6px !important;
+.hofSeasonNav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 4px;
+  background: var(--chip-b);
+  color: var(--chip-f);
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .hofSeasonNav a:hover {
+    text-decoration: underline;
+  }
+}
+
+.hofSeasonNav + .hofChoiceLine {
+  margin-top: 22px !important;
 }
 
 .hofChoiceLine button {
