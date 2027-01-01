@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getPool } from "../../../lib/db";
 import {
-  bonusUnlocked,
   CAP_SECONDS,
   elapsedSeconds,
   getPlay,
@@ -29,7 +28,7 @@ function me(request: NextRequest) {
 }
 
 /** Ce que le navigateur a le droit de savoir d'une affiche, selon l'état de la partie. */
-function publicRound(round: Round, play: Play | null, locked: boolean) {
+function publicRound(round: Round, play: Play | null) {
   const finished = Boolean(play?.outcome);
   return {
     id: round.id,
@@ -37,7 +36,6 @@ function publicRound(round: Round, play: Play | null, locked: boolean) {
     opens_on: round.opens_on,
     closes_on: round.closes_on,
     month: round.month,
-    locked,
     play: play
       ? {
           mode: play.mode,
@@ -69,8 +67,7 @@ export async function GET(request: NextRequest) {
   const payload = await Promise.all(
     rounds.map(async (round) => {
       const play = username ? await getPlay(round.id, username) : null;
-      const locked = round.kind === "bonus" && !(username && (play || (await bonusUnlocked(round.month, username))));
-      return { ...publicRound(round, play, locked), leaderboard: round.kind === "week" ? await leaderboard(round.id) : [] };
+      return { ...publicRound(round, play), leaderboard: round.kind === "week" ? await leaderboard(round.id) : [] };
     }),
   );
   return NextResponse.json({ username, rounds: payload, reveal: REVEAL_SECONDS, cap: CAP_SECONDS });
@@ -79,7 +76,7 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const username = me(request);
   if (!username) {
-    return NextResponse.json({ error: "Lance d'abord ton wrapped depuis ce navigateur pour jouer." }, { status: 403 });
+    return NextResponse.json({ error: "Donne d'abord ton pseudo Letterboxd pour jouer." }, { status: 403 });
   }
   let body: { action?: string; roundId?: number; mode?: string; guess?: string };
   try {
@@ -94,20 +91,17 @@ export async function POST(request: NextRequest) {
 
   if (body.action === "start") {
     const mode: Mode = body.mode === "zen" ? "zen" : "compet";
-    if (round.kind === "bonus" && !(await bonusUnlocked(round.month, username))) {
-      return NextResponse.json({ error: "Le bonus s'ouvre quand tu as joué toutes les semaines du mois." }, { status: 403 });
-    }
     // Une seule partie par affiche : relancer reprend la même, chrono compris.
     await getPool().query(
       "INSERT INTO game_play (round_id, username, mode) VALUES ($1, $2, $3) ON CONFLICT (round_id, username) DO NOTHING",
       [round.id, username, mode],
     );
-    return NextResponse.json(publicRound(round, await getPlay(round.id, username), false));
+    return NextResponse.json(publicRound(round, await getPlay(round.id, username)));
   }
 
   const play = await getPlay(round.id, username);
   if (!play) return NextResponse.json({ error: "Partie non lancée." }, { status: 409 });
-  if (play.outcome) return NextResponse.json(publicRound(round, play, false));
+  if (play.outcome) return NextResponse.json(publicRound(round, play));
   const compet = play.mode === "compet";
   const now = elapsedSeconds(play);
 
@@ -126,10 +120,10 @@ export async function POST(request: NextRequest) {
       );
       if (compet && now + play.penalty + added >= CAP_SECONDS) await finish(round.id, username, "time", CAP_SECONDS);
       const updated = await getPlay(round.id, username);
-      return NextResponse.json({ ...publicRound(round, updated, false), wrongGuess: true, added });
+      return NextResponse.json({ ...publicRound(round, updated), wrongGuess: true, added });
     }
   } else {
     return NextResponse.json({ error: "Action inconnue." }, { status: 400 });
   }
-  return NextResponse.json(publicRound(round, await getPlay(round.id, username), false));
+  return NextResponse.json(publicRound(round, await getPlay(round.id, username)));
 }

@@ -124,7 +124,7 @@ export default function ConfidentialitePage() {
               <td data-label="Données">
                 Hall of Fame : un instantané des indicateurs du profil est figé au premier calcul de chaque semaine ; le
                 classement du mois retient le dernier. Depuis janvier 2027, <strong>saisir ton pseudo sur l&apos;accueil
-                fait entrer ton profil dans la saison du mois</strong> : ton pseudo, ton rang et le chiffre qui te
+                ou dans FiftyGuess, puis ouvrir ton wrapped, fait entrer ton profil dans la saison du mois</strong> : ton pseudo, ton rang et le chiffre qui te
                 classe peuvent y apparaître, ainsi que dans tes pins. Les saisons précédentes ne montrent que les
                 personnes qui avaient choisi « Je veux ma place ».
               </td>
@@ -139,10 +139,10 @@ export default function ConfidentialitePage() {
             </tr>
             <tr>
               <td data-label="Données">
-                FiftyGuess : tes parties (pseudo, mode, temps, nombre d&apos;erreurs). En mode compétitif, ton pseudo
+                FiftyGuess : tes parties (pseudo, mode, temps, nombre d&apos;erreurs). Avec chrono, ton pseudo
                 et ton temps apparaissent dans le classement de la semaine.
               </td>
-              <td data-label="Pourquoi">Faire tourner le jeu, classement de la semaine et badges.</td>
+              <td data-label="Pourquoi">Faire tourner le jeu, classement de la semaine et pins.</td>
               <td data-label="Base légale">Exécution du service que tu demandes en lançant une partie.</td>
               <td data-label="Conservation">
                 <strong>24 mois</strong>.
@@ -229,7 +229,7 @@ export default function ConfidentialitePage() {
                 <code>fifty_pseudo</code>
               </td>
               <td data-label="Type">Cookie</td>
-              <td data-label="À quoi il sert">Retenir le pseudo saisi sur l&apos;accueil, pour l&apos;onglet « Mon Wrapped » et la saison du Hall of Fame.</td>
+              <td data-label="À quoi il sert">Retenir le pseudo saisi sur l&apos;accueil ou dans FiftyGuess, pour l&apos;onglet « Mon Wrapped » et la saison du Hall of Fame.</td>
               <td data-label="Durée">1 an</td>
             </tr>
             <tr>
