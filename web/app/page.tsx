@@ -131,6 +131,7 @@ export default function Home() {
           </div>
           <small id="username-hint">{error ??
               "Mets juste ton pseudo : pas besoin du «\u00a0@\u00a0» ni de majuscule\u00a0!"}</small>
+          <small>Ton pseudo apparaîtra dans le Hall of Fame du mois. Tu peux t&apos;en retirer quand tu veux.</small>
         </form>
       </section>
       <Seats />

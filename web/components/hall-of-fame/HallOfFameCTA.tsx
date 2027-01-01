@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { OptInStatus } from "../../lib/hallOfFame";
 
+// Depuis le 01/01/2027, on y entre tout seul en lançant son wrapped (app/api/hall-of-fame/join) ; la carte ne sert
+// plus qu'à qui arrive ici sans l'avoir fait, et un retrait vaut pour les saisons suivantes.
 // Choix de participer au Hall of Fame, déplacé du bas du wrapped vers l'onglet Hall of Fame
 // (maquette du 26/10/2026) : carte centrée tant que rien n'est décidé, puis une petite ligne
 // en haut à droite pour changer d'avis. Après un choix, la page est recalculée côté serveur
@@ -48,7 +50,7 @@ export default function HallOfFameCTA({
   if (status === "in" || status === "out") {
     return (
       <p className="hofChoiceLine">
-        {status === "in" ? "Tu figures dans la saison, " : "Tu n’y figures pas ce mois-ci. "}
+        {status === "in" ? "Tu figures dans la saison, " : "Tu n’y figures pas. "}
         <button type="button" onClick={() => choose(status !== "in")} disabled={pending}>
           {status === "in" ? "me retirer" : "Je veux ma place"}
         </button>
@@ -80,7 +82,7 @@ export default function HallOfFameCTA({
         ) : (
           <>
             <h2 className="hofCtaTitle">Ta place dans le Hall of Fame du mois&nbsp;?</h2>
-            <p className="hofLede">Génère ton wrapped de ce mois-ci pour pouvoir rejoindre la saison.</p>
+            <p className="hofLede">Lance ton wrapped ce mois-ci et tu entres dans la saison. Tu peux t&apos;en retirer quand tu veux.</p>
             <div className="hofCtaActions">
               <Link className="hofBtn hofBtnPrimary" href={wrappedPseudo ? `/profile/${encodeURIComponent(wrappedPseudo)}` : "/"}>
                 Mon wrapped
