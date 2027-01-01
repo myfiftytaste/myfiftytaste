@@ -1,0 +1,728 @@
+/* Couleurs des trois thèmes (maquettes validées le 01/01/2027). Chaque bloc de page pose ses propres couleurs :
+   --b fond, --f texte, --t titre, --a accent, --z second accent. Le reste de la feuille est dans da.css. */
+
+[data-ambiance="minuit"] {
+  --strip: #0b0a09;
+  --film: #3a342f;
+  --film-back: #1f1b18;
+  --btn-b: #fff6d8;
+  --btn-f: #14110f;
+  --map0: #37312c;
+  --map1: #8f7325;
+  --map2: #c9a02e;
+  --map3: #ffd23f;
+  --map-on: #ff6a57;
+  --lb: #00e054;
+  --seat: #f2412c;
+  --seat-on: #8c2117;
+  --u0: #f2412c;
+  --v0: #14110f;
+  --u1: #ffd23f;
+  --v1: #14110f;
+  --u2: #ffd3e1;
+  --v2: #14110f;
+  --u3: #7f8aff;
+  --v3: #14110f;
+  --u4: #c4bfff;
+  --v4: #14110f;
+  --u5: #ff8f4a;
+  --v5: #14110f;
+  --u6: #fff6d8;
+  --v6: #14110f;
+  --u7: #1f9d6b;
+  --v7: #ffffff;
+  --px0: #ffd23f;
+  --py0: #14110f;
+  --pz0: #f2412c;
+  --px1: #ffd3e1;
+  --py1: #14110f;
+  --pz1: #3340ff;
+  --px2: #c4bfff;
+  --py2: #14110f;
+  --pz2: #1f9d6b;
+  --px3: #ff8f4a;
+  --py3: #14110f;
+  --pz3: #3340ff;
+  --px4: #1f9d6b;
+  --py4: #ffffff;
+  --pz4: #ffd23f;
+  --px5: #3340ff;
+  --py5: #ffffff;
+  --pz5: #ff8f4a;
+  --tick-b: #f2412c;
+  --tick-f: #14110f;
+  --tab-b: #211d1a;
+  --tab-f: #fff6d8;
+  --h2: #ffd23f;
+  --line: #5a524a;
+  --chip-b: #fff6d8;
+  --chip-f: #14110f;
+  --field-b: #211d1a;
+  --field-f: #fff6d8;
+  --field-line: #8a8077;
+  --box-b: #211d1a;
+  --box-f: #fff6d8;
+  --box-t: #ffd23f;
+  --wear: #211d1a;
+  --step1: #ffd23f;
+  --step2: #fff6d8;
+  --step3: #ff8f4a;
+  --step1-f: #14110f;
+  --step2-f: #14110f;
+  --step3-f: #14110f;
+  --room: #14110f;
+  --room-floor: #0a0908;
+  --screen: #fff6d8;
+  --screen-frame: #3a342f;
+  --screen-t: #f2412c;
+  --room-seat1: #a8281b;
+  --room-seat2: #6f180f;
+  --head1: #ff8000;
+  --head2: #00e054;
+  --head3: #40bcf4;
+  --go-b: #ffd23f;
+  --go-f: #14110f;
+  --load-b: #14110f;
+  --load-f: #fff6d8;
+  --ball1: #ff8000;
+  --ball2: #00e054;
+  --ball3: #40bcf4;
+  --burst: #ffd23f;
+  --soft: #211d1a;
+}
+
+[data-ambiance="minuit"] .tone-t {
+  --b: #211d1a;
+  --f: #fff6d8;
+  --t: #ff8f4a;
+  --a: #ff8f4a;
+  --z: #4a433d;
+}
+
+[data-ambiance="minuit"] .tone-a {
+  --b: #14110f;
+  --f: #fff6d8;
+  --t: #ff6a57;
+  --a: #ffd23f;
+  --z: #4a433d;
+}
+
+[data-ambiance="minuit"] .tone-s {
+  --b: #211d1a;
+  --f: #fff6d8;
+  --t: #ffd3e1;
+  --a: #ff6a57;
+  --z: #c4bfff;
+}
+
+[data-ambiance="minuit"] .tone-tr {
+  --b: #14110f;
+  --f: #fff6d8;
+  --t: #c4bfff;
+  --a: #c4bfff;
+  --z: #f2412c;
+}
+
+[data-ambiance="minuit"] .tone-g {
+  --b: #211d1a;
+  --f: #fff6d8;
+  --t: #ffd23f;
+  --a: #ffd23f;
+  --z: #fff6d8;
+}
+
+[data-ambiance="minuit"] .tone-p {
+  --b: #14110f;
+  --f: #fff6d8;
+  --t: #9fa8ff;
+  --a: #ff6a57;
+  --z: #fff6d8;
+}
+
+[data-ambiance="minuit"] .tone-r {
+  --b: #211d1a;
+  --f: #fff6d8;
+  --t: #ffd23f;
+  --a: #f2412c;
+  --z: #fff6d8;
+}
+
+[data-ambiance="minuit"] .tone-c {
+  --b: #14110f;
+  --f: #fff6d8;
+  --t: #ff8f4a;
+  --a: #3a342f;
+  --z: #14110f;
+}
+
+[data-ambiance="minuit"] .tone-f {
+  --b: #211d1a;
+  --f: #fff6d8;
+  --t: #ffd3e1;
+  --a: #ffd3e1;
+  --z: #4a433d;
+}
+
+[data-ambiance="minuit"] .tone-q {
+  --b: #14110f;
+  --f: #fff6d8;
+  --t: #ff8f4a;
+  --a: #ff8f4a;
+  --z: #6b6259;
+}
+
+[data-ambiance="minuit"] .page-wrapped {
+  --b: #14110f;
+  --f: #fff6d8;
+  --t: #ffd23f;
+  --a: #ffd23f;
+  --z: #f2412c;
+}
+
+[data-ambiance="minuit"] .page-liste {
+  --b: #14110f;
+  --f: #fff6d8;
+  --t: #c4bfff;
+}
+
+[data-ambiance="minuit"] .page-hof {
+  --b: #14110f;
+  --f: #fff6d8;
+  --t: #ff6a57;
+}
+
+[data-ambiance="minuit"] .page-jeu {
+  --b: #14110f;
+  --f: #fff6d8;
+  --t: #ffd23f;
+}
+
+[data-ambiance="minuit"] .page-divers {
+  --b: #14110f;
+  --f: #fff6d8;
+  --t: #ffd3e1;
+}
+
+[data-ambiance="minuit"] .page-pins {
+  --b: #14110f;
+  --f: #fff6d8;
+  --t: #ff8f4a;
+}
+
+[data-ambiance="minuit"] .navBar {
+  --on-b: #ffd23f;
+  --on-f: #14110f;
+}
+
+[data-ambiance="minuit"] .hofBlock:nth-child(odd) {
+  --b: #211d1a;
+  --f: #fff6d8;
+  --t: #ff6a57;
+}
+
+[data-ambiance="minuit"] .hofBlock:nth-child(even) {
+  --b: #14110f;
+  --f: #fff6d8;
+  --t: #ff6a57;
+}
+
+[data-ambiance="plein"] {
+  --strip: #14110f;
+  --film: #14110f;
+  --film-back: #3a342f;
+  --btn-b: #14110f;
+  --btn-f: #ffffff;
+  --map0: #a5d9b6;
+  --map1: #8e98ff;
+  --map2: #5a66ff;
+  --map3: #1f2bd6;
+  --map-on: #f2412c;
+  --lb: #00e054;
+  --seat: #f2412c;
+  --seat-on: #c22d20;
+  --u0: #f2412c;
+  --v0: #14110f;
+  --u1: #ffd23f;
+  --v1: #14110f;
+  --u2: #ffd3e1;
+  --v2: #14110f;
+  --u3: #3340ff;
+  --v3: #ffffff;
+  --u4: #c4bfff;
+  --v4: #14110f;
+  --u5: #ff8f4a;
+  --v5: #14110f;
+  --u6: #ffffff;
+  --v6: #14110f;
+  --u7: #1f9d6b;
+  --v7: #ffffff;
+  --px0: #ffd23f;
+  --py0: #14110f;
+  --pz0: #f2412c;
+  --px1: #ffd3e1;
+  --py1: #14110f;
+  --pz1: #3340ff;
+  --px2: #c4bfff;
+  --py2: #14110f;
+  --pz2: #1f9d6b;
+  --px3: #ff8f4a;
+  --py3: #14110f;
+  --pz3: #3340ff;
+  --px4: #1f9d6b;
+  --py4: #ffffff;
+  --pz4: #ffd23f;
+  --px5: #3340ff;
+  --py5: #ffffff;
+  --pz5: #ff8f4a;
+  --tick-b: #f2412c;
+  --tick-f: #14110f;
+  --tab-b: #14110f;
+  --tab-f: #ffffff;
+  --h2: #3340ff;
+  --line: #14110f;
+  --chip-b: #14110f;
+  --chip-f: #ffffff;
+  --field-b: #ffffff;
+  --field-f: #14110f;
+  --field-line: #14110f;
+  --box-b: #14110f;
+  --box-f: #ffffff;
+  --box-t: #ffd23f;
+  --wear: #3340ff;
+  --step1: #ffd23f;
+  --step2: #ffffff;
+  --step3: #ff8f4a;
+  --step1-f: #14110f;
+  --step2-f: #14110f;
+  --step3-f: #14110f;
+  --room: #3340ff;
+  --room-floor: #232eda;
+  --screen: #ffffff;
+  --screen-frame: #14110f;
+  --screen-t: #3340ff;
+  --room-seat1: #f2412c;
+  --room-seat2: #c22d20;
+  --head1: #ff8000;
+  --head2: #00e054;
+  --head3: #40bcf4;
+  --go-b: #ffd23f;
+  --go-f: #14110f;
+  --load-b: #ffd23f;
+  --load-f: #14110f;
+  --ball1: #ff8000;
+  --ball2: #00e054;
+  --ball3: #40bcf4;
+  --burst: #3340ff;
+  --soft: #ffffff;
+}
+
+[data-ambiance="plein"] .tone-t {
+  --b: #ffe796;
+  --f: #14110f;
+  --t: #14110f;
+  --a: #f2412c;
+  --z: #ffffff;
+}
+
+[data-ambiance="plein"] .tone-a {
+  --b: #ffd0b0;
+  --f: #14110f;
+  --t: #14110f;
+  --a: #f2412c;
+  --z: #ffffff;
+}
+
+[data-ambiance="plein"] .tone-s {
+  --b: #ffffff;
+  --f: #14110f;
+  --t: #14110f;
+  --a: #f2412c;
+  --z: #3340ff;
+}
+
+[data-ambiance="plein"] .tone-tr {
+  --b: #c4bfff;
+  --f: #14110f;
+  --t: #14110f;
+  --a: #3340ff;
+  --z: #f2412c;
+}
+
+[data-ambiance="plein"] .tone-g {
+  --b: #bfe0ff;
+  --f: #14110f;
+  --t: #14110f;
+  --a: #f2412c;
+  --z: #ffffff;
+}
+
+[data-ambiance="plein"] .tone-p {
+  --b: #c4ebcf;
+  --f: #14110f;
+  --t: #14110f;
+  --a: #f2412c;
+  --z: #ffffff;
+}
+
+[data-ambiance="plein"] .tone-r {
+  --b: #ffd3e1;
+  --f: #14110f;
+  --t: #14110f;
+  --a: #f2412c;
+  --z: #ffffff;
+}
+
+[data-ambiance="plein"] .tone-c {
+  --b: #ffd23f;
+  --f: #14110f;
+  --t: #14110f;
+  --a: #14110f;
+  --z: #ffd23f;
+}
+
+[data-ambiance="plein"] .tone-f {
+  --b: #fff6d8;
+  --f: #14110f;
+  --t: #14110f;
+  --a: #f2412c;
+  --z: #c4bfff;
+}
+
+[data-ambiance="plein"] .tone-q {
+  --b: #3340ff;
+  --f: #ffffff;
+  --t: #ffd23f;
+  --a: #ffd23f;
+  --z: #8b95ff;
+}
+
+[data-ambiance="plein"] .page-wrapped {
+  --b: #3340ff;
+  --f: #ffffff;
+  --t: #ffffff;
+  --a: #ffd23f;
+  --z: #f2412c;
+}
+
+[data-ambiance="plein"] .page-liste {
+  --b: #c4bfff;
+  --f: #14110f;
+  --t: #14110f;
+}
+
+[data-ambiance="plein"] .page-hof {
+  --b: #f2412c;
+  --f: #14110f;
+  --t: #14110f;
+}
+
+[data-ambiance="plein"] .page-jeu {
+  --b: #ffd23f;
+  --f: #14110f;
+  --t: #14110f;
+}
+
+[data-ambiance="plein"] .page-divers {
+  --b: #ffd3e1;
+  --f: #14110f;
+  --t: #14110f;
+}
+
+[data-ambiance="plein"] .page-pins {
+  --b: #fff6d8;
+  --f: #14110f;
+  --t: #14110f;
+}
+
+[data-ambiance="plein"] .navBarTab-wrapped {
+  --on-b: #3340ff;
+  --on-f: #ffffff;
+}
+
+[data-ambiance="plein"] .navBarTab-liste {
+  --on-b: #c4bfff;
+  --on-f: #14110f;
+}
+
+[data-ambiance="plein"] .navBarTab-hof {
+  --on-b: #f2412c;
+  --on-f: #14110f;
+}
+
+[data-ambiance="plein"] .navBarTab-jeu {
+  --on-b: #ffd23f;
+  --on-f: #14110f;
+}
+
+[data-ambiance="plein"] .navBarTab-divers {
+  --on-b: #ffd3e1;
+  --on-f: #14110f;
+}
+
+[data-ambiance="plein"] .hofBlock:nth-child(1) {
+  --b: #ffd0b0;
+  --f: #14110f;
+  --t: #14110f;
+}
+
+[data-ambiance="plein"] .hofBlock:nth-child(2) {
+  --b: #c4bfff;
+  --f: #14110f;
+  --t: #14110f;
+}
+
+[data-ambiance="plein"] .hofBlock:nth-child(3) {
+  --b: #ffd3e1;
+  --f: #14110f;
+  --t: #14110f;
+}
+
+[data-ambiance="plein"] .hofBlock:nth-child(4) {
+  --b: #bfe0ff;
+  --f: #14110f;
+  --t: #14110f;
+}
+
+[data-ambiance="plein"] .hofBlock:nth-child(5) {
+  --b: #c4ebcf;
+  --f: #14110f;
+  --t: #14110f;
+}
+
+[data-ambiance="plein"] .hofBlock:nth-child(6) {
+  --b: #ffe796;
+  --f: #14110f;
+  --t: #14110f;
+  --step1: #f2412c;
+}
+
+[data-ambiance="plein"] .hofBlock:nth-child(7) {
+  --b: #fff6d8;
+  --f: #14110f;
+  --t: #14110f;
+}
+
+[data-ambiance="nb"] {
+  --strip: #3a342f;
+  --film: #14110f;
+  --film-back: #3a342f;
+  --btn-b: #14110f;
+  --btn-f: #ffffff;
+  --map0: #e4e1dc;
+  --map1: #a8a39c;
+  --map2: #57524c;
+  --map3: #14110f;
+  --map-on: #f2412c;
+  --lb: #14110f;
+  --seat: #57524c;
+  --seat-on: #14110f;
+  --u0: #14110f;
+  --v0: #ffffff;
+  --u1: #f2412c;
+  --v1: #14110f;
+  --u2: #57524c;
+  --v2: #ffffff;
+  --u3: #ffffff;
+  --v3: #14110f;
+  --u4: #a8a39c;
+  --v4: #14110f;
+  --u5: #14110f;
+  --v5: #ffffff;
+  --u6: #ffffff;
+  --v6: #14110f;
+  --u7: #57524c;
+  --v7: #ffffff;
+  --px0: #e4e1dc;
+  --py0: #14110f;
+  --pz0: #14110f;
+  --px1: #57524c;
+  --py1: #ffffff;
+  --pz1: #ffffff;
+  --px2: #ffffff;
+  --py2: #14110f;
+  --pz2: #a8a39c;
+  --px3: #f2412c;
+  --py3: #14110f;
+  --pz3: #14110f;
+  --px4: #a8a39c;
+  --py4: #14110f;
+  --pz4: #57524c;
+  --px5: #57524c;
+  --py5: #ffffff;
+  --pz5: #e4e1dc;
+  --tick-b: #14110f;
+  --tick-f: #ffffff;
+  --tab-b: #14110f;
+  --tab-f: #ffffff;
+  --h2: #f2412c;
+  --line: #14110f;
+  --chip-b: #14110f;
+  --chip-f: #ffffff;
+  --field-b: #ffffff;
+  --field-f: #14110f;
+  --field-line: #14110f;
+  --box-b: #14110f;
+  --box-f: #ffffff;
+  --box-t: #ffffff;
+  --wear: #14110f;
+  --step1: #f2412c;
+  --step2: #a8a39c;
+  --step3: #14110f;
+  --step1-f: #14110f;
+  --step2-f: #14110f;
+  --step3-f: #fff;
+  --room: #e4e1dc;
+  --room-floor: #a8a39c;
+  --screen: #ffffff;
+  --screen-frame: #14110f;
+  --screen-t: #f2412c;
+  --room-seat1: #57524c;
+  --room-seat2: #14110f;
+  --head1: #ffffff;
+  --head2: #f2412c;
+  --head3: #ffffff;
+  --go-b: #f2412c;
+  --go-f: #14110f;
+  --load-b: #ffffff;
+  --load-f: #14110f;
+  --ball1: #14110f;
+  --ball2: #f2412c;
+  --ball3: #14110f;
+  --burst: #f2412c;
+  --soft: #e4e1dc;
+}
+
+[data-ambiance="nb"] .tone-t {
+  --b: #14110f;
+  --f: #ffffff;
+  --t: #ffffff;
+  --a: #f2412c;
+  --z: #1d1917;
+}
+
+[data-ambiance="nb"] .tone-a {
+  --b: #e4e1dc;
+  --f: #14110f;
+  --t: #14110f;
+  --a: #f2412c;
+  --z: #a8a39c;
+}
+
+[data-ambiance="nb"] .tone-s {
+  --b: #ffffff;
+  --f: #14110f;
+  --t: #14110f;
+  --a: #f2412c;
+  --z: #f2412c;
+}
+
+[data-ambiance="nb"] .tone-tr {
+  --b: #14110f;
+  --f: #ffffff;
+  --t: #ffffff;
+  --a: #f2412c;
+  --z: #a8a39c;
+}
+
+[data-ambiance="nb"] .tone-g {
+  --b: #e4e1dc;
+  --f: #14110f;
+  --t: #14110f;
+  --a: #f2412c;
+  --z: #ffffff;
+}
+
+[data-ambiance="nb"] .tone-p {
+  --b: #ffffff;
+  --f: #14110f;
+  --t: #14110f;
+  --a: #f2412c;
+  --z: #e4e1dc;
+}
+
+[data-ambiance="nb"] .tone-r {
+  --b: #14110f;
+  --f: #ffffff;
+  --t: #ffffff;
+  --a: #f2412c;
+  --z: #ffffff;
+}
+
+[data-ambiance="nb"] .tone-c {
+  --b: #e4e1dc;
+  --f: #14110f;
+  --t: #14110f;
+  --a: #14110f;
+  --z: #e4e1dc;
+}
+
+[data-ambiance="nb"] .tone-f {
+  --b: #ffffff;
+  --f: #14110f;
+  --t: #14110f;
+  --a: #f2412c;
+  --z: #e4e1dc;
+}
+
+[data-ambiance="nb"] .tone-q {
+  --b: #14110f;
+  --f: #ffffff;
+  --t: #ffffff;
+  --a: #f2412c;
+  --z: #57524c;
+}
+
+[data-ambiance="nb"] .page-wrapped {
+  --b: #ffffff;
+  --f: #14110f;
+  --t: #14110f;
+  --a: #f2412c;
+  --z: #14110f;
+}
+
+[data-ambiance="nb"] .page-liste {
+  --b: #ffffff;
+  --f: #14110f;
+  --t: #14110f;
+}
+
+[data-ambiance="nb"] .page-hof {
+  --b: #ffffff;
+  --f: #14110f;
+  --t: #14110f;
+}
+
+[data-ambiance="nb"] .page-jeu {
+  --b: #e4e1dc;
+  --f: #14110f;
+  --t: #14110f;
+}
+
+[data-ambiance="nb"] .page-divers {
+  --b: #ffffff;
+  --f: #14110f;
+  --t: #14110f;
+}
+
+[data-ambiance="nb"] .page-pins {
+  --b: #e4e1dc;
+  --f: #14110f;
+  --t: #14110f;
+}
+
+[data-ambiance="nb"] .navBar {
+  --on-b: #f2412c;
+  --on-f: #14110f;
+}
+
+[data-ambiance="nb"] .hofBlock:nth-child(odd) {
+  --b: #e4e1dc;
+  --f: #14110f;
+  --t: #14110f;
+}
+
+[data-ambiance="nb"] .hofBlock:nth-child(even) {
+  --b: #ffffff;
+  --f: #14110f;
+  --t: #14110f;
+}

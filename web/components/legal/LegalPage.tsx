@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import SiteHeader from "../SiteHeader";
+import SiteHeader, { PageHead } from "../SiteHeader";
 
 // Gabarit commun aux pages Mentions légales et Confidentialité (lot 9).
 export const LEGAL_UPDATED = "17 décembre 2026";
@@ -30,11 +30,10 @@ export default function LegalPage({
   updated?: string;
 }) {
   return (
-    <main className="pageShell legalShell">
+    <main className="pageShell page-divers">
       <SiteHeader />
+      <PageHead long crumb={<Link href="/divers">← Divers</Link>} title={title} sub={`Dernière mise à jour : ${updated}`} />
       <article className="legalArticle">
-        <h1>{title}</h1>
-        <p className="legalUpdated">Dernière mise à jour : {updated}</p>
         <div className="legalLede">{lede}</div>
         {children}
         <nav className="legalNav" aria-label="Pages légales">

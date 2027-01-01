@@ -4,10 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { readMyPseudo } from "../lib/myPseudo";
-import { useVisualTheme } from "./VisualThemeProvider";
 
-// Barre d'onglets validée sur la maquette du 26/10/2026 : en bas sur téléphone,
-// pastille flottante sur ordinateur (même composant, seul le CSS change).
+// Onglets : barre en bas sur téléphone, en haut dans l'en-tête sur ordinateur (même composant, seul le CSS change).
 const icons = {
   wrapped: (
     <>
@@ -51,14 +49,6 @@ export default function NavBar() {
   // Lu après le premier rendu : le serveur ne connaît pas le cookie au moment du rendu de la mise en page.
   const [myPseudo, setMyPseudo] = useState<string | null>(null);
   useEffect(() => setMyPseudo(readMyPseudo()), [pathname]);
-  const theme = useVisualTheme();
-  // Ambiance du fond (18/12/2026) : à la verticale contre le bord droit, dans la marge de la page.
-  const credit = (
-    <p className="themeCredit">
-      Ambiance : <i>{theme.label.replace(/, \d{4}$/, "")}</i>
-      {theme.label.match(/, \d{4}$/)?.[0]}
-    </p>
-  );
 
   const tabs = [
     {
@@ -70,23 +60,21 @@ export default function NavBar() {
     { key: "liste", label: "Ma liste", href: "/liste", active: pathname.startsWith("/liste") },
     { key: "hof", label: "Hall of Fame", href: "/hall-of-fame", active: pathname.startsWith("/hall-of-fame") },
     { key: "jeu", label: "FiftyGuess", href: "/jeu", active: pathname.startsWith("/jeu") },
-    { key: "divers", label: "Divers", href: "/divers", active: pathname.startsWith("/divers") || pathname.startsWith("/feedback") },
+    { key: "divers", label: "Divers", href: "/divers", active: ["/divers", "/feedback", "/badges", "/preferences", "/mentions-legales", "/confidentialite"].some((path) => pathname.startsWith(path)) },
   ] as const;
 
   // Première visite : pas d'onglets sur l'accueil tant qu'aucun pseudo n'a été saisi (retours du 27/10/2026).
-  if (pathname === "/" && !myPseudo) return credit;
+  if (pathname === "/" && !myPseudo) return null;
   // Wrapped 2026 : page à part, sans barre d'onglets (diffusion par l'adresse /2026 seulement).
   if (pathname.startsWith("/2026")) return null;
 
   return (
-    <>
-    {credit}
     <nav className="navBar" aria-label="Navigation principale">
       {tabs.map((tab) => (
         <Link
           key={tab.key}
           href={tab.href}
-          className={`navBarTab${tab.active ? " navBarTabActive" : ""}`}
+          className={`navBarTab navBarTab-${tab.key}${tab.active ? " navBarTabActive" : ""}`}
           aria-current={tab.active ? "page" : undefined}
         >
           <span className="navBarIcon">
@@ -97,18 +85,16 @@ export default function NavBar() {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.8"
+              strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
             >
               {icons[tab.key]}
             </svg>
-            {"soon" in tab ? <span className="navBarSoon">Bientôt</span> : null}
           </span>
           <span className="navBarLabel">{tab.label}</span>
         </Link>
       ))}
     </nav>
-    </>
   );
 }

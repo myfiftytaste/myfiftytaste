@@ -1,5 +1,7 @@
-import { avatarColorClass, initials, type AvatarColor } from "../../lib/avatarColor";
 import type { ProfileCardData } from "../../lib/hallOfFameTypes";
+import type { AvatarColor } from "../../lib/avatarColor";
+import { podiumPin } from "../../lib/pins";
+import { PinImage } from "../Pin";
 import { ProfileBubble } from "./ProfileCard";
 
 export type PodiumEntry = {
@@ -9,13 +11,19 @@ export type PodiumEntry = {
   color?: AvatarColor;
 };
 
+// Un podium (maquette du 01/01/2027) : le pin de chaque rang, le pseudo, la marche.
 export default function Podium({
+  category,
+  month,
   title,
   sub,
   entries,
   masked = false,
   cards = {},
 }: {
+  /** Clé du classement (mainstream, niche…), pour le dessin des pins. */
+  category: string;
+  month: string;
   title: string;
   sub: string;
   entries: PodiumEntry[];
@@ -24,56 +32,55 @@ export default function Podium({
   // Visiteur hors saison : la page n'envoie que rang et métrique, jamais le pseudo.
   masked?: boolean;
 }) {
-  if (entries.length === 0) {
-    return (
-      <div className="hofPodiumBlock">
-        <h3>{title}</h3>
-        <p className="hofPodiumSub">{sub}</p>
+  return (
+    <section className="hofBlock">
+      <div>
+        <h2>{title}</h2>
+        <p>{sub}</p>
+      </div>
+      {entries.length === 0 ? (
         <p className="hofPodiumEmpty">
           <b>C’est trop calme… j’aime pas trop beaucoup ça.</b>
           <br />
           Personne à classer sur le podium pour l’instant ce mois-ci.
         </p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="hofPodiumBlock">
-      <h3>{title}</h3>
-      <p className="hofPodiumSub">{sub}</p>
-      <div className="hofPodium">
-        {masked
-          ? entries.map((entry) => (
-              <div key={entry.rank} className={`hofStep hofStep${entry.rank} hofStepMasked`} aria-label={`Rang ${entry.rank}, pseudo masqué, ${entry.metricLabel}`}>
-                <div className="hofAvatar">?</div>
-                <div className="hofPseudo">cinéphile</div>
-                <div className="hofMetric">{entry.metricLabel}</div>
-                <div className="hofRiser">
-                  <span>{entry.rank}</span>
-                </div>
+      ) : (
+        <div className="podium">
+          {entries.map((entry) => {
+            const pin = <PinImage src={podiumPin(category, entry.rank, month)} />;
+            const step = (
+              <span className="podiumStep">
+                <span className="podiumRank">{entry.rank}</span>
+                <span>{entry.metricLabel}</span>
+              </span>
+            );
+            return masked ? (
+              <div
+                key={entry.rank}
+                className={`podiumPlace podiumPlace${entry.rank}`}
+                role="img"
+                aria-label={`Rang ${entry.rank}, pseudo masqué, ${entry.metricLabel}`}
+              >
+                {pin}
+                <span className="podiumName podiumHidden">cinéphile</span>
+                {step}
               </div>
-            ))
-          : entries.map((entry) => (
-          <ProfileBubble
-            key={entry.rank}
-            username={entry.username}
-            color={entry.color}
-            card={cards[entry.username.toLowerCase()]}
-            ariaLabel={`${entry.username}, ${entry.metricLabel}, rang ${entry.rank}`}
-            className={`hofStep hofStep${entry.rank}`}
-          >
-            <div className={`hofAvatar${avatarColorClass(entry.color)}`}>{initials(entry.username)}</div>
-            <div className="hofPseudo">
-              {entry.username} <span aria-hidden="true">↗</span>
-            </div>
-            <div className="hofMetric">{entry.metricLabel}</div>
-            <div className="hofRiser">
-              <span>{entry.rank}</span>
-            </div>
-          </ProfileBubble>
-        ))}
-      </div>
-    </div>
+            ) : (
+              <ProfileBubble
+                key={entry.rank}
+                username={entry.username}
+                card={cards[entry.username.toLowerCase()]}
+                ariaLabel={`${entry.username}, ${entry.metricLabel}, rang ${entry.rank}`}
+                className={`podiumPlace podiumPlace${entry.rank}`}
+              >
+                {pin}
+                <span className="podiumName">@{entry.username}</span>
+                {step}
+              </ProfileBubble>
+            );
+          })}
+        </div>
+      )}
+    </section>
   );
 }

@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { avatarColorClass, initials, type AvatarColor } from "../../lib/avatarColor";
 import type { ContinentFilmRef, ProfileCardData } from "../../lib/hallOfFameTypes";
 import { letterboxdFilmUrl } from "../../lib/usePinned";
 import { letterboxdProfileUrl } from "../../lib/username";
@@ -11,7 +10,7 @@ import BadgeRow from "./BadgeRow";
 // Encadré de profil des bulles du Hall of Fame (10/11/2026) : pseudo, badges, « Membre depuis »,
 // lien Letterboxd, et pour les tops par continent les films qui ont classé la personne.
 // Survol sur ordinateur, appui sur écran tactile. Placé en position fixe d'après la bulle : il
-// marche pareil pour un podium, une carte de saison close ou une épingle SVG de la carte.
+// marche pareil pour un podium ou un top par continent.
 
 const VISIBLE_FILMS = 3;
 const CLOSE_DELAY_MS = 180;
@@ -110,22 +109,11 @@ function useProfileCard() {
     onMouseEnter: (event: { currentTarget: Element }) => hoverCapable() && openFrom(event.currentTarget),
     onMouseLeave: () => hoverCapable() && closeSoon(),
   };
-  // Un <button> gère Entrée et Espace tout seul ; l'épingle SVG (<g role="button">) en a besoin.
-  const keyProps = {
-    onKeyDown: (event: KeyboardEvent<Element>) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        if (anchor) close();
-        else openFrom(event.currentTarget);
-      }
-    },
-  };
-  return { anchor, triggerProps, keyProps, cardRef, keep, closeSoon, hoverCapable };
+  return { anchor, triggerProps, cardRef, keep, closeSoon, hoverCapable };
 }
 
 function ProfileCardPopover({
   username,
-  color,
   card,
   films,
   anchor,
@@ -134,7 +122,6 @@ function ProfileCardPopover({
   onLeave,
 }: {
   username: string;
-  color?: AvatarColor;
   card: ProfileCardData;
   films?: ContinentFilmRef[];
   anchor: Anchor;
@@ -143,13 +130,13 @@ function ProfileCardPopover({
   onLeave: () => void;
 }) {
   // Au-dessus de la bulle s'il y a la place, sinon en dessous ; jamais coupé sur les côtés.
-  const below = anchor.top < 300;
+  const below = anchor.top < 340;
   const half = Math.min(150, (window.innerWidth - 32) / 2);
   const left = Math.min(Math.max(anchor.left, half + 16), window.innerWidth - half - 16);
   const since = memberSince(card.since);
   const { manual, earned, overflowCount } = card.badges;
-  // Rendu hors de la bulle (portail) : rien ne le rogne, et il sort aussi d'un SVG. Il reste dans
-  // .hof-shell pour hériter des couleurs du Hall of Fame.
+  const more = overflowCount ? <span className="pinMore">+{overflowCount}</span> : null;
+  // Rendu hors de la bulle (portail) : rien ne le rogne.
   return createPortal(
     <div
       ref={cardRef}
@@ -161,15 +148,10 @@ function ProfileCardPopover({
       onMouseLeave={onLeave}
     >
       <div className="hofCardHead">
-        <span className={`hofAvatar${avatarColorClass(color)}`} aria-hidden="true">
-          {initials(username)}
-        </span>
-        <div>
-          <strong>{username}</strong>
-          {since ? <span>Membre depuis {since}</span> : null}
-        </div>
+        <strong>@{username}</strong>
+        {since ? <span>Membre depuis {since}</span> : null}
       </div>
-      <BadgeRow manual={manual} earned={earned} overflowCount={overflowCount} />
+      <BadgeRow manual={manual} earned={earned} more={more} />
       {films?.length ? (
         <div className="hofCardFilms">
           <span>Classé·e grâce à ces films</span>
@@ -180,22 +162,23 @@ function ProfileCardPopover({
         letterboxd.com/{username} ↗
       </a>
     </div>,
-    document.querySelector(".hof-shell") ?? document.body,
+    document.body,
   );
 }
 
 /** Bulle cliquable (podium, carte de saison close). Sans données d'encadré : lien direct, comme avant. */
 export function ProfileBubble({
   username,
-  color,
   card,
+  films,
   className,
   ariaLabel,
   children,
 }: {
   username: string;
-  color?: AvatarColor;
   card?: ProfileCardData;
+  /** Films qui ont classé la personne (tops par continent). */
+  films?: ContinentFilmRef[];
   className: string;
   ariaLabel: string;
   children: ReactNode;
@@ -216,45 +199,7 @@ export function ProfileBubble({
       {anchor ? (
         <ProfileCardPopover
           username={username}
-          color={color}
           card={card}
-          anchor={anchor}
-          cardRef={cardRef}
-          onEnter={keep}
-          onLeave={() => hoverCapable() && closeSoon()}
-        />
-      ) : null}
-    </>
-  );
-}
-
-/** Version SVG pour les épingles de la carte des continents. */
-export function ProfilePin({
-  username,
-  color,
-  card,
-  films,
-  ariaLabel,
-  children,
-}: {
-  username: string;
-  color?: AvatarColor;
-  card?: ProfileCardData;
-  films: ContinentFilmRef[];
-  ariaLabel: string;
-  children: ReactNode;
-}) {
-  const { anchor, triggerProps, keyProps, cardRef, keep, closeSoon, hoverCapable } = useProfileCard();
-  return (
-    <>
-      <g role="button" tabIndex={0} aria-label={ariaLabel} className="hofPin" {...triggerProps} {...keyProps}>
-        {children}
-      </g>
-      {anchor ? (
-        <ProfileCardPopover
-          username={username}
-          color={color}
-          card={card ?? { since: null, badges: { manual: null, earned: [], overflowCount: 0 } }}
           films={films}
           anchor={anchor}
           cardRef={cardRef}

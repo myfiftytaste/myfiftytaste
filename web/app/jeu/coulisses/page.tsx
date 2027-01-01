@@ -91,7 +91,7 @@ export default async function CoulissesPage(props: { searchParams: Promise<{ cle
   const pending = result.rows.filter((round) => round.status === "proposed").length;
 
   return (
-    <main className="pageShell fgPage">
+    <main className="pageShell page-jeu">
       <SiteHeader />
       <PageHead title="Coulisses de FiftyGuess" />
       <p className="fgMuted">

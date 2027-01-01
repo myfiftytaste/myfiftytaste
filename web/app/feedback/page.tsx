@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import SiteHeader from "../../components/SiteHeader";
+import SiteHeader, { PageHead } from "../../components/SiteHeader";
 
 // Fidèle à feedback-et-note-maj-mockup.html, bloc 3 uniquement (le formulaire
 // — les blocs 1/2, note de mise à jour froissée/dépliée, sont un chantier
@@ -110,16 +110,10 @@ export default function FeedbackPage() {
   }
 
   return (
-    <main className="feedback-shell pageShell">
+    <main className="pageShell page-divers">
       <SiteHeader />
 
-      <section className="feedbackMasthead">
-        <p className="hofEyebrow">Feedback</p>
-        <h2 className="feedbackTitle">Dis-moi ce que tu en penses</h2>
-        <p className="hofLede hofLedeCentered">
-          Une minute, pas plus.
-        </p>
-      </section>
+      <PageHead title="Donner mon avis" sub="Dis-moi ce que tu en penses. Une minute, pas plus." />
 
       {sent ? (
         <section className="feedbackSentCard">
@@ -132,13 +126,13 @@ export default function FeedbackPage() {
         <form className="feedbackForm" onSubmit={handleSubmit}>
           <div className="feedbackField">
             <div className="feedbackLabel">De quoi veux-tu parler&nbsp;?</div>
-            <div className="feedbackHint">Choisis autant de sujets que tu veux — un champ s&apos;ouvre pour chacun.</div>
+            <div className="feedbackHint">Choisis autant de sujets que tu veux : un champ s&apos;ouvre pour chacun.</div>
             <div className="feedbackTags">
               {TAGS.map((tag) => (
                 <button
                   key={tag.key}
                   type="button"
-                  className={`feedbackTag${selectedTags.has(tag.key) ? " feedbackTagOn" : ""}`}
+                  className="chip"
                   onClick={() => toggleTag(tag.key)}
                   aria-pressed={selectedTags.has(tag.key)}
                 >
@@ -170,7 +164,7 @@ export default function FeedbackPage() {
                 <button
                   key={option.key}
                   type="button"
-                  className={`feedbackTag${resonance === option.key ? " feedbackTagOn" : ""}`}
+                  className="chip"
                   onClick={() => setResonance(option.key)}
                   aria-pressed={resonance === option.key}
                 >
@@ -193,7 +187,7 @@ export default function FeedbackPage() {
 
           <div className="feedbackField">
             <div className="feedbackLabel">
-              S&apos;il n&apos;y avait qu&apos;une chose à changer&nbsp;? <span className="feedbackLabelOptional">— facultatif</span>
+              S&apos;il n&apos;y avait qu&apos;une chose à changer&nbsp;? <span className="feedbackLabelOptional">(facultatif)</span>
             </div>
             <input
               type="text"
@@ -206,7 +200,7 @@ export default function FeedbackPage() {
 
           <div className="feedbackField">
             <div className="feedbackLabel">
-              Ton pseudo Letterboxd <span className="feedbackLabelOptional">— facultatif</span>
+              Ton pseudo Letterboxd <span className="feedbackLabelOptional">(facultatif)</span>
             </div>
             <div className="feedbackHint">Utile seulement si ton retour concerne ton propre profil.</div>
             <input
@@ -222,7 +216,7 @@ export default function FeedbackPage() {
             {pending ? "…" : "Envoyer"}
           </button>
           {error ? (
-            <p className="feedbackFoot" style={{ color: "var(--hof-gold-bright)" }}>
+            <p className="feedbackFoot" role="alert">
               {error}
             </p>
           ) : (

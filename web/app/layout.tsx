@@ -3,23 +3,17 @@ import localFont from "next/font/local";
 import NavBar from "../components/NavBar";
 import ClickTracker from "../components/ClickTracker";
 import InstallPromptCatcher from "../components/InstallPromptCatcher";
-import { AMBIANCE_BOOT_SCRIPT, AMBIANCES_OPEN } from "../lib/ambiance";
-import VisualThemeProvider from "../components/VisualThemeProvider";
+import { AMBIANCE_BOOT_SCRIPT, DEFAULT_AMBIANCE } from "../lib/ambiance";
 import "./globals.css";
+import "./da-themes.css";
+import "./da.css";
 
-// Charte typo validée le 26/10/2026 : Besley (titres) + Schibsted Grotesk (texte, chiffres).
-// Auto-hébergées (next/font/google plante sur Next 14.2.5, cf. UpdateNote.tsx) ; licences OFL dans app/fonts.
-const titleFont = localFont({ src: "./fonts/besley.woff2", variable: "--font-title", weight: "400 900", display: "swap" });
-// Caveat : écriture manuscrite de la note de mise à jour (auto-hébergée, licence OFL).
+// Charte du 01/01/2027, celle du wrapped 2026 : Big Shoulders Display (titres, chiffres) + Inter Tight (texte).
+// Auto-hébergées, licences OFL dans app/fonts.
+const titleFont = localFont({ src: "./fonts/big-shoulders-display-900.woff2", variable: "--font-title", weight: "900", display: "swap" });
+// Caveat : écriture manuscrite de la note de mise à jour.
 const handFont = localFont({ src: "./fonts/caveat.woff2", variable: "--font-hand", weight: "400 700", display: "swap" });
-// Big Shoulders Display (lettrage de fronton de cinéma, comme le wrapped 2026) : titre du ticket 2026 (licence OFL).
-const ticketFont = localFont({ src: "./fonts/big-shoulders-display-900.woff2", variable: "--font-ticket", weight: "900", display: "swap" });
-const bodyFont = localFont({
-  src: "./fonts/schibsted-grotesk.woff2",
-  variable: "--font-body",
-  weight: "400 900",
-  display: "swap",
-});
+const bodyFont = localFont({ src: "./fonts/inter-tight.woff2", variable: "--font-body", weight: "100 900", display: "swap" });
 
 const SITE_NAME = "Fifty";
 const SITE_DESCRIPTION = "Un profil cinéma construit à partir de ton activité Letterboxd.";
@@ -43,7 +37,7 @@ export const metadata: Metadata = {
 
 // viewport-fit=cover : sans lui, iOS ignore env(safe-area-inset-*) et la barre d'onglets
 // passerait sous la barre d'accueil de l'iPhone en mode application.
-export const viewport: Viewport = { themeColor: "#0f1a2b", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#14110f", viewportFit: "cover" };
 
 export default function RootLayout({
   children,
@@ -51,18 +45,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${titleFont.variable} ${bodyFont.variable} ${handFont.variable} ${ticketFont.variable}`} suppressHydrationWarning>
+    <html
+      lang="fr"
+      data-ambiance={DEFAULT_AMBIANCE}
+      className={`${titleFont.variable} ${bodyFont.variable} ${handFont.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        {/* Ambiance choisie appliquée avant l'affichage (cookie fifty_ambiance), cf. lib/ambiance.ts. */}
-        {AMBIANCES_OPEN ? <script dangerouslySetInnerHTML={{ __html: AMBIANCE_BOOT_SCRIPT }} /> : null}
+        {/* Thème choisi appliqué avant l'affichage (cookie fifty_ambiance), cf. lib/ambiance.ts. */}
+        <script dangerouslySetInnerHTML={{ __html: AMBIANCE_BOOT_SCRIPT }} />
       </head>
       <body>
-        <VisualThemeProvider>
-          {children}
-          <NavBar />
-          <ClickTracker />
-          <InstallPromptCatcher />
-        </VisualThemeProvider>
+        <div className="pageContent">{children}</div>
+        <NavBar />
+        <ClickTracker />
+        <InstallPromptCatcher />
       </body>
     </html>
   );

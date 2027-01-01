@@ -48,9 +48,9 @@ export default function HallOfFameCTA({
   if (status === "in" || status === "out") {
     return (
       <p className="hofChoiceLine">
-        {status === "in" ? "Tu figures dans la saison · " : "Tu n’y figures pas ce mois-ci · "}
+        {status === "in" ? "Tu figures dans la saison, " : "Tu n’y figures pas ce mois-ci. "}
         <button type="button" onClick={() => choose(status !== "in")} disabled={pending}>
-          {status === "in" ? "Me retirer" : "Je veux ma place"}
+          {status === "in" ? "me retirer" : "Je veux ma place"}
         </button>
         {error ? <span className="hofChoiceError"> Ça n’a pas marché, réessaie.</span> : null}
       </p>

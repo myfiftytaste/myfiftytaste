@@ -176,7 +176,6 @@ export default function ProfilePage(props: {
         <ProfileView
           profile={profile.display_profile}
           badges={profile.badges}
-          avatarColor={profile.avatar_color ?? null}
           runtimeStats={profile.fifty_stats?.runtime ?? null}
           generatedAt={profile.generated_at ?? null}
         />

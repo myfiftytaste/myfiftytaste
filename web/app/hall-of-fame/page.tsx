@@ -32,21 +32,21 @@ export default async function HallOfFamePage() {
   const maskedEntries = teaser.entries.map((entry) => ({ rank: entry.rank, username: "", metricLabel: entry.metricLabel }));
 
   return (
-    <main className="hof-shell pageShell" data-track="hall">
+    <main className="pageShell page-hof" data-track="hall">
       <SiteHeader />
       <PageHead
         title="Hall of Fame"
         sub={
           <>
-            Saison {seasonTitle(month)} · <b>{rankings.participantCount}</b> profil{rankings.participantCount === 1 ? "" : "s"} figé
-            {rankings.participantCount === 1 ? "" : "s"} · nouveau tirage le <b>{nextMonthLabel(month)}</b>
+            Saison {seasonTitle(month)}, {rankings.participantCount} profil{rankings.participantCount === 1 ? "" : "s"}. Nouveau
+            tirage le {nextMonthLabel(month)}.
           </>
         }
         actions={
           <>
             {previous ? (
               <nav className="hofSeasonNav" aria-label="Saisons">
-                <Link href={`/hall-of-fame/saison/${previous}`}>‹ Saison {seasonTitle(previous)}</Link>
+                <Link href={`/hall-of-fame/saison/${previous}`}>← Saison {seasonTitle(previous)}</Link>
               </nav>
             ) : null}
             {status === "in" || status === "out" ? <HallOfFameCTA username={myPseudo} month={month} status={status} /> : null}
@@ -56,7 +56,7 @@ export default async function HallOfFamePage() {
       {locked ? null : (
         <p className="hofLede">
           <span className="verbPointer">Clique</span>
-          <span className="verbTouch">Appuie</span> sur les bulles pour découvrir le profil Letterboxd derrière&nbsp;!
+          <span className="verbTouch">Appuie</span> sur un pseudo pour découvrir le profil Letterboxd derrière&nbsp;!
         </p>
       )}
 
@@ -66,9 +66,7 @@ export default async function HallOfFamePage() {
 
       {rankings.participantCount > 0 && locked ? (
         <section className="hofLocked" aria-label="Aperçu du Hall of Fame">
-          <div className="hofPodiumPair hofPodiumSingle">
-            <Podium title={teaser.title} sub={teaser.sub} entries={maskedEntries} masked />
-          </div>
+          <Podium category="mainstream" month={month} title={teaser.title} sub={teaser.sub} entries={maskedEntries} masked />
           <div className="hofLockedVeil">
             <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
               <rect x="5" y="11" width="14" height="10" rx="2" />
@@ -82,56 +80,24 @@ export default async function HallOfFamePage() {
         </section>
       ) : rankings.participantCount === 0 ? (
         <section className="hofEmptySeason">
-          <p>Personne n’a encore rejoint le Hall of Fame de ce mois — reviens bientôt.</p>
+          <p>Personne n’a encore rejoint le Hall of Fame de ce mois. Reviens bientôt.</p>
         </section>
       ) : (
-        <section aria-label="Podiums">
-          <div className="hofPodiumPair">
+        <div className="hofBlocks">
+          {rankings.podiums.map((podium) => (
             <Podium
-              title={podiumsByKey.mainstream.title}
-              sub={podiumsByKey.mainstream.sub}
-              cards={rankings.cards} entries={podiumsByKey.mainstream.entries}
+              key={podium.key}
+              category={podium.key}
+              month={month}
+              title={podium.title}
+              sub={podium.sub}
+              cards={rankings.cards}
+              entries={podium.entries}
             />
-            <Podium title={podiumsByKey.niche.title} sub={podiumsByKey.niche.sub} cards={rankings.cards} entries={podiumsByKey.niche.entries} />
-          </div>
-          <div className="hofPodiumPair">
-            <Podium
-              title={podiumsByKey.critique.title}
-              sub={podiumsByKey.critique.sub}
-              cards={rankings.cards} entries={podiumsByKey.critique.entries}
-            />
-            <Podium
-              title={podiumsByKey.fantome.title}
-              sub={podiumsByKey.fantome.sub}
-              cards={rankings.cards} entries={podiumsByKey.fantome.entries}
-            />
-          </div>
-          <div className="hofPodiumPair">
-            <Podium
-              title={podiumsByKey.nostalgique.title}
-              sub={podiumsByKey.nostalgique.sub}
-              cards={rankings.cards} entries={podiumsByKey.nostalgique.entries}
-            />
-            <Podium
-              title={podiumsByKey.sorties_annee.title}
-              sub={podiumsByKey.sorties_annee.sub}
-              cards={rankings.cards} entries={podiumsByKey.sorties_annee.entries}
-            />
-          </div>
-        </section>
-      )}
-
-      {rankings.participantCount > 0 && !locked ? (
-        <section className="hofContinentsSection" aria-label="Cinéma du monde par continent">
-          <div className="hofContinentsIntro">
-            <h2 className="hofContinentsTitle">Les tops par continent</h2>
-            <p className="hofLede hofLedeCentered">
-              Basé sur la provenance des films regardés. Un seul cinéphile mis en avant par continent.
-            </p>
-          </div>
+          ))}
           <ContinentMap winners={rankings.continentWinners} cards={rankings.cards} />
-        </section>
-      ) : null}
+        </div>
+      )}
     </main>
   );
 }

@@ -45,6 +45,8 @@ for (let first = 65; first <= 90; first += 1) {
 // Noms TMDB absents du navigateur, ou qu'il traduit mal (« R.A.S. chinoise de Hong Kong »).
 const COUNTRY_OVERRIDES_FR: Record<string, string> = {
   "Hong Kong": "Hong Kong",
+  "Hong Kong SAR China": "Hong Kong",
+  "Macao SAR China": "Macao",
   "Czech Republic": "République tchèque",
   "Soviet Union": "URSS",
   Yugoslavia: "Yougoslavie",
@@ -64,4 +66,37 @@ export function countryFr(name: string, iso2?: string | null): string {
   if (COUNTRY_OVERRIDES_FR[name]) return COUNTRY_OVERRIDES_FR[name];
   const code = iso2 ?? isoByEnglishName.get(name);
   return (code && regionFr.of(code)) || name;
+}
+
+// Noms TMDB que la liste du navigateur écrit autrement ; les pays disparus (URSS, RDA…) n'ont pas de code.
+const ISO_ALIASES: Record<string, string> = {
+  "United States of America": "US",
+  "United States": "US",
+  "United Kingdom": "GB",
+  "Hong Kong": "HK",
+  "Hong Kong SAR China": "HK",
+  Macao: "MO",
+  "Macao SAR China": "MO",
+  "Czech Republic": "CZ",
+  Turkey: "TR",
+  "Palestinian Territory": "PS",
+  "Palestinian Territories": "PS",
+  "Côte D'Ivoire": "CI",
+  "Cote D'Ivoire": "CI",
+  "Ivory Coast": "CI",
+  "Bosnia and Herzegovina": "BA",
+  "Libyan Arab Jamahiriya": "LY",
+  "Syrian Arab Republic": "SY",
+  Macedonia: "MK",
+  Myanmar: "MM",
+  Burma: "MM",
+  Swaziland: "SZ",
+  "Trinidad and Tobago": "TT",
+  "Russian Federation": "RU",
+  Congo: "CG",
+};
+
+/** Code ISO d'un pays : celui du pipeline, sinon retrouvé par son nom (12 pays sur 22 sans code le 01/01/2027). */
+export function countryIso2(name: string, iso2?: string | null): string | null {
+  return iso2 ?? ISO_ALIASES[name] ?? isoByEnglishName.get(name) ?? null;
 }

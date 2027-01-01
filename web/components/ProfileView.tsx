@@ -1,22 +1,23 @@
 "use client";
 
-import type { RuntimeStats } from "../lib/fiftyStats";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import AverageRatingCard from "./AverageRatingCard";
-import GenreBubbles from "./GenreBubbles";
-import Fixettes, { type FixettesData } from "./Fixettes";
-import HighlightsCarousel, { type Highlights } from "./HighlightsCarousel";
-import RadarChart from "./RadarChart";
-import DiscoveryTipCard from "./recap/DiscoveryTipCard";
-import ProfileBadgesHeader from "./recap/ProfileBadgesHeader";
-import type { AvatarColor } from "../lib/avatarColor";
-import Recommendations from "./Recommendations";
-import RuntimeFilmstrip from "./RuntimeFilmstrip";
-import SeverityGauge from "./SeverityGauge";
-import WorldMap from "./WorldMap";
-import type { Badge } from "../lib/badgeSelection";
+import { useEffect, useState } from "react";
+import type { RuntimeStats } from "../lib/fiftyStats";
+import { selectDisplayBadges, type Badge } from "../lib/badgeSelection";
+import { readMyPseudo } from "../lib/myPseudo";
+import { letterboxdProfileUrl } from "../lib/username";
+import BadgeRow from "./hall-of-fame/BadgeRow";
 import SiteHeader, { PageHead } from "./SiteHeader";
+import Carousel, { type Highlights } from "./wrapped/Carousel";
+import Constellation from "./wrapped/Constellation";
+import Duration from "./wrapped/Duration";
+import Fixettes, { Facts, type FixettesData } from "./wrapped/Fixettes";
+import Passport from "./wrapped/Passport";
+import Rating from "./wrapped/Rating";
+import Recos from "./wrapped/Recos";
+import Severity from "./wrapped/Severity";
+import Triangle from "./wrapped/Triangle";
 
 export type Card = {
   id: string;
@@ -58,6 +59,7 @@ type CountryMap = {
     count: number;
     share: number | null;
     intensity: number;
+    films?: { title?: string | null; year?: number | string | null; slug?: string | null }[];
   }[];
   max_count?: number;
   total_country_tags?: number;
@@ -77,6 +79,7 @@ type Recommendation = {
   average_rating?: number | null;
   director?: string | null;
   poster_url?: string | null;
+  poster_status?: string | null;
   backdrop_url?: string | null;
 };
 
@@ -170,150 +173,112 @@ export type DisplayProfile = {
   warnings: string[];
 };
 
-function formatPercent(value: number) {
-  return `${Math.round(value * 100)}%`;
-}
-
 // « 17 décembre » à l'heure de Paris.
-const frenchDay = (iso: string) => new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "Europe/Paris" });
+const frenchDay = (iso: string) =>
+  new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "Europe/Paris" }).replace(/^1 /, "1er ");
 
 export default function ProfileView({
   profile,
   badges = [],
   runtimeStats = null,
-  avatarColor = null,
   generatedAt = null,
 }: {
   profile: DisplayProfile;
   generatedAt?: string | null;
   badges?: Badge[];
-  avatarColor?: AvatarColor | null;
   runtimeStats?: RuntimeStats | null;
 }) {
-  const {
-    hero,
-    radar_scores,
-    radar_editorial,
-    genre_bubbles,
-    country_map,
-    recommendations,
-    recommendations_status,
-    recommendations_copy,
-    highlights_copy,
-    cards,
-    highlights,
-    fixettes,
-  } = profile;
-  // document.referrer reste vide pour une navigation Next.js côté client
-  // (Link ne déclenche pas un vrai rechargement) : on passe la page d'origine
-  // en query param plutôt que de compter dessus.
+  const { hero, radar_scores, cards, highlights, fixettes } = profile;
+  // document.referrer reste vide pour une navigation Next.js côté client : la page d'origine passe en paramètre.
   const pathname = usePathname();
   const feedbackHref = pathname ? `/feedback?from=${encodeURIComponent(pathname)}` : "/feedback";
-  const detectedFilmsCount =
-    profile.profile_quality?.detected_films_count ?? hero.detected_films_count ?? 50;
-  const targetFilmsCount = profile.profile_quality?.target_films_count ?? hero.target_films_count ?? 50;
+  const filmsCount = profile.profile_quality?.detected_films_count ?? hero.detected_films_count ?? 50;
   const sampleWarning = profile.profile_quality?.warning;
   const averageRating = profile.average_rating_summary?.value;
-  const averageRatingScale = profile.average_rating_summary?.scale;
-  const letterboxdProfileUrl = `https://letterboxd.com/${hero.username}/`;
   const ratingCard = cards.find((card) => card.id === "rating_personality") ?? null;
-  const runtimeCard = cards.find((card) => card.id === "runtime_profile") ?? null;
-  const averageRuntimeMinutes = radar_scores?.endurance?.raw_value;
+  const { manual, earned, overflowCount } = selectDisplayBadges(badges);
+  // « +4 pins » ne mène à « Mes pins » que sur son propre profil.
+  const [mine, setMine] = useState(false);
+  useEffect(() => setMine(readMyPseudo()?.toLowerCase() === hero.username.toLowerCase()), [hero.username]);
+  const moreText = `+${overflowCount} pin${overflowCount > 1 ? "s" : ""}`;
 
   return (
-    <main className="pageShell">
+    <main className="pageShell page-wrapped">
       <SiteHeader />
-      <PageHead
-        title="Mon Wrapped"
-        sub={
-          <>
-            @{hero.username} · tes <b>{detectedFilmsCount} derniers films</b>
-            {generatedAt ? ` · mis à jour le ${frenchDay(generatedAt)}` : null}
-          </>
-        }
-      />
-      {detectedFilmsCount < 50 ? (
-        <p className="pageHeadNote">
-          Ton profil ne compte que {detectedFilmsCount} films : Letterboxd n&apos;en montre plus que 10 à la fois.{" "}
-          <Link href="/2026">Dépose ton export Letterboxd</Link> pour qu&apos;il en compte jusqu&apos;à 50.
-        </p>
-      ) : null}
-
-      <section className="headerBand" aria-label="Profil" data-track="profil">
-        <ProfileBadgesHeader username={hero.username} letterboxdUrl={letterboxdProfileUrl} badges={badges} avatarColor={avatarColor} />
-        {/* Durée moyenne remontée à droite du profil (retours du 27/10/2026) : la jauge prend sa place. */}
-        <RuntimeFilmstrip card={runtimeCard} averageMinutes={averageRuntimeMinutes} variant="hero" scale={runtimeStats} />
-      </section>
-      <DiscoveryTipCard />
-
-      <section className="heroTop heroTopWithTheme">
-        <AverageRatingCard
-          average={averageRating}
-          scale={averageRatingScale}
-          detectedFilmsCount={detectedFilmsCount}
+      <div data-track="profil">
+        <PageHead
+          title="Mon Wrapped"
+          sub={
+            <>
+              <a href={letterboxdProfileUrl(hero.username)} target="_blank" rel="noreferrer">
+                <b>@{hero.username}</b>
+              </a>
+              , tes {filmsCount} derniers films
+            </>
+          }
+          actions={
+            badges.length ? (
+              <BadgeRow
+                manual={manual}
+                earned={earned}
+                more={
+                  overflowCount > 0 ? (
+                    mine ? (
+                      <Link className="pinMore" href="/badges">
+                        {moreText}
+                      </Link>
+                    ) : (
+                      <span className="pinMore">{moreText}</span>
+                    )
+                  ) : null
+                }
+              />
+            ) : null
+          }
         />
-        <div className="heroPanelWrap">
-          <p className="heroCoverageLine" tabIndex={0}>
-            {detectedFilmsCount}/{targetFilmsCount} films analysés, {formatPercent(hero.metadata_coverage)}{" "}
-            couverts par l&apos;algorithme
-            <span className="heroCoverageTooltip" role="tooltip">
-              Fiabilité&nbsp;: {ratingCard?.confidence_label ?? "—"}
-            </span>
+        {filmsCount < 50 ? (
+          <p className="pageHeadNote">
+            Ton profil ne compte que {filmsCount} films : Letterboxd n&apos;en montre plus que 10 à la fois.{" "}
+            <Link href="/2026">Dépose ton export Letterboxd</Link> pour qu&apos;il en compte jusqu&apos;à 50.
           </p>
-          <aside className="heroPanel" aria-label="Profile coverage">
-            <SeverityGauge card={ratingCard} fallbackAverage={averageRating} />
-          </aside>
-        </div>
-      </section>
-
-      {sampleWarning ? (
-        <section className="sampleWarning" aria-label="Profile sample warning">
-          <p>{sampleWarning}</p>
-        </section>
-      ) : null}
-
-      <RadarChart radarScores={radar_scores} radarEditorial={radar_editorial} />
-
-      <div data-track="constellation" style={{ display: "contents" }}>
-        <GenreBubbles genreBubbles={genre_bubbles} detectedFilmsCount={detectedFilmsCount} />
+        ) : null}
+        {sampleWarning ? <p className="pageHeadNote">{sampleWarning}</p> : null}
       </div>
 
-      <div data-track="passeport" style={{ display: "contents" }}>
-        <WorldMap countryMap={country_map} />
-      </div>
-
-      <Recommendations
-        recommendations={recommendations}
-        detectedFilmsCount={detectedFilmsCount}
-        unavailableReason={recommendations_status?.unavailable_reason}
-        copy={recommendations_copy}
-      />
-
-      <section className="highlightsSection" aria-label="Le Carrousel" data-track="carrousel">
-        <div className="sectionHeading">
-          <h2>{highlights_copy?.title ?? "Le Carrousel"}</h2>
-          {/* Le cinéaste quitte le carrousel quand Les Fixettes l'affichent (PR #53). */}
-          <p>{fixettes ? "Toi, en 6 films clés" : "Toi, en 6 films clés et 1 réal"}</p>
-        </div>
-        <HighlightsCarousel highlights={highlights} copy={highlights_copy} withDirector={!fixettes} />
-      </section>
-
-      <div data-track="fixettes" style={{ display: "contents" }}>
-        <Fixettes data={fixettes} />
+      <div className="mods">
+        <Duration
+          average={radar_scores?.endurance?.raw_value}
+          stats={runtimeStats}
+          shortest={highlights.shortest?.value_label}
+          longest={highlights.longest?.value_label}
+        />
+        <Rating average={averageRating} ratedCount={ratingCard?.rated_count} filmsCount={filmsCount} />
+        <Severity card={ratingCard} fallbackAverage={averageRating} />
+        <Triangle scores={radar_scores} editorial={profile.radar_editorial} />
+        <Constellation genres={profile.genre_bubbles} filmsCount={filmsCount} />
+        <Passport countries={profile.country_map?.countries} filmsCount={filmsCount} />
+        <Recos
+          recos={profile.recommendations}
+          unavailableReason={profile.recommendations_status?.unavailable_reason}
+          copy={profile.recommendations_copy}
+        />
+        <Carousel highlights={highlights} labels={profile.highlights_copy?.labels} withDirector={!fixettes} />
+        {fixettes ? <Fixettes data={fixettes} /> : null}
+        {fixettes ? <Facts facts={fixettes.facts} /> : null}
       </div>
 
       <footer className="siteFooter" aria-label="Informations sur Fifty">
         <p>
-          Fifty · Profil généré à partir des 50 derniers films loggés par
-          l&apos;utilisateur sur Letterboxd
+          {filmsCount} films analysés{generatedAt ? ` le ${frenchDay(generatedAt)}` : ""}, {Math.round(hero.metadata_coverage * 100)} % retrouvés sur TMDB.
         </p>
         <p>
-          Trifouillé par{" "}
-          <a className="signature" href="https://letterboxd.com/tanguytare/" target="_blank" rel="noreferrer">
+          Projet indépendant, non affilié à Letterboxd. Trifouillé par{" "}
+          <a href="https://letterboxd.com/tanguytare/" target="_blank" rel="noreferrer">
             Tanguytare
-          </a>{" "}
-          · Projet indépendant, non affilié à Letterboxd · <Link href={feedbackHref}>Donner mon avis</Link> ·{" "}
-          <Link href="/mentions-legales">Mentions légales</Link> · <Link href="/confidentialite">Confidentialité</Link>
+          </a>
+          .<br />
+          <Link href={feedbackHref}>Donner mon avis</Link>, <Link href="/mentions-legales">Mentions légales</Link>,{" "}
+          <Link href="/confidentialite">Confidentialité</Link>
         </p>
       </footer>
     </main>

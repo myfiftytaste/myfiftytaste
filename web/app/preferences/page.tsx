@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import Link from "next/link";
 import AmbiancePicker from "../../components/AmbiancePicker";
 import SiteHeader, { PageHead } from "../../components/SiteHeader";
-import { AMBIANCES_OPEN } from "../../lib/ambiance";
 
-export const metadata: Metadata = { title: "Préférences · Fifty" };
+export const metadata: Metadata = { title: "Thème · Fifty" };
 
 export default function PreferencesPage() {
-  if (!AMBIANCES_OPEN) redirect("/divers");
   return (
-    <main className="pageShell diversShell">
+    <main className="pageShell page-divers">
       <SiteHeader />
-      <PageHead title="Préférences" />
+      <PageHead
+        crumb={<Link href="/divers">← Divers</Link>}
+        title="Thème"
+        sub="Il change les couleurs du site, rien d’autre. Ton choix reste sur cet appareil."
+      />
       <AmbiancePicker />
     </main>
   );
