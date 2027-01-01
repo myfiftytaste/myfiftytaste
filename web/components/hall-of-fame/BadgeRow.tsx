@@ -1,71 +1,56 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import type { Badge } from "../../lib/badgeSelection";
+import { pinName, pinSeason, pinText } from "../../lib/pins";
+import Pin from "../Pin";
 
-function BadgeIcon() {
-  return (
-    <svg className="badgeIcon" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 2 L14.6 9.1 L22 9.5 L16.2 14.3 L18.2 21.5 L12 17.3 L5.8 21.5 L7.8 14.3 L2 9.5 L9.4 9.1 Z" />
-    </svg>
-  );
-}
-
-function BadgePlaque({ badge }: { badge: Badge }) {
-  const [expanded, setExpanded] = useState(false);
-
-  // Sans description : rien à afficher au survol/tap, pas la peine d'en
-  // faire un bouton interactif.
-  if (!badge.description) {
-    return (
-      <div className="badgePlaque">
-        <BadgeIcon />
-        <span className="badgeLabel">{badge.label}</span>
-      </div>
-    );
-  }
-
-  // title = survol desktop natif. Mais un survol ne se déclenche jamais au
-  // tactile — sans le bouton + l'état "expanded" ci-dessous, la description
-  // resterait invisible sur mobile.
-  return (
-    <button
-      type="button"
-      className="badgePlaque badgePlaqueInteractive"
-      title={badge.description}
-      aria-expanded={expanded}
-      onClick={() => setExpanded((current) => !current)}
-    >
-      <BadgeIcon />
-      <span className="badgeLabel">{badge.label}</span>
-      {expanded ? <span className="badgeDescription">{badge.description}</span> : null}
-    </button>
-  );
-}
-
-// Reused both by the recap page's new header (ProfileBadgesHeader) and
-// wherever else a profile's badges need to appear — same component, same
-// slot rule, so the two never drift out of sync.
+// Pins portés par un profil : en-tête du wrapped, encadrés du Hall of Fame, « Mes pins ».
+// Le détail s'affiche au survol (ordinateur) ou à l'appui (téléphone).
 export default function BadgeRow({
   manual,
   earned,
-  overflowCount,
+  more = null,
 }: {
   manual: Badge | null;
   earned: Badge[];
-  overflowCount: number;
+  /** Ce qui suit les pins (« +4 pins »). */
+  more?: ReactNode;
 }) {
-  if (!manual && earned.length === 0) {
-    return null;
-  }
+  const badges = manual ? [manual, ...earned] : earned;
+  const [openId, setOpenId] = useState<number | null>(null);
+  const openIndex = badges.findIndex((badge) => badge.id === openId);
+  const open = badges[openIndex];
+  if (badges.length === 0) return null;
 
   return (
-    <div className="badgeRow">
-      {manual ? <BadgePlaque badge={manual} /> : null}
-      {earned.map((badge) => (
-        <BadgePlaque key={`${badge.category}-${badge.month}`} badge={badge} />
+    <div
+      className="pinRow"
+      style={{ "--pin-i": openIndex } as CSSProperties}
+      onMouseLeave={() => setOpenId(null)}
+      onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setOpenId(null)}
+    >
+      {badges.map((badge, index) => (
+        <button
+          key={badge.id}
+          type="button"
+          className="pinButton"
+          style={{ "--n": index } as CSSProperties}
+          aria-label={pinName(badge)}
+          aria-expanded={badge.id === openId}
+          onPointerEnter={(event) => event.pointerType === "mouse" && setOpenId(badge.id)}
+          onClick={(event) => setOpenId((current) => (current === badge.id && (event.nativeEvent as PointerEvent).pointerType !== "mouse" ? null : badge.id))}
+        >
+          <Pin badge={badge} />
+        </button>
       ))}
-      {overflowCount > 0 ? <div className="badgeMore">+{overflowCount}</div> : null}
+      {more}
+      {open ? (
+        <div className="pinBubble" role="status">
+          <b>{pinName(open)}</b>
+          <span>{[pinSeason(open), pinText(open)].filter(Boolean).join(". ").replace(/\.?$/, ".")}</span>
+        </div>
+      ) : null}
     </div>
   );
 }

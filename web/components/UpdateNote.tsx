@@ -46,7 +46,7 @@ export default function UpdateNote({ variant = "paper" }: { variant?: "paper" | 
             <span className="diversRowTitle">Note de mise à jour</span>
             <span className="diversRowSub">Ce qui a changé dans Fifty</span>
           </span>
-          <span className="diversRowChevron" aria-hidden="true">›</span>
+          <span className="diversRowChevron" aria-hidden="true">→</span>
         </button>
       ) : (
         <div

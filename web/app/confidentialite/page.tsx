@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import LegalPage, { Author, Contact } from "../../components/legal/LegalPage";
-import { AMBIANCES_OPEN } from "../../lib/ambiance";
 
 export const metadata: Metadata = { title: "Confidentialité et cookies · Fifty" };
 
@@ -8,7 +7,7 @@ export default function ConfidentialitePage() {
   return (
     <LegalPage
       title="Confidentialité et cookies"
-      updated="30 décembre 2026"
+      updated="1er janvier 2027"
       lede={
         <>
           <p>
@@ -252,23 +251,13 @@ export default function ConfidentialitePage() {
               </td>
               <td data-label="Durée">400 jours</td>
             </tr>
-            {AMBIANCES_OPEN ? (
-              <tr>
-                <td data-label="Nom">
-                  <code>fifty_ambiance</code>
-                </td>
-                <td data-label="Type">Cookie</td>
-                <td data-label="À quoi il sert">Retenir l&apos;ambiance de couleurs choisie dans Préférences.</td>
-                <td data-label="Durée">1 an</td>
-              </tr>
-            ) : null}
             <tr>
               <td data-label="Nom">
-                <code>fifty-tip-closed</code>
+                <code>fifty_ambiance</code>
               </td>
-              <td data-label="Type">Stockage local</td>
-              <td data-label="À quoi il sert">Se souvenir que tu as fermé la bulle d&apos;astuce.</td>
-              <td data-label="Durée">Jusqu&apos;à ce que tu vides les données du site</td>
+              <td data-label="Type">Cookie</td>
+              <td data-label="À quoi il sert">Retenir le thème de couleurs choisi dans Divers.</td>
+              <td data-label="Durée">1 an</td>
             </tr>
           </tbody>
         </table>

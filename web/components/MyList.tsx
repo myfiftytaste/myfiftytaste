@@ -172,9 +172,24 @@ export default function MyList() {
   }, [sorted, sortKey]);
 
   return (
-    <main className="pageShell listShell" data-track="liste">
+    <main className="pageShell page-liste" data-track="liste">
       <SiteHeader />
-      <PageHead title="Ma liste" />
+      <PageHead
+        title="Ma liste"
+        sub={status === "ready" ? `${sorted.length} films, ${(direction === "asc" ? current.asc : current.desc).toLowerCase()}` : undefined}
+        actions={
+          status === "ready" ? (
+            <div className="chipPair" role="group" aria-label="Affichage">
+              <button type="button" className="chip" aria-pressed={view === "grid"} onClick={() => setView("grid")}>
+                Affiches
+              </button>
+              <button type="button" className="chip" aria-pressed={view === "list"} onClick={() => setView("list")}>
+                Liste
+              </button>
+            </div>
+          ) : null
+        }
+      />
 
       {pseudo === null ? (
         <p className="listEmpty">
@@ -190,26 +205,12 @@ export default function MyList() {
         <p className="listEmpty">Chargement de tes films…</p>
       ) : (
         <>
-          <div className="listToolbar">
-            <p className="listSummary">
-              {sorted.length} films · {current.label.toLowerCase()} · {(direction === "asc" ? current.asc : current.desc).toLowerCase()}
-            </p>
-            <div className="listViews" role="group" aria-label="Affichage">
-              <button type="button" aria-pressed={view === "grid"} onClick={() => setView("grid")}>
-                Affiches
-              </button>
-              <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")}>
-                Liste
-              </button>
-            </div>
-          </div>
-
           <div className="listSorts" role="group" aria-label="Trier par">
             {sorts.map((sort) => (
               <button
                 key={sort.key}
                 type="button"
-                className="listSort"
+                className="chip"
                 aria-pressed={sort.key === sortKey}
                 onClick={() => pick(sort.key)}
                 title={sort.key === sortKey ? "Inverser l'ordre" : `Trier par ${sort.label.toLowerCase()}`}
@@ -220,13 +221,13 @@ export default function MyList() {
             ))}
             {/* Recherche et filtres : prévus pour novembre (décision du 27/10/2026). */}
             <span className="listSoonTools">
-              <button type="button" className="listSort listIconButton" disabled aria-label="Rechercher un titre (bientôt)" title="Rechercher un titre : bientôt">
+              <button type="button" className="chip listIconButton" disabled aria-label="Rechercher un titre (bientôt)" title="Rechercher un titre : bientôt">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="10.5" cy="10.5" r="6" />
                   <path d="M15 15l5 5" />
                 </svg>
               </button>
-              <button type="button" className="listSort listIconButton" disabled aria-label="Filtrer (bientôt)" title="Filtres : bientôt">
+              <button type="button" className="chip listIconButton" disabled aria-label="Filtrer (bientôt)" title="Filtres : bientôt">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M4 5h16l-6 7.5V19l-4-2v-4.5z" />
                 </svg>

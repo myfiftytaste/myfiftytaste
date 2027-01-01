@@ -66,11 +66,11 @@ function Rules({ onPlay }: { onPlay: () => void }) {
           </ul>
         </div>
         <div className="fgCard">
-          <p className="fgEyebrow">Bonus et badges</p>
+          <p className="fgEyebrow">Bonus et pins</p>
           <ul>
             <li>Tu as joué toutes les semaines du mois ? Une affiche bonus, plus difficile, s&apos;ouvre le dernier vendredi du mois.</li>
             <li>Le classement est celui de la semaine, et seulement de la semaine.</li>
-            <li>Sur plusieurs semaines, il n&apos;y a que des badges : le meilleur temps moyen du mois en compétitif, et la série de 4 semaines d&apos;affilée.</li>
+            <li>Sur plusieurs semaines, il n&apos;y a que des pins : le meilleur temps moyen du mois en compétitif, et la série de 4 semaines d&apos;affilée.</li>
             <li>Les parties en mode zen comptent pour ouvrir le bonus et pour la série.</li>
           </ul>
         </div>
@@ -185,7 +185,7 @@ export default function Fiftyguess() {
     (seconds: number, full = false) => {
       const ctx = canvasRef.current?.getContext("2d");
       if (!ctx) return;
-      ctx.fillStyle = "#283246";
+      ctx.fillStyle = "#000000";
       ctx.fillRect(0, 0, W, H);
       const image = imageRef.current;
       if (!round?.poster || !image) return;
@@ -202,8 +202,8 @@ export default function Fiftyguess() {
       ctx.drawImage(image, 0, 0, W, H);
       ctx.restore();
       if (p < 1) {
-        ctx.strokeStyle = "rgba(240, 164, 58, 0.8)";
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 5;
         ctx.beginPath();
         ctx.arc(fx, fy, radius, 0, Math.PI * 2);
         ctx.stroke();
@@ -360,9 +360,6 @@ export default function Fiftyguess() {
             </div>
 
             <div className="fgPanel">
-              <p className="fgMuted">
-                {round?.kind === "bonus" ? "Bonus du mois" : `Semaine du ${round ? frenchDate(round.opens_on) : ""}`}
-              </p>
               {play?.mode !== "zen" ? (
                 <div className="fgClockRow">
                   <span className="fgClock">{clock(play?.outcome ? play.score ?? 0 : running ? now + (play?.penalty ?? 0) : 0)}</span>
@@ -475,25 +472,26 @@ export default function Fiftyguess() {
                 </div>
               ) : null}
 
-              {round?.kind === "week" ? (
-                <div>
-                  <h3 className="fgBoardTitle">Classement de la semaine</h3>
-                  {round.leaderboard?.length ? (
-                    <ol className="fgBoard">
-                      {round.leaderboard.map((row, index) => (
-                        <li key={row.username} className={row.username.toLowerCase() === state.username ? "isMe" : ""}>
-                          <span>{index + 1}</span>
-                          <span>{row.username}</span>
-                          <span>{row.outcome === "found" ? clock(row.score) : "—"}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  ) : (
-                    <p className="fgMuted">Personne n&apos;a encore joué en compétitif cette semaine.</p>
-                  )}
-                </div>
-              ) : null}
             </div>
+
+            {round?.kind === "week" ? (
+              <div className="fgRanking">
+                <h3 className="fgBoardTitle">Classement de la semaine</h3>
+                {round.leaderboard?.length ? (
+                  <ol className="fgBoard">
+                    {round.leaderboard.map((row, index) => (
+                      <li key={row.username} className={row.username.toLowerCase() === state.username ? "isMe" : ""}>
+                        <span>{index + 1}</span>
+                        <span>{row.username}</span>
+                        <span>{row.outcome === "found" ? clock(row.score) : "—"}</span>
+                      </li>
+                    ))}
+                  </ol>
+                ) : (
+                  <p className="fgMuted">Personne n&apos;a encore joué en compétitif cette semaine.</p>
+                )}
+              </div>
+            ) : null}
           </div>
         </>
       )}

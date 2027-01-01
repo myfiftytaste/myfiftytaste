@@ -1,30 +1,51 @@
-// Ambiances de couleurs (chantier design du 27/10/2026). Pures : utilisables côté navigateur.
+// Thèmes de couleurs (refonte du 01/01/2027). Pur : utilisable côté navigateur.
+// Couleurs dans app/da.css ; le choix se fait dans Divers › Thème et reste sur l'appareil (cookie).
 export const AMBIANCE_COOKIE = "fifty_ambiance";
 
-// Préférences verrouillées pour l'instant (décision du 27/10/2026) : tout le monde est en
-// Nuit américaine. Passer à true rouvre la page Préférences, la ligne de Divers, le cookie
-// et sa ligne dans Confidentialité. Les deux autres ambiances restent prêtes dans globals.css.
-export const AMBIANCES_OPEN = false;
-
 export const AMBIANCES = [
-  { id: "nuit", film: "La Nuit américaine", credit: "François Truffaut, 1973", colors: ["#0f1a2b", "#f0a43a", "#6ec6d9"] },
-  { id: "mood", film: "In the Mood for Love", credit: "Wong Kar-wai, 2000", colors: ["#170d12", "#c9a86a", "#d0404f"] },
-  { id: "amelie", film: "Amélie", credit: "Jean-Pierre Jeunet, 2001", colors: ["#0f1a14", "#e0533a", "#e6c04a"] },
+  {
+    id: "minuit",
+    name: "Séance de minuit",
+    sub: "Fond noir, titres en couleur.",
+    bar: "#14110f",
+    head: ["#14110f", "#ffd23f"],
+    colors: ["#14110f", "#f2412c", "#ffd23f", "#ff8f4a", "#c4bfff", "#ffd3e1"],
+  },
+  {
+    id: "plein",
+    name: "Plein écran",
+    sub: "En-têtes vifs, modules pastel.",
+    bar: "#3340ff",
+    head: ["#3340ff", "#ffffff"],
+    colors: ["#ffe796", "#ffd0b0", "#c4bfff", "#bfe0ff", "#c4ebcf", "#ffd3e1"],
+  },
+  {
+    id: "nb",
+    name: "Noir et blanc",
+    sub: "Et un seul rouge.",
+    bar: "#ffffff",
+    head: ["#ffffff", "#14110f"],
+    colors: ["#14110f", "#57524c", "#f2412c", "#a8a39c", "#e4e1dc", "#ffffff"],
+  },
 ] as const;
 
 export type AmbianceId = (typeof AMBIANCES)[number]["id"];
-export const DEFAULT_AMBIANCE: AmbianceId = "nuit";
+/** Par défaut pour tout le monde (décision du 01/01/2027). */
+export const DEFAULT_AMBIANCE: AmbianceId = "minuit";
+
+const IDS = AMBIANCES.map((ambiance) => ambiance.id).join("|");
 
 export function readAmbiance(): AmbianceId {
-  const match = document.cookie.match(new RegExp(`(?:^|; )${AMBIANCE_COOKIE}=(nuit|mood|amelie)`));
+  const match = document.cookie.match(new RegExp(`(?:^|; )${AMBIANCE_COOKIE}=(${IDS})`));
   return (match?.[1] as AmbianceId) ?? DEFAULT_AMBIANCE;
 }
 
-/** Applique l'ambiance tout de suite (sans recharger) et la retient un an sur cet appareil. */
+/** Applique le thème tout de suite (sans recharger) et le retient un an sur cet appareil. */
 export function applyAmbiance(id: AmbianceId) {
   document.documentElement.dataset.ambiance = id;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", AMBIANCES.find((item) => item.id === id)?.bar ?? "#14110f");
   document.cookie = `${AMBIANCE_COOKIE}=${id}; path=/; max-age=31536000; samesite=lax; secure`;
 }
 
-// Lu avant le premier affichage (script dans layout.tsx) : pas de flash de l'ambiance par défaut.
-export const AMBIANCE_BOOT_SCRIPT = `try{var m=document.cookie.match(/(?:^|; )${AMBIANCE_COOKIE}=(nuit|mood|amelie)/);if(m)document.documentElement.dataset.ambiance=m[1]}catch(e){}`;
+// Lu avant le premier affichage (script dans layout.tsx) : pas de flash du thème par défaut.
+export const AMBIANCE_BOOT_SCRIPT = `try{var m=document.cookie.match(/(?:^|; )${AMBIANCE_COOKIE}=(${IDS})/);if(m)document.documentElement.dataset.ambiance=m[1]}catch(e){}`;

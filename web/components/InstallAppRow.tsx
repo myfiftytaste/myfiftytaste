@@ -34,7 +34,7 @@ export default function InstallAppRow() {
           <span className="diversRowSub">Ajoute Fifty à ton écran d’accueil</span>
         </span>
         <span className="diversRowChevron" aria-hidden="true">
-          {panel ? "−" : "›"}
+          {panel ? "−" : "→"}
         </span>
       </button>
 
@@ -52,7 +52,7 @@ export default function InstallAppRow() {
           </ol>
           <p className="installNote">
             <b>Au premier lancement, retape ton pseudo.</b> Sur iPhone, l’appli a sa propre mémoire, séparée de Safari :
-            relancer ton wrapped une fois dedans te permet ensuite d’y choisir tes badges, de jouer à FiftyGuess et de
+            relancer ton wrapped une fois dedans te permet ensuite d’y choisir tes pins, de jouer à FiftyGuess et de
             gérer ta place au Hall of Fame.
           </p>
         </div>
