@@ -123,14 +123,17 @@ export default function ConfidentialitePage() {
             <tr>
               <td data-label="Données">
                 Hall of Fame : un instantané des indicateurs du profil est figé au premier calcul de chaque semaine ; le
-                classement du mois retient le dernier. Ton
-                pseudo n&apos;apparaît dans les classements et les badges <strong>que si tu as choisi « Je veux ma
-                place »</strong>.
+                classement du mois retient le dernier. Depuis janvier 2027, <strong>saisir ton pseudo sur l&apos;accueil
+                fait entrer ton profil dans la saison du mois</strong> : ton pseudo, ton rang et le chiffre qui te
+                classe peuvent y apparaître, ainsi que dans tes pins. Les saisons précédentes ne montrent que les
+                personnes qui avaient choisi « Je veux ma place ».
               </td>
-              <td data-label="Pourquoi">Classements mensuels et badges.</td>
+              <td data-label="Pourquoi">Classements mensuels et pins.</td>
               <td data-label="Base légale">
-                Consentement pour la publication du pseudo, retirable à tout moment (« Me retirer » dans
-                l&apos;onglet Hall of Fame). Intérêt légitime pour l&apos;instantané non publié.
+                Intérêt légitime : faire vivre un classement entre membres, à partir de données déjà publiques sur
+                Letterboxd. Tu peux <strong>t&apos;y opposer à tout moment</strong>, sans donner de raison, avec « me
+                retirer » dans l&apos;onglet Hall of Fame : ton retrait vaut aussi pour les saisons suivantes.
+                Consentement pour les saisons d&apos;avant janvier 2027.
               </td>
               <td data-label="Conservation">Conservé comme archive des saisons, supprimé sur simple demande.</td>
             </tr>
@@ -158,7 +161,7 @@ export default function ConfidentialitePage() {
             </tr>
             <tr>
               <td data-label="Données">
-                Mesure des clics : quand tu ouvres un lien vers Letterboxd ou retournes une carte de reco, un
+                Mesure des clics : quand tu ouvres un lien vers Letterboxd ou que les recos arrivent à l&apos;écran, un
                 compteur augmente de 1 (date, module, place de la reco, film visé). Ni pseudo, ni adresse IP, ni
                 cookie : impossible de savoir qui a cliqué.
               </td>
@@ -226,7 +229,7 @@ export default function ConfidentialitePage() {
                 <code>fifty_pseudo</code>
               </td>
               <td data-label="Type">Cookie</td>
-              <td data-label="À quoi il sert">Retenir le pseudo saisi sur l&apos;accueil, pour l&apos;onglet « Mon Wrapped ».</td>
+              <td data-label="À quoi il sert">Retenir le pseudo saisi sur l&apos;accueil, pour l&apos;onglet « Mon Wrapped » et la saison du Hall of Fame.</td>
               <td data-label="Durée">1 an</td>
             </tr>
             <tr>
@@ -246,8 +249,8 @@ export default function ConfidentialitePage() {
               </td>
               <td data-label="Type">Cookie signé, illisible par les scripts de la page</td>
               <td data-label="À quoi il sert">
-                Prouver que ce navigateur a lui-même lancé le profil, pour que personne d&apos;autre ne puisse
-                t&apos;inscrire au Hall of Fame ou t&apos;en retirer.
+                Prouver que ce navigateur a lui-même lancé le profil : c&apos;est ce qui permet de te retirer du Hall of
+                Fame, de choisir tes pins ou de jouer à FiftyGuess.
               </td>
               <td data-label="Durée">400 jours</td>
             </tr>
@@ -303,6 +306,12 @@ export default function ConfidentialitePage() {
         Tu peux demander à accéder à tes données, à les corriger, à les supprimer, à en limiter l&apos;usage, à
         t&apos;opposer à leur traitement ou à les récupérer, en écrivant à <Contact />. Réponse sous un mois au plus.
         Si tu estimes que ta demande n&apos;a pas été traitée correctement, tu peux saisir la CNIL (cnil.fr).
+      </p>
+
+      <p>
+        Fifty n&apos;a pas de comptes : quelqu&apos;un d&apos;autre peut donc saisir ton pseudo. Si tu vois ton pseudo
+        dans le Hall of Fame sans l&apos;avoir voulu, saisis-le sur l&apos;accueil puis clique sur « me retirer », ou écris
+        à <Contact /> : il sera enlevé, saisons passées comprises.
       </p>
 
       <h2>Évolutions</h2>

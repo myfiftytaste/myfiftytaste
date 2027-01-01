@@ -63,6 +63,16 @@ export async function postProfile(username: string): Promise<PostProfileResult> 
   return parseOrThrow<PostProfileResult>(response);
 }
 
+/** Entrée dans la saison du Hall of Fame ; vrai si le profil y figure. Jamais bloquant pour l'affichage du profil. */
+export async function joinSeason(): Promise<boolean> {
+  try {
+    const response = await fetch("/api/hall-of-fame/join", { method: "POST" });
+    return response.ok && ((await response.json()) as { optedIn: boolean | null }).optedIn === true;
+  } catch {
+    return false;
+  }
+}
+
 export async function getJobStatus(jobId: string): Promise<JobStatusResult> {
   const response = await fetch(`/api/job/${encodeURIComponent(jobId)}`);
   return parseOrThrow<JobStatusResult>(response);

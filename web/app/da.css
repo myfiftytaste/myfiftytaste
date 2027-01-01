@@ -183,6 +183,12 @@ button:disabled {
   font-size: 16px;
 }
 
+.seasonLine {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+}
+
 .pageCrumb {
   margin-bottom: 10px !important;
   font-weight: 700;
@@ -1519,6 +1525,10 @@ a.pinMore {
   color: #4b453f;
   font-size: 14px;
   line-height: 1.4;
+}
+
+.usernameForm small + small {
+  margin-top: 8px;
 }
 
 .homeSeats {

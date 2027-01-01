@@ -137,8 +137,8 @@ export default function MyBadges() {
         <p className="listEmpty">Chargement de tes pins…</p>
       ) : badges.length === 0 ? (
         <p className="listEmpty">
-          Pas encore de pin. Inscris-toi au Hall of Fame du mois : les podiums et les continents en décernent à la fin de
-          chaque mois.
+          Pas encore de pin. Lance ton wrapped pour entrer dans le Hall of Fame du mois : les podiums et les continents en
+          décernent à la fin de chaque mois.
         </p>
       ) : (
         <>

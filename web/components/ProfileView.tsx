@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { RuntimeStats } from "../lib/fiftyStats";
+import { joinSeason } from "../lib/apiClient";
 import { selectDisplayBadges, type Badge } from "../lib/badgeSelection";
 import { readMyPseudo } from "../lib/myPseudo";
 import { letterboxdProfileUrl } from "../lib/username";
@@ -199,7 +200,18 @@ export default function ProfileView({
   const { manual, earned, overflowCount } = selectDisplayBadges(badges);
   // « +4 pins » ne mène à « Mes pins » que sur son propre profil.
   const [mine, setMine] = useState(false);
-  useEffect(() => setMine(readMyPseudo()?.toLowerCase() === hero.username.toLowerCase()), [hero.username]);
+  // Son propre wrapped fait entrer dans la saison du Hall of Fame, sauf retrait (app/api/hall-of-fame/join).
+  const [inSeason, setInSeason] = useState(false);
+  useEffect(() => {
+    const isMine = readMyPseudo()?.toLowerCase() === hero.username.toLowerCase();
+    setMine(isMine);
+    if (!isMine) return;
+    let cancelled = false;
+    joinSeason().then((joined) => !cancelled && setInSeason(joined));
+    return () => {
+      cancelled = true;
+    };
+  }, [hero.username]);
   const moreText = `+${overflowCount} pin${overflowCount > 1 ? "s" : ""}`;
 
   return (
@@ -214,6 +226,11 @@ export default function ProfileView({
                 <b>@{hero.username}</b>
               </a>
               , tes {filmsCount} derniers films
+              {inSeason ? (
+                <span className="seasonLine">
+                  Tu figures dans le Hall of Fame du mois. <Link href="/hall-of-fame">Voir ou te retirer</Link>
+                </span>
+              ) : null}
             </>
           }
           actions={
