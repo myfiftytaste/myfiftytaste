@@ -1,6 +1,7 @@
 // Serveur uniquement. Fiftyguess, le jeu de la semaine (lot 11, décisions du 28/10/2026).
 // Le chrono est tenu ici (started_at en base) : le navigateur ne fait que l'afficher.
 import { getPool } from "./db";
+import { matchesTitle } from "./titleMatch";
 
 export const REVEAL_SECONDS = 50;
 export const CAP_SECONDS = 120; // partie arrêtée à 2:00 ; abandon = 2:00
@@ -66,17 +67,6 @@ export async function getPlay(roundId: number, username: string): Promise<Play |
   return result.rows[0] ?? null;
 }
 
-/** Le bonus du mois s'ouvre à qui a joué toutes les affiches de la semaine du mois (compétitif ou zen). */
-export async function bonusUnlocked(month: string, username: string): Promise<boolean> {
-  const result = await getPool().query<{ missing: string }>(
-    `SELECT count(*) AS missing FROM game_round r
-     WHERE r.kind = 'week' AND r.month = $1
-       AND NOT EXISTS (SELECT 1 FROM game_play p WHERE p.round_id = r.id AND p.username = $2 AND p.outcome IS NOT NULL)`,
-    [month, username],
-  );
-  return Number(result.rows[0]?.missing ?? 1) === 0;
-}
-
 export function elapsedSeconds(play: Play, now = new Date()): number {
   return (now.getTime() - new Date(play.started_at).getTime()) / 1000;
 }
@@ -85,49 +75,9 @@ export function nextPenalty(wrong: number): number {
   return PENALTIES[Math.min(wrong, PENALTIES.length - 1)];
 }
 
-// ---------- Réponses : tolérance silencieuse ----------
-const ARTICLES = new Set(["the", "a", "an", "le", "la", "les", "l", "un", "une"]);
-
-function normalize(text: string): string {
-  const words = text
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/&/g, " et ")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim()
-    .split(" ");
-  while (words.length > 1 && ARTICLES.has(words[0])) words.shift();
-  return words.join(" ");
-}
-
-function levenshtein(a: string, b: string): number {
-  const row = Array.from({ length: b.length + 1 }, (_, i) => i);
-  for (let i = 1; i <= a.length; i++) {
-    let previous = row[0];
-    row[0] = i;
-    for (let j = 1; j <= b.length; j++) {
-      const kept = row[j];
-      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, previous + (a[i - 1] === b[j - 1] ? 0 : 1));
-      previous = kept;
-    }
-  }
-  return row[b.length];
-}
-
-/** Titre français, original ou alias ; sans accents, majuscules ni article ; 1 à 3 fautes selon la
- * longueur. Les numéros doivent être exacts (« Toy Story 2 » n'est pas « Toy Story 3 »). */
+/** Titre français, original, anglais ou alias, à quelques fautes près (lib/titleMatch.ts). */
 export function isRightAnswer(guess: string, round: Pick<Round, "title_fr" | "title_orig" | "aliases">): boolean {
-  const g = normalize(guess);
-  if (!g) return false;
-  const digits = (text: string) => (text.match(/\d+/g) ?? []).join(",");
-  return [round.title_fr, round.title_orig, ...round.aliases].some((title) => {
-    const t = normalize(title);
-    if (g === t) return true;
-    if (digits(g) !== digits(t)) return false;
-    const allowed = t.length <= 4 ? 0 : t.length <= 8 ? 1 : t.length <= 15 ? 2 : 3;
-    return levenshtein(g, t) <= allowed;
-  });
+  return matchesTitle(guess, [round.title_fr, round.title_orig, ...round.aliases]);
 }
 
 /** Classement de la semaine : parties compétitives terminées, du plus rapide au plus lent. */

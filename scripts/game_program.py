@@ -59,11 +59,14 @@ def tmdb_pool(client) -> list[dict[str, Any]]:
     films = []
     for page in range(1, CONFIG["tmdb_pages"] + 1):
         data = client.get("/discover/movie", {"sort_by": "vote_count.desc", "language": "fr-FR", "page": page}) or {}
+        # Même page en anglais : beaucoup cherchent le film sous son titre anglais.
+        page_en = client.get("/discover/movie", {"sort_by": "vote_count.desc", "language": "en-US", "page": page}) or {}
+        english = {film["id"]: film.get("title") for film in page_en.get("results") or []}
         for film in data.get("results") or []:
             if DOCUMENTARY in (film.get("genre_ids") or []) or not film.get("release_date"):
                 continue
             films.append({
-                "id": film["id"], "title_fr": film.get("title") or film.get("original_title"),
+                "id": film["id"], "title_en": english.get(film["id"]), "title_fr": film.get("title") or film.get("original_title"),
                 "original_title": film.get("original_title"), "lang": film.get("original_language"),
                 "year": int(film["release_date"][:4]), "genres": film.get("genre_ids") or [],
                 "rating": film.get("vote_average") or 0, "votes": film.get("vote_count") or 0,
@@ -164,7 +167,8 @@ def details(client, film: dict[str, Any]) -> Optional[dict[str, Any]]:
     directors = [p["name"] for p in (data.get("credits") or {}).get("crew") or [] if p.get("job") == "Director"]
     companies = [c["id"] for c in data.get("production_companies") or []]
     fr_alts = [t["title"] for t in (data.get("alternative_titles") or {}).get("titles") or [] if t.get("iso_3166_1") in ("FR", "BE", "CA")]
-    english = next((t["title"] for t in (data.get("alternative_titles") or {}).get("titles") or [] if t.get("iso_3166_1") in ("US", "GB")), None)
+    # Le titre anglais de TMDB, pas ses « titres alternatifs » (on y trouve des titres de travail ou une autre langue).
+    english = film.get("title_en")
     return {
         **film,
         "title_orig": film["original_title"] if film["lang"] in ("en", "fr") else (english or film["original_title"]),
@@ -174,6 +178,22 @@ def details(client, film: dict[str, Any]) -> Optional[dict[str, Any]]:
         "poster": clean or POSTER_BASE + posters[0]["file_path"],
         "check_poster": clean is None,
     }
+
+
+def add_english_titles(conn, client) -> None:
+    """Affiches déjà programmées et pas encore closes : le titre anglais est accepté, et devient le titre
+    original affiché quand le film n'est ni anglophone ni français (un titre en japonais ne se tape pas)."""
+    rows = conn.execute("SELECT id, tmdb_id, title_fr, title_orig, aliases FROM game_round WHERE closes_on >= current_date").fetchall()
+    for row in rows:
+        data = client.get(f"/movie/{row['tmdb_id']}", {"language": "en-US"}) or {}
+        english = data.get("title")
+        if not english:
+            continue
+        original = row["title_orig"] if data.get("original_language") in ("en", "fr") else english
+        aliases = sorted({*row["aliases"], english} - {row["title_fr"]})
+        if original != row["title_orig"] or aliases != sorted(row["aliases"]):
+            conn.execute("UPDATE game_round SET title_orig = %s, aliases = %s WHERE id = %s", (original, aliases, row["id"]))
+            log(f"Titre anglais ajouté : {row['title_fr']} → {english}")
 
 
 # ---------- 4. Programme ----------
@@ -292,7 +312,8 @@ def program(months: list[str], dry_run: bool) -> None:
                 place("bonus", friday, friday + dt.timedelta(days=2), month, full)
 
     if not dry_run:
-        names = {f["title_fr"] for f in pool} | {f["original_title"] for f in pool if f["original_title"]}
+        add_english_titles(conn, client)
+        names = {f["title_fr"] for f in pool} | {f["title_en"] for f in pool if f["title_en"]} | {f["original_title"] for f in pool if f["original_title"]}
         with conn.cursor() as cursor:
             cursor.executemany("INSERT INTO game_title (title) VALUES (%s) ON CONFLICT DO NOTHING", [(n,) for n in sorted(names)])
         log(f"{len(names)} titres pour la saisie assistée")

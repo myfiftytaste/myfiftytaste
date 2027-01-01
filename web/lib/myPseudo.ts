@@ -1,6 +1,6 @@
-// Pseudo saisi sur l'accueil, retenu pour l'onglet « Mon Wrapped » et le Hall of Fame.
+// Pseudo saisi sur l'accueil ou dans FiftyGuess, retenu pour l'onglet « Mon Wrapped » et le Hall of Fame.
 // Cookie fonctionnel (aucun pistage), lisible côté serveur par la page Hall of Fame.
-// Volontairement posé seulement depuis l'accueil : ouvrir le lien du profil d'un ami ne le remplace pas.
+// Volontairement posé seulement quand on tape son pseudo : ouvrir le lien du profil d'un ami ne le remplace pas.
 export const MY_PSEUDO_COOKIE = "fifty_pseudo";
 
 export function rememberMyPseudo(username: string) {
