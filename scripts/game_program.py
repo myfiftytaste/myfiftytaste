@@ -46,6 +46,8 @@ POSTER_BASE = "https://image.tmdb.org/t/p/w780"
 ANIMATION, DOCUMENTARY = 16, 99
 HEADERS = {"User-Agent": "Fifty/1.0 (https://50films.fr; contact@50films.fr)"}
 FAMILY_OF = {company: family for family, ids in CONFIG["families"].items() for company in ids}
+# Le dépôt est public, son journal aussi : jamais de titre, de cinéaste ni de saga ici, ce serait donner les réponses.
+# Les films se lisent dans les coulisses du jeu.
 LOG: list[str] = []
 
 
@@ -184,6 +186,7 @@ def add_english_titles(conn, client) -> None:
     """Affiches déjà programmées et pas encore closes : le titre anglais est accepté, et devient le titre
     original affiché quand le film n'est ni anglophone ni français (un titre en japonais ne se tape pas)."""
     rows = conn.execute("SELECT id, tmdb_id, title_fr, title_orig, aliases FROM game_round WHERE closes_on >= current_date").fetchall()
+    added = 0
     for row in rows:
         data = client.get(f"/movie/{row['tmdb_id']}", {"language": "en-US"}) or {}
         english = data.get("title")
@@ -193,7 +196,8 @@ def add_english_titles(conn, client) -> None:
         aliases = sorted({*row["aliases"], english} - {row["title_fr"]})
         if original != row["title_orig"] or aliases != sorted(row["aliases"]):
             conn.execute("UPDATE game_round SET title_orig = %s, aliases = %s WHERE id = %s", (original, aliases, row["id"]))
-            log(f"Titre anglais ajouté : {row['title_fr']} → {english}")
+            added += 1
+    log(f"Titres anglais ajoutés à {added} affiches sur {len(rows)}")
 
 
 # ---------- 4. Programme ----------
@@ -268,8 +272,7 @@ def program(months: list[str], dry_run: bool) -> None:
         used_directors.update(full["directors"])
         if full["family"]:
             family_dates.append((full["family"], opens))
-        log(f"{kind} {opens} : {full['title_fr']} ({full['year']}) · {', '.join(full['directors'][:2])} · "
-            f"{full['fame']:,} vues Wikipédia · {full['family'] or 'indépendant'}{' · AFFICHE À VÉRIFIER' if full['check_poster'] else ''}")
+        log(f"{kind} {opens} : film trouvé{' · AFFICHE À VÉRIFIER' if full['check_poster'] else ''}")
         if dry_run:
             return
         focus = (rng.uniform(0.15, 0.85), rng.uniform(0.15, 0.85))
